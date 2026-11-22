@@ -355,27 +355,38 @@
                     </div>
 
                     <div class="section-actions-bar">
-                        <label class="product-sort">
-                            <span class="sr-only">{{ $translations['products']['sort_label'] }}</span>
+                        <div class="product-sort product-sort-pill">
                             <span class="sort-icon-box" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
-    
-
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                                    <line x1="7" y1="12" x2="17" y2="12"></line>
+                                    <line x1="10" y1="18" x2="14" y2="18"></line>
+                                </svg>
+                            </span>
                             <select id="product-sort" aria-label="{{ $translations['products']['sort_label'] }}">
                                 <option value="featured">{{ $translations['products']['sort_featured'] }}</option>
                                 <option value="price-asc">{{ $translations['products']['sort_price_low'] }}</option>
                                 <option value="price-desc">{{ $translations['products']['sort_price_high'] }}</option>
                                 <option value="rating">{{ $translations['products']['sort_rating'] }}</option>
                             </select>
-                        </label>
+                            <span class="sort-arrow-box" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </span>
+                        </div>
                         <button class="wishlist-filter" type="button" aria-pressed="false" data-label-all="{{ $translations['products']['wishlist_all'] }}" data-label-saved="{{ $translations['products']['wishlist_saved'] }}" title="{{ $translations['products']['wishlist_all'] }}">
-                            <svg class="wishlist-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 8.8c0 5.1-8.8 10-8.8 10s-8.8-4.9-8.8-10a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z"/></svg>
+                            <span class="wishlist-icon-disk" aria-hidden="true">
+                                <svg class="wishlist-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.8 8.8c0 5.1-8.8 10-8.8 10s-8.8-4.9-8.8-10a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z"/></svg>
+                            </span>
                             <span class="wishlist-filter-label">{{ $translations['products']['wishlist_all'] }}</span>
                             <span class="wishlist-count">0</span>
                         </button>
                         <a class="view-all-pill" href="{{ route('store.products') }}">
                             <span>{{ $translations['products']['view_all'] }}</span>
-                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            <span class="view-all-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </span>
                         </a>
                     </div>
                 </div>
@@ -383,21 +394,56 @@
                 <div class="category-filter-bar">
                     <div class="category-tabs" role="group" aria-label="{{ $translations['products']['filter_label'] }}">
                         <button class="category-tab active" type="button" data-filter="all">
-                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                            <span class="cat-tab-icon all" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                                    <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+                                    <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+                                    <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+                                    <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+                                </svg>
+                            </span>
                             <span>{{ $translations['products']['all'] }}</span>
                         </button>
                         @foreach ($categories as $category)
                             <button class="category-tab" type="button" data-filter="{{ $category }}">
                                 @if ($category === 'perfumes')
-                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M8 6h8M9 10h6l2 11H7l2-11zM12 14v4"></path></svg>
+                                    <span class="cat-tab-icon perfumes" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="9" y="2" width="6" height="4" rx="1.5"></rect>
+                                            <rect x="5" y="8" width="14" height="13" rx="3.5"></rect>
+                                            <line x1="12" y1="6" x2="12" y2="8"></line>
+                                            <circle cx="12" cy="14.5" r="2.2"></circle>
+                                        </svg>
+                                    </span>
                                 @elseif ($category === 'phones')
-                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                                    <span class="cat-tab-icon phones" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="5" y="2" width="14" height="20" rx="3.5"></rect>
+                                            <line x1="10" y1="5.5" x2="14" y2="5.5"></line>
+                                            <circle cx="12" cy="18" r="0.8" fill="currentColor"></circle>
+                                        </svg>
+                                    </span>
                                 @elseif ($category === 'computers')
-                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                                    <span class="cat-tab-icon computers" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3.5" y="4" width="17" height="11" rx="2"></rect>
+                                            <path d="M2 19h20a1 1 0 0 0 1-1v-1H1v1a1 1 0 0 0 1 1z"></path>
+                                        </svg>
+                                    </span>
                                 @elseif ($category === 'fashion')
-                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                                    <span class="cat-tab-icon fashion" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                                        </svg>
+                                    </span>
                                 @elseif ($category === 'beauty')
-                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/></svg>
+                                    <span class="cat-tab-icon beauty" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m12 2 2.2 6.3 6.8.6-5.1 4.5 1.5 6.6-5.4-3.5-5.4 3.5 1.5-6.6-5.1-4.5 6.8-.6L12 2z"></path>
+                                        </svg>
+                                    </span>
                                 @endif
                                 <span>{{ $translations['categories'][$category] }}</span>
                             </button>

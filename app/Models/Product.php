@@ -72,6 +72,10 @@ class Product extends Model
             $badge = $translatedBadge === 'store.products_data.'.$badge ? $badge : $translatedBadge;
         }
 
+        if ($badge !== null) {
+            $badge = trim(preg_replace('/[^\p{L}\p{N}\s\-\%\.\,\/\(\)]+/u', '', $badge));
+        }
+
         return [
             'id' => (string) $this->id,
             'order' => $order,

@@ -59,7 +59,14 @@
                         data-filter="all"
                         role="tab"
                     >
-                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                        <span class="cat-tab-icon all" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                                <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+                                <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+                                <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+                                <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+                            </svg>
+                        </span>
                         <span>{{ $translations['products']['all'] }}</span>
                         <span class="category-pill-count">{{ $totalCount ?? count($products) }}</span>
                     </button>
@@ -75,15 +82,43 @@
                             role="tab"
                         >
                             @if ($cat === 'perfumes')
-                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M8 6h8M9 10h6l2 11H7l2-11zM12 14v4"></path></svg>
+                                <span class="cat-tab-icon perfumes" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="2" width="6" height="4" rx="1.5"></rect>
+                                        <rect x="5" y="8" width="14" height="13" rx="3.5"></rect>
+                                        <line x1="12" y1="6" x2="12" y2="8"></line>
+                                        <circle cx="12" cy="14.5" r="2.2"></circle>
+                                    </svg>
+                                </span>
                             @elseif ($cat === 'phones')
-                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                                <span class="cat-tab-icon phones" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="5" y="2" width="14" height="20" rx="3.5"></rect>
+                                        <line x1="10" y1="5.5" x2="14" y2="5.5"></line>
+                                        <circle cx="12" cy="18" r="0.8" fill="currentColor"></circle>
+                                    </svg>
+                                </span>
                             @elseif ($cat === 'computers')
-                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                                <span class="cat-tab-icon computers" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3.5" y="4" width="17" height="11" rx="2"></rect>
+                                        <path d="M2 19h20a1 1 0 0 0 1-1v-1H1v1a1 1 0 0 0 1 1z"></path>
+                                    </svg>
+                                </span>
                             @elseif ($cat === 'fashion')
-                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                                <span class="cat-tab-icon fashion" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                                    </svg>
+                                </span>
                             @elseif ($cat === 'beauty')
-                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path></svg>
+                                <span class="cat-tab-icon beauty" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m12 2 2.2 6.3 6.8.6-5.1 4.5 1.5 6.6-5.4-3.5-5.4 3.5 1.5-6.6-5.1-4.5 6.8-.6L12 2z"></path>
+                                    </svg>
+                                </span>
                             @endif
                             <span>{{ $translations['categories'][$cat] ?? ucfirst($cat) }}</span>
                             <span class="category-pill-count">{{ $catCount }}</span>

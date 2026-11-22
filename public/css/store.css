@@ -3460,148 +3460,230 @@ button { color: inherit; }
     line-height: 1.25;
 }
 
-/* Actions Bar (Sort, Wishlist, View All) */
+/* Actions Bar (Sort, Wishlist, View All) - Modern Luxury Capsule Group */
 .section-actions-bar {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
     flex-wrap: wrap;
 }
 
+/* 1. Sleek Modern Sort Pill */
+.product-sort-pill,
 .product-sort {
     position: relative;
     display: inline-flex;
     align-items: center;
     background: #ffffff;
-    border: 1px solid #dbe6dc;
-    border-radius: 20px;
-    padding: 0 10px 0 10px;
-    height: 38px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    border: 1.5px solid #e1ebe3;
+    border-radius: 999px;
+    height: 40px;
+    padding: 0 12px 0 14px;
+    box-shadow: 0 2px 8px rgba(16, 41, 31, 0.04);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
 }
-.product-sort:hover, .product-sort:focus-within {
+
+.product-sort:hover,
+.product-sort:focus-within {
     border-color: #245943;
-    box-shadow: 0 0 0 3px rgba(36, 89, 67, 0.1);
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(36, 89, 67, 0.12);
+    transform: translateY(-1px);
 }
+
 .sort-icon-box {
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: #245943;
     margin-right: 6px;
+    pointer-events: none;
+    flex-shrink: 0;
 }
+
 .product-sort select {
     border: 0;
     outline: 0;
     background: transparent;
-    color: #1c3626;
-    font: inherit;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    padding-right: 18px;
-}
-
-.wishlist-filter {
-    height: 38px;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 0 14px;
-    border: 1px solid #dbe6dc;
-    border-radius: 20px;
-    background: #ffffff;
-    color: #43594b;
-    font: inherit;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-    transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.wishlist-filter .wishlist-icon {
-    color: #ba635b;
-    transition: transform 0.2s;
-}
-.wishlist-filter:hover {
-    border-color: #e53935;
-    background: #fff8f8;
-    color: #c92a2a;
-    transform: translateY(-1px);
-}
-.wishlist-filter:hover .wishlist-icon {
-    transform: scale(1.15);
-}
-.wishlist-filter[aria-pressed="true"] {
-    background: #fef2f2;
-    border-color: #ef4444;
-    color: #dc2626;
-    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
-}
-.wishlist-filter[aria-pressed="true"] .wishlist-icon {
-    fill: #ef4444;
-}
-.wishlist-count {
-    min-width: 20px;
-    height: 20px;
-    display: grid;
-    place-items: center;
-    padding: 0 6px;
-    border-radius: 20px;
-    background: #edf3ee;
-    color: #1e4a34;
-    font-family: "DM Sans", sans-serif;
-    font-size: 11px;
+    color: #173827;
+    font-family: inherit;
+    font-size: 13px;
     font-weight: 700;
-}
-.wishlist-filter[aria-pressed="true"] .wishlist-count {
-    background: #fee2e2;
-    color: #b91c1c;
-}
-
-.view-all-pill {
-    height: 38px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 0 15px;
-    border-radius: 20px;
-    background: rgba(36, 89, 67, 0.07);
-    border: 1px solid rgba(36, 89, 67, 0.2);
-    color: #1b4d36;
-    font-size: 12.5px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: all 0.22s ease;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding: 0 18px 0 2px;
+    line-height: 1.4;
     white-space: nowrap;
 }
-.view-all-pill svg {
-    transition: transform 0.2s ease;
+
+.sort-arrow-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6a8274;
+    pointer-events: none;
+    margin-left: -12px;
+    margin-right: 2px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, color 0.2s ease;
 }
-.view-all-pill:hover {
-    background: #1b4d36;
+
+.product-sort:hover .sort-arrow-box {
+    color: #245943;
+    transform: translateY(1px);
+}
+
+/* 2. Wishlist Filter Capsule */
+.wishlist-filter {
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px 0 10px;
+    border: 1.5px solid #e1ebe3;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #334e40;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(16, 41, 31, 0.04);
+    transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wishlist-icon-disk {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #fdf2f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.wishlist-filter .wishlist-icon {
+    color: #e11d48;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wishlist-filter:hover {
+    border-color: #fca5a5;
+    background: #fffafa;
+    color: #be123c;
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.12);
+    transform: translateY(-1px);
+}
+
+.wishlist-filter:hover .wishlist-icon-disk {
+    background: #ffe4e6;
+    transform: scale(1.05);
+}
+
+.wishlist-filter:hover .wishlist-icon {
+    transform: scale(1.18);
+}
+
+.wishlist-filter[aria-pressed="true"] {
+    background: #fff1f2;
+    border-color: #f43f5e;
+    color: #be123c;
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.16), 0 4px 12px rgba(225, 29, 72, 0.15);
+}
+
+.wishlist-filter[aria-pressed="true"] .wishlist-icon {
+    fill: #e11d48;
+}
+
+.wishlist-count {
+    min-width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #edf4ef;
+    color: #1e5638;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    transition: all 0.2s ease;
+}
+
+.wishlist-filter:hover .wishlist-count {
+    background: #fee2e2;
+    color: #be123c;
+}
+
+.wishlist-filter[aria-pressed="true"] .wishlist-count {
+    background: #e11d48;
     color: #ffffff;
-    border-color: #1b4d36;
-    box-shadow: 0 4px 12px rgba(27, 77, 54, 0.22);
-    transform: translateX(2px);
 }
-.view-all-pill:hover svg {
+
+/* 3. View All Pill Button */
+.view-all-pill {
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px 0 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #10291f 0%, #174230 50%, #20573e 100%);
+    border: 1px solid rgba(216, 169, 98, 0.45);
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(16, 41, 31, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+}
+
+.view-all-arrow {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fed7aa;
+    transition: all 0.22s ease;
+}
+
+.view-all-pill:hover {
+    color: #ffd699 !important;
+    border-color: rgba(216, 169, 98, 0.75);
+    box-shadow: 0 6px 18px rgba(16, 41, 31, 0.32);
+    transform: translateY(-1px);
+}
+
+.view-all-pill:hover .view-all-arrow {
+    background: #ffd699;
+    color: #10291f;
     transform: translateX(3px);
 }
 
 /* Category Filter Tabs Bar (Ultra-Clean Segmented Capsule Design) */
 .category-filter-bar {
-    margin-bottom: 22px;
+    margin-bottom: 24px;
     overflow-x: auto;
-    padding: 4px;
+    padding: 6px;
     scrollbar-width: none;
-    background: rgba(240, 246, 241, 0.92);
-    border: 1px solid #dfeae2;
-    border-radius: 32px;
+    background: #ffffff;
+    border: 1.5px solid #e1ebe3;
+    border-radius: 999px;
     display: inline-flex;
     max-width: 100%;
-    box-shadow: inset 0 1px 3px rgba(16, 41, 31, 0.04);
+    box-shadow: 0 4px 20px rgba(16, 41, 31, 0.05);
 }
 .category-filter-bar::-webkit-scrollbar {
     display: none;
@@ -3609,43 +3691,84 @@ button { color: inherit; }
 .category-tabs {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     width: max-content;
 }
 .category-tab {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 7px 15px;
-    border-radius: 24px;
+    gap: 9px;
+    padding: 6px 16px 6px 7px;
+    border-radius: 999px;
     background: transparent;
     border: 1px solid transparent;
-    color: #4a6353;
+    color: #3b5244;
     font-family: inherit;
     font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    white-space: nowrap;
-}
-.category-tab svg {
-    color: #63826e;
-    transition: all 0.2s;
-}
-.category-tab:hover {
-    background: #ffffff;
-    color: #10291f;
-    box-shadow: 0 2px 6px rgba(16, 41, 31, 0.06);
-}
-.category-tab.active {
-    background: linear-gradient(135deg, #10291f 0%, #174230 50%, #20573e 100%);
-    border-color: rgba(216, 169, 98, 0.35);
-    color: #ffffff;
     font-weight: 700;
-    box-shadow: 0 4px 12px rgba(16, 41, 31, 0.22);
+    cursor: pointer;
+    transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    user-select: none;
 }
+
+/* Category Tab Icon Disk */
+.cat-tab-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    background: #eef4f0;
+    color: #1e5638;
+}
+
+.cat-tab-icon svg {
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s;
+}
+
+.cat-tab-icon.all { background: #eaf3ed; color: #1e5638; }
+.cat-tab-icon.perfumes { background: #fdf2f4; color: #e11d48; }
+.cat-tab-icon.phones { background: #eff6ff; color: #2563eb; }
+.cat-tab-icon.computers { background: #f0fdfa; color: #0d9488; }
+.cat-tab-icon.fashion { background: #fefce8; color: #ca8a04; }
+.cat-tab-icon.beauty { background: #faf5ff; color: #9333ea; }
+
+.category-tab:hover {
+    background: #f4f8f5;
+    color: #10291f;
+    border-color: #dbe7df;
+    transform: translateY(-1px);
+}
+
+.category-tab:hover .cat-tab-icon {
+    transform: scale(1.1);
+}
+
+.category-tab:hover .cat-tab-icon svg {
+    transform: scale(1.12);
+}
+
+/* Active Tab State */
+.category-tab.active {
+    background: linear-gradient(135deg, #10291f 0%, #174230 50%, #20573e 100%) !important;
+    border-color: rgba(216, 169, 98, 0.45) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(16, 41, 31, 0.25) !important;
+}
+
+.category-tab.active .cat-tab-icon {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #ffd699 !important;
+    transform: scale(1.05);
+}
+
 .category-tab.active svg {
-    color: #f7df99;
+    color: #ffd699 !important;
 }
 
 /* Product Grid */
@@ -3695,53 +3818,54 @@ button { color: inherit; }
     transform: scale(1.06);
 }
 
-/* Badges */
+/* Badges - Clean Text & Icon Only (No Background) */
 .product-badge {
     position: absolute;
-    top: 10px;
-    left: 10px;
+    top: 12px;
+    left: 12px;
     z-index: 2;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 4px 10px;
-    border-radius: 20px;
+    gap: 5px;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     font-family: "DM Sans", "Kantumruy Pro", sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-    backdrop-filter: blur(4px);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
-}
-.product-badge.highlight-badge {
-    background: linear-gradient(135deg, #18422f 0%, #0d271c 100%);
-    color: #e5cb93;
-    border: 1px solid rgba(216, 169, 98, 0.45);
-}
-.product-badge.discount-badge {
-    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.35px;
+    color: #ffffff !important;
+    text-transform: uppercase;
+    line-height: 1.2;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
 }
 
-@keyframes badgePulseGlow {
-    0% {
-        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65);
-        transform: scale(1);
-    }
-    50% {
-        box-shadow: 0 0 16px 5px rgba(239, 68, 68, 0.5);
-        transform: scale(1.06);
-    }
-    100% {
-        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
-        transform: scale(1);
-    }
+.product-badge svg {
+    flex-shrink: 0;
+    width: 13px;
+    height: 13px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
+}
+
+.product-badge.highlight-badge,
+.product-badge.discount-badge {
+    background: transparent !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 .badge-pulse-glow {
-    animation: badgePulseGlow 2.2s infinite ease-in-out !important;
+    animation: none !important;
+    box-shadow: none !important;
 }
 
 /* Favorite Button */
@@ -3786,73 +3910,68 @@ button { color: inherit; }
 }
 
 /* ========================================================
-   ULTRA-LUXURY "QUICK ADD TO CART" BUTTON (Dara Market)
+   CLEAN MINIMALIST "QUICK ADD TO CART" (No Background Fill)
    ======================================================== */
 .quick-add {
     position: absolute;
-    right: 12px;
-    bottom: 12px;
-    left: 12px;
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
     z-index: 5;
-    min-height: 44px;
-    height: 44px;
-    padding: 0 16px;
+    min-height: 38px;
+    height: auto;
+    padding: 8px 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    border: 1.5px solid rgba(216, 169, 98, 0.45);
-    border-radius: 12px;
-    background: linear-gradient(135deg, rgba(16, 41, 31, 0.96) 0%, rgba(24, 62, 47, 0.96) 50%, rgba(36, 89, 67, 0.96) 100%);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    color: #ffffff;
+    gap: 8px;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
     font-family: 'Kantumruy Pro', 'DM Sans', -apple-system, sans-serif;
     font-size: 13.5px;
     font-weight: 700;
-    letter-spacing: 0.25px;
+    letter-spacing: 0.2px;
     cursor: pointer;
-    overflow: hidden;
+    overflow: visible;
     transform: translateY(65px);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
 }
 
-/* Subtle Shimmer Sweep on Quick Add */
+/* Subtle Shimmer Sweep on Quick Add - Hidden when transparent */
 .quick-add-shine {
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-    transform: skewX(-20deg);
-    transition: left 0.6s ease;
-    pointer-events: none;
-    z-index: 1;
+    display: none !important;
 }
 
-/* Icon Capsule */
+/* Clean Seamless Icon (No inner box or border) */
 .quick-add-icon-box {
     position: relative;
     z-index: 2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: rgba(216, 169, 98, 0.2);
-    border: 1px solid rgba(216, 169, 98, 0.35);
-    color: #f5d78e;
+    width: auto !important;
+    height: auto !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    color: #ffffff !important;
     flex-shrink: 0;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .quick-add-icon-box svg {
-    width: 15px;
-    height: 15px;
-    transition: transform 0.25s ease;
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+    transition: transform 0.2s ease;
 }
 
 .quick-add-text {
@@ -3860,7 +3979,10 @@ button { color: inherit; }
     z-index: 2;
     line-height: 1;
     white-space: nowrap;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 13.5px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
 /* Hovering over product card reveals the button */
@@ -3869,50 +3991,52 @@ button { color: inherit; }
     transform: translateY(0);
 }
 
-/* Hovering directly on the Quick Add Button (Glorious 24K Royal Gold Shimmer) */
+/* Hovering directly on the Quick Add Button (Clean text & icon hover) */
 .quick-add:hover {
-    background: linear-gradient(135deg, #f7df99 0%, #e5b35a 45%, #c98e32 100%) !important;
-    color: #0c2317 !important;
-    border-color: rgba(255, 255, 255, 0.8) !important;
-    box-shadow: 0 12px 28px -2px rgba(216, 169, 98, 0.65), 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.8) !important;
-    transform: translateY(-2px) scale(1.02) !important;
-}
-
-.quick-add:hover .quick-add-shine {
-    left: 150%;
+    background: transparent !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: translateY(-2px) scale(1.05) !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95) !important;
 }
 
 .quick-add:hover .quick-add-icon-box {
-    background: rgba(12, 35, 23, 0.14) !important;
-    border-color: rgba(12, 35, 23, 0.2) !important;
-    color: #0c2317 !important;
-    transform: scale(1.1) rotate(-5deg);
+    background: transparent !important;
+    border: none !important;
+    color: #ffffff !important;
+}
+
+.quick-add:hover .quick-add-icon-box svg {
+    transform: scale(1.15);
 }
 
 .quick-add:hover .quick-add-text {
-    text-shadow: none;
-    font-weight: 800;
+    color: #ffffff !important;
 }
 
 .quick-add:active {
     transform: translateY(0) scale(0.97) !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
 }
 
 /* Success "Added" State */
 .quick-add.is-added {
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-    border-color: #34d399 !important;
-    color: #ffffff !important;
-    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.5) !important;
+    background: transparent !important;
+    border: none !important;
+    color: #4ade80 !important;
+    box-shadow: none !important;
     transform: translateY(0) scale(1.02) !important;
 }
 
 .quick-add.is-added .quick-add-icon-box {
-    background: rgba(255, 255, 255, 0.25) !important;
-    border-color: rgba(255, 255, 255, 0.4) !important;
-    color: #ffffff !important;
-    transform: scale(1.15);
+    background: transparent !important;
+    border: none !important;
+    color: #4ade80 !important;
+    transform: scale(1.1);
+}
+
+.quick-add.is-added .quick-add-text {
+    color: #4ade80 !important;
 }
 
 /* Subtle image bottom vignette so button pops on all image types */
@@ -4198,12 +4322,16 @@ button { color: inherit; }
     position: absolute;
     top: 8px;
     left: 8px;
-    font-size: 8px;
+    font-size: 8.5px;
     font-weight: 800;
-    background: var(--green);
+    background: #18191d;
     color: #ffffff;
-    padding: 3px 7px;
-    border-radius: 4px;
+    padding: 3px 9px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
 }
 
 .side-feature-copy {
@@ -4693,7 +4821,7 @@ button { color: inherit; }
         flex-direction: column; 
     }
     .product-image-wrap { aspect-ratio: 1 / 0.95; }
-    .product-badge { font-size: 9.5px; padding: 3px 7px; border-radius: 6px; }
+    .product-badge { font-size: 9.5px; padding: 0 !important; border-radius: 0 !important; background: transparent !important; border: none !important; box-shadow: none !important; }
     .favorite-button { width: 32px; height: 32px; }
     .favorite-button svg { width: 16px; height: 16px; }
     
@@ -4702,16 +4830,30 @@ button { color: inherit; }
         position: static; 
         transform: none; 
         opacity: 1; 
-        min-height: 40px; 
-        font-size: 11px; 
-        font-weight: 600; 
-        border-radius: 8px; 
-        margin-top: 8px; 
+        min-height: 36px; 
+        font-size: 11.5px; 
+        font-weight: 700; 
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: var(--green, #245943) !important;
+        text-shadow: none !important;
+        margin-top: 6px; 
         width: 100%; 
         display: flex; 
         align-items: center; 
         justify-content: center; 
         gap: 6px; 
+    }
+    .quick-add .quick-add-text {
+        color: var(--green, #245943) !important;
+        text-shadow: none !important;
+    }
+    .quick-add .quick-add-icon-box {
+        color: var(--green, #245943) !important;
+    }
+    .quick-add .quick-add-icon-box svg {
+        filter: none !important;
     }
     .product-info { padding: 10px; display: flex; flex-direction: column; flex: 1; }
     .product-info h3 { min-height: 34px; font-size: 12px; line-height: 1.35; margin: 4px 0; }
@@ -5620,10 +5762,10 @@ body { font-size: 15px; }
 .new-arrivals .product-grid { gap: 14px; }
 .new-arrivals .product-card { border-radius: 10px; }
 .new-arrivals .product-image-wrap { aspect-ratio: 1 / .91; }
-.new-arrivals .product-badge { top: 11px; left: 11px; padding: 5px 8px; font-size: 11px; }
+.new-arrivals .product-badge { top: 12px; left: 12px; padding: 0; font-size: 11.5px; }
 .new-arrivals .favorite-button { top: 10px; right: 10px; width: 34px; height: 34px; }
 .new-arrivals .favorite-button svg { width: 18px; height: 18px; }
-.new-arrivals .quick-add { right: 12px; bottom: 12px; left: 12px; min-height: 44px; border-radius: 12px; }
+.new-arrivals .quick-add { right: 14px; bottom: 14px; left: 14px; min-height: 38px; }
 .new-arrivals .product-info { padding: 13px 14px 15px; }
 .new-arrivals .product-category { font-size: 12px; }
 .new-arrivals .product-info h3 { min-height: 48px; margin: 5px 0 11px; font-size: 15px; line-height: 1.6; }
@@ -9456,26 +9598,31 @@ body { font-size: 15px; }
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 7px 16px;
-    border-radius: 9999px;
-    font-size: 11.5px;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.04em;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    color: #ffffff !important;
+    text-transform: uppercase;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
 }
 
-.pdp-hero-badge.bestseller {
-    background: rgba(15, 23, 42, 0.88);
-    color: #fbbf24;
-    border: 1px solid rgba(216, 169, 98, 0.4);
-}
-
+.pdp-hero-badge.bestseller,
 .pdp-hero-badge.discount {
-    background: rgba(220, 38, 38, 0.92);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: transparent !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 .pdp-zoom-indicator {

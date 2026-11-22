@@ -1297,22 +1297,45 @@
     <aside id="cartDrawerPanel" class="cart-drawer-panel" style="display: none;" aria-label="Shopping Cart Drawer">
         <div class="cart-drawer-header">
             <div class="cart-drawer-title-box">
-                <span class="drawer-header-icon">🛍️</span>
+                <span class="drawer-header-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                </span>
                 <h3>{{ $locale === 'km' ? 'កន្ត្រកទំនិញ' : 'Shopping Cart' }}</h3>
                 <span class="drawer-count-badge" id="drawerCartCountBadge">0 មុខ</span>
             </div>
             <div class="cart-drawer-header-actions">
                 <button type="button" class="btn-drawer-clear" id="drawerClearBtn" onclick="clearWholeCart()" style="display: none;" title="សម្អាតកន្ត្រកទាំងអស់">
-                    🗑️ {{ $locale === 'km' ? 'សម្អាត' : 'Clear' }}
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                    <span>{{ $locale === 'km' ? 'សម្អាត' : 'Clear' }}</span>
                 </button>
-                <button type="button" class="cart-drawer-close" onclick="closeCartDrawer()" aria-label="Close Cart">✕</button>
+                <button type="button" class="cart-drawer-close" onclick="closeCartDrawer()" aria-label="Close Cart">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
             </div>
         </div>
 
         <!-- Free Delivery Tracker -->
         <div class="drawer-free-shipping-bar" id="drawerShippingBar">
             <div class="drawer-fs-header">
-                <span id="drawerFsText">🚚 {{ $locale === 'km' ? 'ដឹកជញ្ជូនឥតគិតថ្លៃសម្រាប់ការកុម្ម៉ង់ចាប់ពី $35.00 ឡើងទៅ' : 'Free Delivery on orders ≥ $35.00' }}</span>
+                <span id="drawerFsText" style="display:inline-flex; align-items:center; gap:6px;">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="1" y="3" width="15" height="13"></rect>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon>
+                        <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                        <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                    </svg>
+                    <span>{{ $locale === 'km' ? 'ដឹកជញ្ជូនឥតគិតថ្លៃសម្រាប់ការកុម្ម៉ង់ចាប់ពី $35.00 ឡើងទៅ' : 'Free Delivery on orders ≥ $35.00' }}</span>
+                </span>
                 <span id="drawerFsPercentBadge" class="drawer-fs-badge">0%</span>
             </div>
             <div class="drawer-fs-track">
@@ -1330,7 +1353,13 @@
             <div id="cartDrawerEmpty" class="drawer-empty-box" style="display: none;">
                 <div class="drawer-empty-art">
                     <div class="empty-art-glow"></div>
-                    <div class="empty-art-icon">🛍️</div>
+                    <div class="empty-art-icon">
+                        <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#245943" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                    </div>
                 </div>
                 <h4>{{ $locale === 'km' ? 'កន្ត្រករបស់អ្នកកំពុងរង់ចាំ!' : 'Your cart is empty!' }}</h4>
                 <p>{{ $locale === 'km' ? 'មិនទាន់មានទំនិញក្នុងកន្ត្រកនៅឡើយទេ។ សូមចាប់ផ្តើមស្វែងរកទំនិញពេញនិយម ឬទំនិញបញ្ចុះតម្លៃពិសេសថ្ងៃនេះ!' : 'Explore our catalog and find the best deals curated just for you.' }}</p>
@@ -1338,24 +1367,31 @@
                 <!-- Quick Category Tags -->
                 <div class="empty-quick-tags">
                     <a href="{{ route('store.products') }}?filter=sale" class="empty-cat-pill" onclick="closeCartDrawer()">
-                        🏷️ {{ $locale === 'km' ? 'បញ្ចុះតម្លៃ' : 'Hot Deals' }}
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-1px; margin-right:3px;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><circle cx="7" cy="7" r="1.5"></circle></svg>
+                        <span>{{ $locale === 'km' ? 'បញ្ចុះតម្លៃ' : 'Hot Deals' }}</span>
                     </a>
-                    <a href="{{ route('store.products') }}?category=electronics" class="empty-cat-pill" onclick="closeCartDrawer()">
-                        🎧 {{ $locale === 'km' ? 'អេឡិចត្រូនិក' : 'Electronics' }}
+                    <a href="{{ route('store.products') }}?category=phones" class="empty-cat-pill" onclick="closeCartDrawer()">
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-1px; margin-right:3px;"><rect x="5" y="2" width="14" height="20" rx="3.5"></rect><circle cx="12" cy="18" r="0.8" fill="currentColor"></circle></svg>
+                        <span>{{ $locale === 'km' ? 'ទូរស័ព្ទ' : 'Phones' }}</span>
                     </a>
                     <a href="{{ route('store.products') }}?category=fashion" class="empty-cat-pill" onclick="closeCartDrawer()">
-                        👕 {{ $locale === 'km' ? 'ម៉ូដសម្លៀកបំពាក់' : 'Fashion' }}
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-1px; margin-right:3px;"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                        <span>{{ $locale === 'km' ? 'ម៉ូដសម្លៀកបំពាក់' : 'Fashion' }}</span>
                     </a>
                 </div>
 
                 <a href="{{ route('store.products') }}" class="btn-drawer-browse" onclick="closeCartDrawer()">
-                    ✨ {{ $locale === 'km' ? 'ចាប់ផ្តើមទិញទំនិញឥឡូវនេះ' : 'Start Shopping Now' }}
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="display:inline-block; vertical-align:-2px; margin-right:4px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <span>{{ $locale === 'km' ? 'ចាប់ផ្តើមទិញទំនិញឥឡូវនេះ' : 'Start Shopping Now' }}</span>
                 </a>
 
                 <!-- Trending Recommendations Inside Drawer -->
                 <div class="drawer-recommendations">
                     <div class="rec-title">
-                        <span>🔥 {{ $locale === 'km' ? 'ទំនិញពេញនិយមណែនាំ' : 'Recommended For You' }}</span>
+                        <span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-2px; margin-right:4px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            {{ $locale === 'km' ? 'ទំនិញពេញនិយមណែនាំ' : 'Recommended For You' }}
+                        </span>
                     </div>
                     <div class="rec-list">
                         <div class="rec-card">
@@ -1398,7 +1434,12 @@
             <!-- Promo Coupon Code Strip -->
             <div class="drawer-coupon-wrap">
                 <div class="drawer-coupon-input-group">
-                    <span class="coupon-icon">🏷️</span>
+                    <span class="coupon-icon">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#245943" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                            <circle cx="7" cy="7" r="1.5"></circle>
+                        </svg>
+                    </span>
                     <input type="text" id="drawerCouponInput" placeholder="{{ $locale === 'km' ? 'កូដបញ្ចុះតម្លៃ (ឧ. DARA10)' : 'Promo Code (e.g. DARA10)' }}" autocomplete="off">
                     <button type="button" id="btnApplyDrawerCoupon" onclick="applyDrawerCoupon()">
                         {{ $locale === 'km' ? 'អនុវត្ត' : 'Apply' }}
@@ -1432,9 +1473,18 @@
 
             <!-- Security & Trust Badges Strip -->
             <div class="drawer-trust-badges">
-                <span>🛡️ {{ $locale === 'km' ? 'ទូទាត់សុវត្ថិភាព 100%' : 'Secure Checkout' }}</span>
-                <span>⚡ {{ $locale === 'km' ? 'ដឹកជញ្ជូនរហ័ស' : 'Fast Shipping' }}</span>
-                <span>🔄 {{ $locale === 'km' ? 'ប្តូរទំនិញ 7 ថ្ងៃ' : '7-Day Return' }}</span>
+                <span class="drawer-trust-item">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#2563eb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <span>{{ $locale === 'km' ? 'ទូទាត់សុវត្ថិភាព 100%' : 'Secure Checkout' }}</span>
+                </span>
+                <span class="drawer-trust-item">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    <span>{{ $locale === 'km' ? 'ដឹកជញ្ជូនរហ័ស' : 'Fast Shipping' }}</span>
+                </span>
+                <span class="drawer-trust-item">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#10b981" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                    <span>{{ $locale === 'km' ? 'ប្តូរទំនិញ 7 ថ្ងៃ' : '7-Day Return' }}</span>
+                </span>
             </div>
 
             <button type="button" class="btn-drawer-continue" onclick="closeCartDrawer()">
@@ -2190,7 +2240,7 @@
             if (emptyBox) emptyBox.style.display = 'block';
             if (footer) footer.style.display = 'none';
             if (clearBtn) clearBtn.style.display = 'none';
-            if (fsText) fsText.innerHTML = '🚚 {{ $locale === "km" ? "ដឹកជញ្ជូនឥតគិតថ្លៃសម្រាប់ការកុម្ម៉ង់ចាប់ពី $35.00 ឡើងទៅ" : "Free Delivery on orders ≥ $35.00" }}';
+            if (fsText) fsText.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-2px; margin-right:5px;"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>{{ $locale === "km" ? "ដឹកជញ្ជូនឥតគិតថ្លៃសម្រាប់ការកុម្ម៉ង់ចាប់ពី $35.00 ឡើងទៅ" : "Free Delivery on orders ≥ $35.00" }}';
             if (fsFill) fsFill.style.width = '0%';
             if (fsBadge) fsBadge.textContent = '0%';
             return;
@@ -2198,7 +2248,7 @@
 
         if (emptyBox) emptyBox.style.display = 'none';
         if (footer) footer.style.display = 'block';
-        if (clearBtn) clearBtn.style.display = 'inline-block';
+        if (clearBtn) clearBtn.style.display = 'inline-flex';
 
         let html = '';
         cart.items.forEach(item => {
@@ -2251,7 +2301,7 @@
 
         // Free shipping progression
         if (rawTotal >= 35.00) {
-            if (fsText) fsText.innerHTML = '🎉 <strong>{{ $locale === "km" ? "អបអរសាទរ! ដឹកជញ្ជូនឥតគិតថ្លៃ" : "FREE Delivery Unlocked!" }}</strong>';
+            if (fsText) fsText.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-2px; margin-right:5px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><strong>{{ $locale === "km" ? "អបអរសាទរ! ដឹកជញ្ជូនឥតគិតថ្លៃ" : "FREE Delivery Unlocked!" }}</strong>';
             if (fsFill) fsFill.style.width = '100%';
             if (fsBadge) fsBadge.textContent = '100% ✓';
             if (dlvNotice) {
@@ -2260,7 +2310,7 @@
             }
         } else {
             const diff = 35.00 - rawTotal;
-            if (fsText) fsText.innerHTML = `🚚 {{ $locale === "km" ? "ទិញថែម" : "Add" }} <strong>$${diff.toFixed(2)}</strong> {{ $locale === "km" ? "ទៀត ដើម្បីទទួលបាន ដឹកជញ្ជូនឥតគិតថ្លៃ!" : "more for FREE Delivery!" }}`;
+            if (fsText) fsText.innerHTML = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-2px; margin-right:5px;"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>{{ $locale === "km" ? "ទិញថែម" : "Add" }} <strong>$${diff.toFixed(2)}</strong> {{ $locale === "km" ? "ទៀត ដើម្បីទទួលបាន ដឹកជញ្ជូនឥតគិតថ្លៃ!" : "more for FREE Delivery!" }}`;
             const pct = Math.min(100, Math.round((rawTotal / 35.00) * 100));
             if (fsFill) fsFill.style.width = pct + '%';
             if (fsBadge) fsBadge.textContent = pct + '%';

@@ -18,20 +18,20 @@
                 } elseif ($badgeLabel === 'popular') {
                     $badgeLabel = app()->getLocale() === 'km' ? 'ពេញនិយម' : 'Popular';
                 }
-                $customColor = $product['badge_color'] ?? null;
-                $isPulse = ($product['badge_style'] ?? '') === 'pulse';
+                $cleanLabel = trim(preg_replace('/[^\p{L}\p{N}\s\-\%\.\,\/\(\)]+/u', '', $badgeLabel));
             @endphp
-            <span class="product-badge {{ $isDiscount ? 'discount-badge' : 'highlight-badge' }} {{ $isPulse ? 'badge-pulse-glow' : '' }}"
-                @if ($customColor)
-                    style="background: {{ $customColor }}; border-color: rgba(255,255,255,0.4); color: #ffffff;"
-                @endif
-            >
+            <span class="product-badge {{ $isDiscount ? 'discount-badge' : 'highlight-badge' }}">
                 @if ($isDiscount)
-                    <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                        <circle cx="7" cy="7" r="1.5"></circle>
+                    </svg>
                 @else
-                    <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/></svg>
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
                 @endif
-                <span>{{ $badgeLabel }}</span>
+                <span>{{ $cleanLabel }}</span>
             </span>
         @endif
         <button class="favorite-button" type="button" aria-label="{{ $translations['js']['add_favorite'] }}" data-label-add="{{ $translations['js']['add_favorite'] }}" data-label-remove="{{ $translations['js']['remove_favorite'] }}" aria-pressed="false" title="{{ $translations['js']['add_favorite'] }}">
