@@ -7,8 +7,8 @@
     <!-- Top Greeting & Action Header -->
     <section class="food-welcome-section">
         <div class="welcome-left">
-            <h1 class="welcome-title">Good Morning, {{ \Illuminate\Support\Str::before(auth()->user()?->name ?? 'Admin', ' (') }}! 👋</h1>
-            <p class="welcome-sub">Here’s what’s happening with Dara Market today. System is running at optimal performance.</p>
+            <h1 class="welcome-title">Good Morning, {{ \Illuminate\Support\Str::before(auth()->user()?->name ?? 'Admin', ' (') }}</h1>
+            <p class="welcome-sub">Here’s what’s happening with Collection Trend today.</p>
         </div>
         <div class="welcome-right">
             <div class="date-badge">
@@ -28,14 +28,6 @@
                 </svg>
                 <span>Download Report</span>
             </a>
-            <a href="{{ route('admin.settings.index', ['tab' => 'storefront']) }}" class="btn-download-report" style="background: rgba(22, 83, 55, 0.08); border-color: #b8dac2; color: #165337;" title="កែប្រែផ្ទាំង App ទាំងមូល">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                    <line x1="8" y1="21" x2="16" y2="21"></line>
-                    <line x1="12" y1="17" x2="12" y2="21"></line>
-                </svg>
-                <span>Edit App Widgets</span>
-            </a>
             <a href="{{ route('admin.products.create') }}" class="btn-add-item">
                 <span class="plus-icon">＋</span>
                 <span>Add Product</span>
@@ -43,15 +35,25 @@
         </div>
     </section>
 
-    <!-- Top 4 KPI Metrics -->
-    <section class="food-kpi-grid">
+    <!-- Top 4 KPI Metrics (Drag-and-Drop Reorderable) -->
+    <section class="food-kpi-grid sortable-container" data-sortable="dashboard-kpis">
         <!-- 1. Total Revenue -->
-        <div class="kpi-card" tabindex="0">
+        <div class="kpi-card sortable-item kpi-revenue" data-sortable-item data-kpi-id="revenue" tabindex="0">
+            <div class="kpi-drag-handle" title="Drag to reorder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="9" r="1"></circle>
+                    <circle cx="12" cy="15" r="1"></circle>
+                    <path d="M5 12h14"></path>
+                </svg>
+            </div>
             <div class="kpi-header">
                 <div class="kpi-icon-wrap icon-revenue">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2c-4.714 0-8.55 3.305-9.344 8h18.688c-.794-4.695-4.63-8-9.344-8Z"></path>
+                        <path d="M9 18h.8l2 2.8h-3.6l2-2.8Z"></path>
+                        <path d="M15 18h.8l2 2.8h-3.6l2-2.8Z"></path>
+                        <path d="M19.5 14.2c-1.754-.396-3.68-.396-5.438 0-.244.055-.487.12-.731.19l-.243.069-.243-.069c-.244-.07-.488-.136-.732-.19Z"></path>
+                        <path d="M21 12a9 9 0 0 1-9 9c-4.714 0-8.55-3.305-9.344-8h18.688c-.794 4.695-4.63 8-9.344 8Z"></path>
                     </svg>
                 </div>
                 <span class="kpi-title">Total Revenue</span>
@@ -80,13 +82,21 @@
         </div>
 
         <!-- 2. Total Orders -->
-        <a href="{{ route('admin.orders.index') }}" class="kpi-card kpi-card-link" tabindex="0">
+        <a href="{{ route('admin.orders.index') }}" class="kpi-card sortable-item kpi-orders kpi-card-link" data-sortable-item data-kpi-id="orders" tabindex="0">
+            <div class="kpi-drag-handle" title="Drag to reorder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="9" r="1"></circle>
+                    <circle cx="12" cy="15" r="1"></circle>
+                    <path d="M5 12h14"></path>
+                </svg>
+            </div>
             <div class="kpi-header">
                 <div class="kpi-icon-wrap icon-orders">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></path>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                     </svg>
                 </div>
                 <span class="kpi-title">Total Orders</span>
@@ -115,12 +125,21 @@
         </a>
 
         <!-- 3. New Customers -->
-        <a href="{{ route('admin.customers.index') }}" class="kpi-card kpi-card-link" tabindex="0">
+        <a href="{{ route('admin.customers.index') }}" class="kpi-card sortable-item kpi-customers kpi-card-link" data-sortable-item data-kpi-id="customers" tabindex="0">
+            <div class="kpi-drag-handle" title="Drag to reorder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="9" r="1"></circle>
+                    <circle cx="12" cy="15" r="1"></circle>
+                    <path d="M5 12h14"></path>
+                </svg>
+            </div>
             <div class="kpi-header">
                 <div class="kpi-icon-wrap icon-customers">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></path>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                     </svg>
                 </div>
                 <span class="kpi-title">Customers</span>
@@ -149,13 +168,21 @@
         </a>
 
         <!-- 4. Average Order Value -->
-        <div class="kpi-card" tabindex="0">
+        <div class="kpi-card sortable-item kpi-aov" data-sortable-item data-kpi-id="aov" tabindex="0">
+            <div class="kpi-drag-handle" title="Drag to reorder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="9" r="1"></circle>
+                    <circle cx="12" cy="15" r="1"></circle>
+                    <path d="M5 12h14"></path>
+                </svg>
+            </div>
             <div class="kpi-header">
                 <div class="kpi-icon-wrap icon-aov">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="9" cy="21" r="1"></circle>
-                        <circle cx="20" cy="21" r="1"></circle>
-                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></path>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                     </svg>
                 </div>
                 <span class="kpi-title">Avg. Order Value</span>
@@ -183,6 +210,9 @@
             </div>
         </div>
     </section>
+
+    <!-- Hidden input to persist KPI order -->
+    <input type="hidden" id="dashboardKpiOrder" name="kpi_order" value="">
 
     <!-- Middle Row: Interactive Charts -->
     <div class="food-charts-grid">
@@ -300,31 +330,65 @@
                 </div>
             </div>
 
-            <!-- Bottom Highlights Inside Trend Card -->
-            <div class="trend-stats-footer">
-                <div class="trend-stat-col">
-                    <span class="stat-icon">🛍️</span>
+            <!-- Bottom Highlights Inside Trend Card (Drag-and-Drop Reorderable) -->
+            <div class="trend-stats-footer sortable-container" data-sortable="dashboard-stats">
+                <div class="trend-stat-col sortable-item" data-sortable-item data-stat-id="period-revenue">
+                    <div class="stat-icon-wrap stat-icon-revenue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2c-4.714 0-8.55 3.305-9.344 8h18.688c-.794-4.695-4.63-8-9.344-8Z"></path>
+                            <path d="M9 18h.8l2 2.8h-3.6l2-2.8Z"></path>
+                            <path d="M15 18h.8l2 2.8h-3.6l2-2.8Z"></path>
+                            <path d="M19.5 14.2c-1.754-.396-3.68-.396-5.438 0-.244.055-.487.12-.731.19l-.243.069-.243-.069c-.244-.07-.488-.136-.732-.19Z"></path>
+                            <path d="M21 12a9 9 0 0 1-9 9c-4.714 0-8.55-3.305-9.344-8h18.688c-.794 4.695-4.63 8-9.344 8Z"></path>
+                        </svg>
+                    </div>
                     <div class="stat-meta">
                         <span class="stat-label" id="hlLabel1">Period Revenue</span>
                         <strong class="stat-num" id="hlVal1">${{ number_format($totalRevenue, 2) }}</strong>
                     </div>
                 </div>
-                <div class="trend-stat-col">
-                    <span class="stat-icon">🎁</span>
+                <div class="trend-stat-col sortable-item" data-sortable-item data-stat-id="period-orders">
+                    <div class="stat-icon-wrap stat-icon-orders">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></path>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
                     <div class="stat-meta">
                         <span class="stat-label" id="hlLabel2">Period Orders</span>
                         <strong class="stat-num" id="hlVal2">{{ number_format($totalOrders) }}</strong>
                     </div>
                 </div>
-                <div class="trend-stat-col">
-                    <span class="stat-icon">💳</span>
+                <div class="trend-stat-col sortable-item" data-sortable-item data-stat-id="peak-revenue">
+                    <div class="stat-icon-wrap stat-icon-peak-revenue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2c-4.714 0-8.55 3.305-9.344 8h18.688c-.794-4.695-4.63-8-9.344-8Z"></path>
+                            <path d="M9 18h.8l2 2.8h-3.6l2-2.8Z"></path>
+                            <path d="M15 18h.8l2 2.8h-3.6l2-2.8Z"></path>
+                            <path d="M19.5 14.2c-1.754-.396-3.68-.396-5.438 0-.244.055-.487.12-.731.19l-.243.069-.243-.069c-.244-.07-.488-.136-.732-.19Z"></path>
+                            <path d="M21 12a9 9 0 0 1-9 9c-4.714 0-8.55-3.305-9.344-8h18.688c-.794 4.695-4.63 8-9.344 8Z"></path>
+                            <polyline points="12 22 12 14"></polyline>
+                            <polyline points="22 12 14 12"></polyline>
+                        </svg>
+                    </div>
                     <div class="stat-meta">
                         <span class="stat-label" id="hlLabel3">Peak Revenue</span>
                         <strong class="stat-num" id="hlVal3">$5,600 <small>| Sat</small></strong>
                     </div>
                 </div>
-                <div class="trend-stat-col">
-                    <span class="stat-icon">🛵</span>
+                <div class="trend-stat-col sortable-item" data-sortable-item data-stat-id="peak-orders">
+                    <div class="stat-icon-wrap stat-icon-peak-orders">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></path>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            <polyline points="12 22 12 14"></polyline>
+                            <polyline points="22 12 14 12"></polyline>
+                        </svg>
+                    </div>
                     <div class="stat-meta">
                         <span class="stat-label" id="hlLabel4">Peak Orders</span>
                         <strong class="stat-num" id="hlVal4">46 <small>| Sat</small></strong>
@@ -332,6 +396,9 @@
                 </div>
             </div>
         </section>
+
+        <!-- Hidden input to persist dashboard stats order -->
+        <input type="hidden" id="dashboardStatsOrder" name="stats_order" value="">
 
         <!-- Orders by Category (Dara Market Categories) -->
         <section class="food-card card-category">
@@ -1012,6 +1079,73 @@ function resetDonut() {
 // Initialize on page load
 window.addEventListener('DOMContentLoaded', function() {
     renderHoverColumns(trendDatasets.week);
+    initDashboardSortables();
+});
+
+// ========================================================
+// DASHBOARD DRAG-AND-DROP SORTABLE (SortableJS)
+// ========================================================
+
+const dashSortableScript = document.createElement('script');
+dashSortableScript.src = 'https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js';
+dashSortableScript.onload = function() {
+    // KPI Cards Sortable
+    const kpiContainer = document.querySelector('.food-kpi-grid[data-sortable="dashboard-kpis"]');
+    if (kpiContainer) {
+        new Sortable(kpiContainer, {
+            animation: 150,
+            handle: '.kpi-drag-handle',
+            ghostClass: 'sortable-ghost',
+            chosenClass: 'sortable-chosen',
+            dragClass: 'is-dragging',
+            onEnd: function() {
+                saveDashboardKpiOrder();
+            }
+        });
+    }
+
+    // Dashboard Stats Sortable
+    const statsContainer = document.querySelector('.trend-stats-footer[data-sortable="dashboard-stats"]');
+    if (statsContainer) {
+        new Sortable(statsContainer, {
+            animation: 150,
+            handle: '.stat-icon-wrap',
+            ghostClass: 'sortable-ghost',
+            chosenClass: 'sortable-chosen',
+            dragClass: 'is-dragging',
+            onEnd: function() {
+                saveDashboardStatsOrder();
+            }
+        });
+    }
+};
+document.head.appendChild(dashSortableScript);
+
+function getDashboardOrder(containerId) {
+    const container = document.querySelector(`[data-sortable="${containerId}"]`);
+    if (!container) return [];
+    const items = container.querySelectorAll('[data-sortable-item]');
+    return Array.from(items).map(el => el.dataset.kpiId || el.dataset.statId);
+}
+
+function saveDashboardKpiOrder() {
+    const input = document.getElementById('dashboardKpiOrder');
+    const order = getDashboardOrder('dashboard-kpis');
+    if (input) input.value = JSON.stringify(order);
+}
+
+function saveDashboardStatsOrder() {
+    const input = document.getElementById('dashboardStatsOrder');
+    const order = getDashboardOrder('dashboard-stats');
+    if (input) input.value = JSON.stringify(order);
+}
+
+// Auto-save order on any form submit (if dashboard has forms)
+document.querySelectorAll('form').forEach(form => {
+    form.addEventListener('submit', function() {
+        saveDashboardKpiOrder();
+        saveDashboardStatsOrder();
+    });
 });
 </script>
 @endsection

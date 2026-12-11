@@ -7,10 +7,7 @@
     <div class="container checkout-inner">
         <!-- Breadcrumbs & Heading -->
         <nav class="checkout-breadcrumbs" aria-label="Breadcrumb">
-            <a href="{{ route('store.home') }}">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px; margin-right:4px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
-                {{ $locale === 'km' ? 'ទំព័រដើម' : 'Home' }}
-            </a>
+            <a href="{{ route('store.home') }}">{{ $locale === 'km' ? 'ទំព័រដើម' : 'Home' }}</a>
             <span class="sep">/</span>
             <a href="{{ route('store.products') }}">{{ $locale === 'km' ? 'ទំនិញ' : 'Products' }}</a>
             <span class="sep">/</span>
@@ -18,12 +15,6 @@
         </nav>
 
         <div class="checkout-heading-box">
-            <div class="checkout-badge-strip">
-                <span class="checkout-eyebrow">
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" style="margin-right: 4px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                    FAST & SECURE CHECKOUT • ទូទាត់រហ័ស & សុវត្ថិភាព 100%
-                </span>
-            </div>
             <h1 class="checkout-title">{{ $locale === 'km' ? 'ការទូទាត់ប្រាក់ & បញ្ជាក់ការកុម្ម៉ង់' : 'Order Checkout & Payment' }}</h1>
             <p class="checkout-subtitle">{{ $locale === 'km' ? 'សូមបំពេញព័ត៌មានដឹកជញ្ជូនរបស់អ្នកទទួល និងជ្រើសរើសវិធីសាស្ត្រទូទាត់ប្រាក់ខាងក្រោម' : 'Please provide recipient shipping details and choose your preferred payment method.' }}</p>
         </div>
@@ -46,7 +37,6 @@
                     <div class="checkout-fields-grid">
                         <div class="form-group full-width">
                             <label for="cust_name">
-                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                                 <span>{{ $locale === 'km' ? 'ឈ្មោះពេញរបស់អ្នកទទួល' : 'Full Name' }} <span class="req-star">*</span></span>
                             </label>
                             <input
@@ -62,7 +52,6 @@
 
                         <div class="form-group">
                             <label for="cust_phone">
-                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                                 <span>{{ $locale === 'km' ? 'លេខទូរស័ព្ទ (Phone / Telegram)' : 'Phone Number' }} <span class="req-star">*</span></span>
                             </label>
                             <input
@@ -78,7 +67,6 @@
 
                         <div class="form-group">
                             <label for="cust_email">
-                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                                 <span>{{ $locale === 'km' ? 'អ៊ីមែល (Email) - មិនទាមទារ' : 'Email Address (Optional)' }}</span>
                             </label>
                             <input
@@ -93,7 +81,6 @@
 
                         <div class="form-group full-width">
                             <label for="cust_province">
-                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                                 <span>{{ $locale === 'km' ? 'រាជធានី / ខេត្ត' : 'City / Province' }} <span class="req-star">*</span></span>
                             </label>
                             <select id="cust_province" name="province" class="checkout-select" onchange="calculateShippingByProvince(this.value)" required>
@@ -112,7 +99,6 @@
 
                         <div class="form-group full-width">
                             <label for="cust_address">
-                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                                 <span>{{ $locale === 'km' ? 'អាសយដ្ឋានលម្អិត (ផ្ទះលេខ, ផ្លូវ, សង្កាត់, ខណ្ឌ)' : 'Street Address / Sangkat / Khan' }} <span class="req-star">*</span></span>
                             </label>
                             <textarea
@@ -127,7 +113,6 @@
 
                         <div class="form-group full-width">
                             <label for="cust_notes">
-                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                                 <span>{{ $locale === 'km' ? 'កំណត់ចំណាំផ្សេងៗ (Order Notes) - មិនទាមទារ' : 'Delivery Notes (Optional)' }}</span>
                             </label>
                             <input
@@ -170,12 +155,6 @@
                                 <p class="payment-desc">
                                     {{ $locale === 'km' ? 'ស្កេនទូទាត់ភ្លាមៗជាមួយ ABA Mobile ឬកម្មវិធីធនាគារណាក៏បាន (Bakong, ACLEDA, Wing...) ដោយសុវត្ថិភាព 100%' : 'Scan instantly with ABA Mobile or any Bakong banking app in Cambodia.' }}
                                 </p>
-                                <div class="payment-bank-chips">
-                                    <span class="chip-bank chip-aba">ABA Mobile</span>
-                                    <span class="chip-bank">Bakong</span>
-                                    <span class="chip-bank">ACLEDA</span>
-                                    <span class="chip-bank">Wing</span>
-                                </div>
                             </div>
                         </label>
 
@@ -196,10 +175,6 @@
                                 <p class="payment-desc">
                                     {{ $locale === 'km' ? 'ទូទាត់តាមប្រព័ន្ធបាគង ឬធនាគារក្នុងស្រុកទាំងអស់ដោយសុវត្ថិភាពខ្ពស់' : 'Support all National Bakong member banks and e-wallets.' }}
                                 </p>
-                                <div class="payment-bank-chips">
-                                    <span class="chip-bank chip-bakong">National KHQR</span>
-                                    <span class="chip-bank">All Banks</span>
-                                </div>
                             </div>
                         </label>
 
@@ -212,7 +187,9 @@
                             <div class="payment-card-body">
                                 <div class="payment-head-row">
                                     <div class="payment-brand">
-                                        <span class="pay-logo-badge logo-cod">💵</span>
+                                        <span class="pay-logo-badge logo-cod">
+                                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
+                                        </span>
                                         <strong>{{ $locale === 'km' ? 'ទូទាត់ពេលទទួលទំនិញ (Cash on Delivery)' : 'Cash on Delivery (COD)' }}</strong>
                                     </div>
                                     <span class="pay-checkmark-icon">✓</span>
@@ -289,19 +266,11 @@
                         </span>
                     </button>
 
-                    <!-- Trust & Guarantee Badge -->
+                    <!-- Trust & Guarantee Footer -->
                     <div class="checkout-trust-box">
                         <div class="trust-item">
-                            <span class="trust-icon">🛡️</span>
-                            <span>{{ $locale === 'km' ? 'ទំនិញសុទ្ធ 100% ធានាសុវត្ថិភាព' : '100% Authentic Guarantee' }}</span>
-                        </div>
-                        <div class="trust-item">
-                            <span class="trust-icon">⚡</span>
-                            <span>{{ $locale === 'km' ? 'ដឹកជញ្ជូនរហ័ស 24-48 ម៉ោង' : 'Fast Delivery 24-48h' }}</span>
-                        </div>
-                        <div class="trust-item">
-                            <span class="trust-icon">🔒</span>
-                            <span>{{ $locale === 'km' ? 'ទូទាត់តាម KHQR មានសុវត្ថិភាពខ្ពស់' : 'Bank-Grade Secure KHQR' }}</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#16a34a" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            <span>{{ $locale === 'km' ? 'ការទូទាត់មានសុវត្ថិភាពខ្ពស់ • ធានាទំនិញសុទ្ធ 100%' : 'Encrypted Checkout • 100% Authentic Guarantee' }}</span>
                         </div>
                     </div>
                 </div>
@@ -1253,8 +1222,11 @@ async function submitCheckoutOrder(e) {
                 updateCart({ count: 0, total: 0, items: [] });
             }
 
-            // Redirect to success page
-            window.location.href = data.redirect_url;
+            // Redirect to success page (open invoice directly for COD)
+            const targetUrl = formData.payment_method === 'cod'
+                ? data.redirect_url + (data.redirect_url.includes('?') ? '&' : '?') + 'invoice=1'
+                : data.redirect_url;
+            window.location.href = targetUrl;
         } else {
             alert(data.message || 'មានបញ្ហាក្នុងការកុម្ម៉ង់ សូមព្យាយាមម្តងទៀត។ (Failed to place order)');
             submitBtn.disabled = false;
@@ -1270,4 +1242,67 @@ async function submitCheckoutOrder(e) {
     }
 }
 </script>
+
+<style>
+/* Professional Checkout Refinements */
+.checkout-breadcrumbs {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-bottom: 14px !important;
+}
+.checkout-card,
+.checkout-summary-card {
+    border-radius: 18px !important;
+    border: 1px solid #e2ebe4 !important;
+    box-shadow: 0 8px 28px -8px rgba(16, 41, 31, 0.07) !important;
+}
+.checkout-summary-card {
+    position: sticky !important;
+    top: 24px !important;
+}
+.checkout-input,
+.checkout-select,
+.checkout-textarea {
+    background: #ffffff !important;
+    border: 1.5px solid #dce5de !important;
+    border-radius: 12px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+.checkout-input:focus,
+.checkout-select:focus,
+.checkout-textarea:focus {
+    border-color: #173e2c !important;
+    box-shadow: 0 0 0 3.5px rgba(36, 89, 67, 0.12) !important;
+}
+.payment-option-card {
+    border-radius: 14px !important;
+    border: 1.5px solid #e2ebe4 !important;
+    transition: all 0.2s ease !important;
+}
+.payment-option-card.is-selected {
+    border-color: #173e2c !important;
+    background: #f8fbf9 !important;
+    box-shadow: 0 4px 14px rgba(23, 62, 44, 0.08) !important;
+}
+.btn-place-order {
+    height: 48px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, #10291f 0%, #173e2c 55%, #245943 100%) !important;
+    border: 1px solid rgba(216, 169, 98, 0.35) !important;
+    box-shadow: 0 8px 22px -4px rgba(16, 41, 31, 0.35) !important;
+}
+.checkout-trust-box {
+    border-top: 1px solid #edf2ee !important;
+    padding-top: 14px !important;
+    margin-top: 16px !important;
+    justify-content: center !important;
+}
+.checkout-trust-box .trust-item {
+    justify-content: center !important;
+    font-size: 11.5px !important;
+    color: #64748b !important;
+}
+</style>
 @endsection

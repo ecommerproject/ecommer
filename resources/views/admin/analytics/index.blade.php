@@ -7,7 +7,6 @@
     <!-- Header with Breadcrumb & Time Range Filter -->
     <div class="admin-page-heading">
         <div class="heading-content">
-            <span class="admin-eyebrow">STORE PERFORMANCE & INTELLIGENCE</span>
             <h1>Business Analytics</h1>
             <p>Track live sales revenue, average order value, conversion trends, and top-selling product categories.</p>
         </div>
@@ -45,7 +44,6 @@
         <div class="analytics-kpi-card">
             <div class="kpi-header">
                 <span class="kpi-label">Total Orders</span>
-                <span class="kpi-growth-badge neutral">Active</span>
             </div>
             <div class="kpi-value">{{ $kpis['total_orders'] }}</div>
             <div class="kpi-subtext">Completed & processing</div>
@@ -63,7 +61,6 @@
         <div class="analytics-kpi-card">
             <div class="kpi-header">
                 <span class="kpi-label">Fulfillment Rate</span>
-                <span class="kpi-growth-badge positive">{{ $kpis['completion_rate'] }}%</span>
             </div>
             <div class="kpi-value">{{ $kpis['completion_rate'] }}%</div>
             <div class="kpi-subtext">Delivered on schedule</div>
@@ -192,28 +189,28 @@
                 </div>
                 <div class="region-stats-list">
                     <div class="region-row">
-                        <span class="region-name">📍 Phnom Penh (Capital)</span>
+                        <span class="region-name">Phnom Penh (Capital)</span>
                         <div class="region-bar-wrap">
                             <div class="region-bar" style="width: 72%; background: var(--food-primary);"></div>
                         </div>
                         <span class="region-pct">72%</span>
                     </div>
                     <div class="region-row">
-                        <span class="region-name">📍 Siem Reap</span>
+                        <span class="region-name">Siem Reap</span>
                         <div class="region-bar-wrap">
                             <div class="region-bar" style="width: 14%; background: var(--food-accent);"></div>
                         </div>
                         <span class="region-pct">14%</span>
                     </div>
                     <div class="region-row">
-                        <span class="region-name">📍 Battambang</span>
+                        <span class="region-name">Battambang</span>
                         <div class="region-bar-wrap">
                             <div class="region-bar" style="width: 8%; background: #2563eb;"></div>
                         </div>
                         <span class="region-pct">8%</span>
                     </div>
                     <div class="region-row">
-                        <span class="region-name">📍 Sihanoukville</span>
+                        <span class="region-name">Sihanoukville</span>
                         <div class="region-bar-wrap">
                             <div class="region-bar" style="width: 6%; background: #7d8981;"></div>
                         </div>
@@ -224,4 +221,38 @@
         </div>
     </div>
 </div>
+
+<style>
+/* Clean SaaS Analytics Polish */
+.analytics-kpi-card,
+.analytics-chart-panel,
+.analytics-card {
+    border-radius: 16px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03) !important;
+}
+.analytics-kpi-card::before {
+    display: none !important;
+}
+.analytics-kpi-card .kpi-value {
+    color: #0f172a !important;
+}
+.analytics-range-selector {
+    border-radius: 10px !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    padding: 3px !important;
+}
+.analytics-range-selector .range-pill {
+    border-radius: 8px !important;
+}
+.barchart-bar-track {
+    border-radius: 10px !important;
+    background: #f1f5f9 !important;
+}
+.barchart-bar-fill.has-sales {
+    border-radius: 10px !important;
+    background: linear-gradient(180deg, #245943 0%, #173e2c 100%) !important;
+}
+</style>
 @endsection

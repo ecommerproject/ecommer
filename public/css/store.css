@@ -3280,27 +3280,24 @@ button { color: inherit; }
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 5px 14px 5px 10px;
-    border-radius: 32px;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 8px 22px rgba(16, 41, 31, 0.09);
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
     transition: all 0.25s ease;
 }
 
 .hero-controls-dock:hover {
-    background: #ffffff;
-    box-shadow: 0 10px 28px rgba(16, 41, 31, 0.14);
+    background: transparent;
+    box-shadow: none;
 }
 
 .hero-dock-arrow {
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     border: none;
-    background: rgba(36, 89, 67, 0.08);
+    background: transparent;
     color: #1e4f3a;
     display: grid;
     place-items: center;
@@ -3310,9 +3307,9 @@ button { color: inherit; }
 }
 
 .hero-dock-arrow:hover {
-    background: #10291f;
-    color: #ffffff;
-    transform: scale(1.1);
+    background: transparent;
+    color: #10291f;
+    transform: scale(1.15);
 }
 
 .hero-pagination-dots {
@@ -3343,9 +3340,7 @@ button { color: inherit; }
     font-family: "DM Sans", sans-serif;
     color: #245943;
     letter-spacing: 0.5px;
-    margin-left: 2px;
-    padding-left: 8px;
-    border-left: 1px solid #d4ded7;
+    margin-left: 4px;
 }
 
 /* ========================================================

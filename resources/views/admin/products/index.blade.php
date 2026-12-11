@@ -4,10 +4,9 @@
 
 @section('content')
 <div class="admin-products-view">
-    <!-- Header with Breadcrumbs & Action Buttons -->
+    <!-- Header & Action Buttons -->
     <div class="admin-page-heading">
         <div class="heading-content">
-            <span class="admin-eyebrow">YOUR CATALOG</span>
             <h1>Products <span style="font-size: 16px; font-weight: 600; color: var(--food-muted); vertical-align: middle;">({{ $products->total() }})</span></h1>
             <p>Update product details, control inventory, and manage storefront visibility.</p>
         </div>
@@ -20,13 +19,6 @@
                 </svg>
                 <span>Export CSV</span>
             </a>
-            <a href="{{ route('store.home') }}" target="_blank" class="admin-secondary-button" title="Open Storefront Homepage in new tab">
-                <span>View Storefront</span>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-            </a>
             <a class="admin-primary-button" href="{{ route('admin.products.create') }}">
                 <span class="btn-plus">＋</span>
                 <span>Add product</span>
@@ -34,9 +26,9 @@
         </div>
     </div>
 
-    <!-- Catalog Quick Stat Cards (Harmonized with Luxury Inventory Style) -->
+    <!-- Catalog Quick Stat Cards -->
     <div class="inv-stats-grid products-stats-grid">
-        <a href="{{ route('admin.products.index', ['status' => 'all']) }}" class="inv-stat-card card-primary {{ ($filters['status'] ?? 'all') === 'all' ? 'is-selected' : '' }}">
+        <a href="{{ route('admin.products.index', ['status' => 'all']) }}" class="inv-stat-card {{ ($filters['status'] ?? 'all') === 'all' ? 'is-selected' : '' }}">
             <div class="inv-stat-icon icon-primary">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
@@ -44,16 +36,15 @@
                 </svg>
             </div>
             <div class="inv-stat-info">
-                <span class="inv-stat-label">Total Catalog • ទំនិញសរុប</span>
+                <span class="inv-stat-label">Total Catalog</span>
                 <div class="inv-stat-val-row">
                     <span class="inv-stat-num" id="statCountTotal">{{ $stats['total'] ?? $products->total() }}</span>
-                    <span class="inv-stat-badge badge-green">All SKUs</span>
                 </div>
-                <span class="inv-stat-sub">Total products in store catalog</span>
+                <span class="inv-stat-sub">All products in catalog</span>
             </div>
         </a>
 
-        <a href="{{ route('admin.products.index', ['status' => 'active']) }}" class="inv-stat-card card-primary {{ ($filters['status'] ?? '') === 'active' ? 'is-selected' : '' }}">
+        <a href="{{ route('admin.products.index', ['status' => 'active']) }}" class="inv-stat-card {{ ($filters['status'] ?? '') === 'active' ? 'is-selected' : '' }}">
             <div class="inv-stat-icon icon-primary">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -61,16 +52,15 @@
                 </svg>
             </div>
             <div class="inv-stat-info">
-                <span class="inv-stat-label">Active (Live) • កំពុងដាក់លក់</span>
+                <span class="inv-stat-label">Active (Live)</span>
                 <div class="inv-stat-val-row">
                     <span class="inv-stat-num text-success" id="statCountActive">{{ $stats['active'] ?? 0 }}</span>
-                    <span class="inv-stat-badge badge-green">Visible</span>
                 </div>
-                <span class="inv-stat-sub">Live & purchasable on storefront</span>
+                <span class="inv-stat-sub">Visible on storefront</span>
             </div>
         </a>
 
-        <a href="{{ route('admin.products.index', ['status' => 'hidden']) }}" class="inv-stat-card card-gold {{ ($filters['status'] ?? '') === 'hidden' ? 'is-selected' : '' }}">
+        <a href="{{ route('admin.products.index', ['status' => 'hidden']) }}" class="inv-stat-card {{ ($filters['status'] ?? '') === 'hidden' ? 'is-selected' : '' }}">
             <div class="inv-stat-icon icon-gold">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
@@ -78,28 +68,26 @@
                 </svg>
             </div>
             <div class="inv-stat-info">
-                <span class="inv-stat-label">Hidden / Draft • បានលាក់</span>
+                <span class="inv-stat-label">Hidden / Draft</span>
                 <div class="inv-stat-val-row">
                     <span class="inv-stat-num text-muted" id="statCountHidden">{{ $stats['hidden'] ?? 0 }}</span>
-                    <span class="inv-stat-badge {{ ($stats['hidden'] ?? 0) > 0 ? 'badge-alert-amber' : 'badge-green' }}">{{ ($stats['hidden'] ?? 0) > 0 ? 'Draft' : 'None' }}</span>
                 </div>
-                <span class="inv-stat-sub">Unpublished or hidden items</span>
+                <span class="inv-stat-sub">Unpublished items</span>
             </div>
         </a>
 
-        <a href="{{ route('admin.products.index', ['status' => 'new']) }}" class="inv-stat-card card-warning {{ ($filters['status'] ?? '') === 'new' ? 'is-selected' : '' }}">
+        <a href="{{ route('admin.products.index', ['status' => 'new']) }}" class="inv-stat-card {{ ($filters['status'] ?? '') === 'new' ? 'is-selected' : '' }}">
             <div class="inv-stat-icon icon-warning">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                 </svg>
             </div>
             <div class="inv-stat-info">
-                <span class="inv-stat-label">New Arrivals • ទំនិញទើបមកដល់</span>
+                <span class="inv-stat-label">New Arrivals</span>
                 <div class="inv-stat-val-row">
                     <span class="inv-stat-num text-amber" id="statCountNew">{{ $stats['new'] ?? 0 }}</span>
-                    <span class="inv-stat-badge badge-alert-amber">Featured</span>
                 </div>
-                <span class="inv-stat-sub">Marked as new arrivals</span>
+                <span class="inv-stat-sub">Featured new items</span>
             </div>
         </a>
     </div>
@@ -178,14 +166,12 @@
                         <th class="col-check">
                             <input type="checkbox" id="selectAllCheckbox" class="custom-checkbox" title="Select all products" onchange="toggleSelectAll(this)">
                         </th>
-                        <th style="min-width: 240px;">Product</th>
+                        <th style="min-width: 260px;">Product</th>
                         <th>Category</th>
                         <th>Stock</th>
                         <th>Price</th>
-                        <th>Rating</th>
                         <th>Status</th>
                         <th>New Arrival</th>
-                        <th>Order</th>
                         <th style="text-align: right;">Actions</th>
                     </tr>
                 </thead>
@@ -199,23 +185,10 @@
                                 <div class="admin-product-cell">
                                     <div class="product-thumb-wrap" onclick="previewImage('{{ $product->image_url }}', '{{ addslashes($product->name_en) }}')" title="Click to zoom image">
                                         <img src="{{ $product->image_url }}" alt="{{ $product->name_en }}" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'50\' height=\'50\' viewBox=\'0 0 50 50\'><rect width=\'50\' height=\'50\' fill=\'%23f3f4f6\'/><text x=\'25\' y=\'30\' font-size=\'18\' text-anchor=\'middle\'>🛍️</text></svg>';">
-                                        @if ($product->badge)
-                                            @php($isBadgeDiscount = str_contains($product->badge, '%') || str_contains($product->badge, '-') || str_contains($product->badge, '⚡'))
-                                            <span class="thumb-badge {{ $isBadgeDiscount ? 'badge-discount-red' : '' }}">{{ $product->badge }}</span>
-                                        @endif
                                     </div>
                                     <div class="product-info-text">
-                                        <div class="product-title-line">
-                                            <a href="{{ route('admin.products.edit', $product) }}" class="product-name-en" title="Edit this product">{{ $product->name_en }}</a>
-                                            <span class="product-sku-pill">{{ $product->sku }}</span>
-                                            <a href="{{ route('store.products.show', $product) }}" target="_blank" class="product-live-link" title="Open product in Storefront ↗">
-                                                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
-                                                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                                                    <polyline points="7 7 17 7 17 17"></polyline>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                        <span class="product-name-km">{{ $product->name_km }}</span>
+                                        <a href="{{ route('admin.products.edit', $product) }}" class="product-name-en" title="Edit this product">{{ $product->name_en }}</a>
+                                        <span class="product-name-km">{{ $product->name_km }} <span class="product-sku-muted">• {{ $product->sku }}</span></span>
                                     </div>
                                 </div>
                             </td>
@@ -226,11 +199,11 @@
                             </td>
                             <td>
                                 @if (($product->stock ?? 45) <= 0)
-                                    <span class="stock-tag stock-tag-out">✕ Out</span>
+                                    <span class="stock-tag stock-tag-out">Out of stock</span>
                                 @elseif (($product->stock ?? 45) <= 10)
-                                    <span class="stock-tag stock-tag-low">⚠ {{ $product->stock ?? 10 }} left</span>
+                                    <span class="stock-tag stock-tag-low">{{ $product->stock ?? 10 }} left</span>
                                 @else
-                                    <span class="stock-tag stock-tag-in">✓ {{ $product->stock ?? 45 }} in stock</span>
+                                    <span class="stock-tag stock-tag-in">{{ $product->stock ?? 45 }} in stock</span>
                                 @endif
                             </td>
                             <td>
@@ -239,12 +212,6 @@
                                     @if ($product->old_price && $product->old_price > $product->price)
                                         <span class="price-original">${{ number_format((float) $product->old_price, 2) }}</span>
                                     @endif
-                                </div>
-                            </td>
-                            <td>
-                                <div class="rating-cell">
-                                    <span class="star-icon">★</span>
-                                    <span class="rating-num">{{ number_format((float) $product->rating, 1) }}</span>
                                 </div>
                             </td>
                             <td>
@@ -264,14 +231,11 @@
                                         class="new-toggle-btn {{ $product->is_new ? 'is-featured' : 'is-standard' }}" 
                                         title="Click to toggle New Arrival tag">
                                     @if ($product->is_new)
-                                        <span class="new-arrival-pill">✦ New arrival</span>
+                                        <span class="new-arrival-pill">New arrival</span>
                                     @else
-                                        <span class="standard-pill">Featured</span>
+                                        <span class="standard-pill">Standard</span>
                                     @endif
                                 </button>
-                            </td>
-                            <td>
-                                <span class="sort-order-badge">#{{ $product->sort_order }}</span>
                             </td>
                             <td style="text-align: right;">
                                 <div class="admin-row-actions">
@@ -604,4 +568,79 @@ function showToast(message, icon = '✓') {
     }, 3200);
 }
 </script>
+
+<style>
+/* Clean SaaS Stat Cards & Header Refinements */
+.products-stats-grid .inv-stat-card {
+    border-radius: 14px !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+}
+.products-stats-grid .inv-stat-card::before,
+.products-stats-grid .inv-stat-card::after {
+    display: none !important;
+}
+.products-stats-grid .inv-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06) !important;
+    border-color: #cbd5e1 !important;
+}
+.products-stats-grid .inv-stat-card.is-selected {
+    border-color: #245943 !important;
+    background: #f8fbf9 !important;
+    box-shadow: 0 4px 14px rgba(36, 89, 67, 0.1) !important;
+}
+.admin-products-card {
+    border-radius: 16px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04) !important;
+    overflow: hidden;
+}
+.modern-filter-bar {
+    background: #f8fafc !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 14px 18px !important;
+}
+.modern-products-table thead th {
+    background: #f8fafc !important;
+    color: #64748b !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    padding: 12px 16px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+.modern-products-table tbody td {
+    padding: 14px 16px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    vertical-align: middle !important;
+}
+.modern-products-table tbody tr:hover {
+    background: #fafcfb !important;
+}
+.product-thumb-wrap {
+    width: 46px !important;
+    height: 46px !important;
+    border-radius: 10px !important;
+    border: 1px solid #e2e8f0 !important;
+    overflow: hidden !important;
+}
+.product-name-en {
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+}
+.product-name-km {
+    font-size: 12px !important;
+    color: #64748b !important;
+}
+.product-sku-muted {
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    color: #94a3b8;
+}
+</style>
 @endsection

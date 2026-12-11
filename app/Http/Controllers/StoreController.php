@@ -914,4 +914,133 @@ class StoreController extends Controller
             'badge_style' => $product->badge_style ?? 'solid',
         ];
     }
+
+    public function aiAssistant(Request $request): \Illuminate\Http\JsonResponse
+    {
+        $validated = $request->validate([
+            'message' => ['required', 'string', 'max:300'],
+            'locale' => ['nullable', 'string', 'in:km,en'],
+        ]);
+
+        $locale = $validated['locale'] ?? $this->resolveLocale($request);
+        $isKm = $locale === 'km';
+        $raw = trim($validated['message']);
+        $q = mb_strtolower($raw, 'UTF-8');
+
+        $categoryMap = [
+            'perfumes' => ['ទឹកអប់', 'perfume', 'perfumes', 'fragrance', 'scent', 'cologne', 'chanel', 'dior'],
+            'phones' => ['ទូរស័ព្ទ', 'phone', 'phones', 'iphone', 'samsung', 'pixel', 'mobile', 'smartphone'],
+            'computers' => ['កុំព្យូទ័រ', 'computer', 'computers', 'laptop', 'macbook', 'pc', 'rog', 'dell'],
+            'fashion' => ['ខោអាវ', 'សម្លៀកបំពាក់', 'កាបូប', 'fashion', 'bag', 'backpack', 'shirt', 'hoodie', 'sneaker', 'shoe'],
+            'beauty' => ['សម្រស់', 'ថែរក្សា', 'ស្បែក', 'beauty', 'skincare', 'serum', 'cream', 'sunscreen'],
+        ];
+
+        $matchedCategory = null;
+        foreach ($categoryMap as $catKey => $keywords) {
+            foreach ($keywords as $kw) {
+                if (str_contains($q, $kw)) {
+                    $matchedCategory = $catKey;
+                    break 2;
+                }
+            }
+        }
+
+        $maxPrice = null;
+        if (preg_match('/(?:ក្រោម|under|below|<)\s*\$?\s*(\d+(?:\.\d+)?)/iu', $raw, $m)) {
+            $maxPrice = (float) $m[1];
+        }
+
+        $wantsDeals = preg_match('/(ប្រូម៉ូសិន|បញ្ចុះតម្លៃ|កូដ|deal|deals|discount|sale|promo|coupon|voucher)/iu', $raw) === 1;
+        $wantsNew = preg_match('/(ថ្មី|new|arrival|latest)/iu', $raw) === 1;
+        $wantsShipping = preg_match('/(ដឹក|shipping|delivery|free)/iu', $raw) === 1;
+        $wantsTrack = preg_match('/(តាមដាន|track|order|កុម្ម៉ង់|ស្ថានភាព)/iu', $raw) === 1;
+
+        $action = null;
+        $reply = '';
+        $productsQuery = Product::query()->where('is_active', true);
+
+        if ($wantsTrack) {
+            $action = 'track_order';
+            $reply = $isKm
+                ? 'អ្នកអាចពិនិត្យស្ថានភាពការកុម្ម៉ង់បានភ្លាមៗដោយប្រើលេខសម្គាល់ការកុម្ម៉ង់ (ឧ. ORD-2026-6208)។ ចុចប៊ូតុងខាងក្រោមដើម្បីបើកប្រអប់តាមដាន!'
+                : 'You can check your shipment status anytime using your Order Number (e.g. ORD-2026-6208). Click the button below to open Track Order!';
+            $products = collect();
+        } elseif ($wantsShipping && !$matchedCategory && !$wantsDeals) {
+            $reply = $isKm
+                ? '🚚 ការដឹកជញ្ជូនរហ័សទាន់ចិត្ត 24-48 ម៉ោងទូទាំងប្រទេស! ពិសេស **ដឹកជញ្ជូនឥតគិតថ្លៃ (FREE)** សម្រាប់ការកុម្ម៉ង់ចាប់ពី $35.00 ឡើងទៅ។'
+                : '🚚 Fast 24–48h delivery nationwide! Enjoy **FREE Shipping** on all orders of $35.00 or more.';
+            $products = $productsQuery->orderByDesc('rating')->limit(3)->get();
+        } else {
+            if ($matchedCategory) {
+                $productsQuery->where('category', $matchedCategory);
+            }
+            if ($maxPrice !== null) {
+                $productsQuery->where('price', '<=', $maxPrice);
+            }
+            if ($wantsDeals) {
+                $productsQuery->whereColumn('old_price', '>', 'price');
+            }
+            if ($wantsNew) {
+                $productsQuery->where('is_new', true);
+            }
+
+            if (!$matchedCategory && $maxPrice === null && !$wantsDeals && !$wantsNew) {
+                $productsQuery->where(function ($sub) use ($raw): void {
+                    $sub->where('name_km', 'like', "%{$raw}%")
+                        ->orWhere('name_en', 'like', "%{$raw}%")
+                        ->orWhere('category', 'like', "%{$raw}%");
+                });
+            }
+
+            $products = $productsQuery->orderByDesc('rating')->orderBy('sort_order')->limit(4)->get();
+
+            if ($products->isEmpty()) {
+                $products = Product::query()
+                    ->where('is_active', true)
+                    ->orderByDesc('rating')
+                    ->limit(3)
+                    ->get();
+                $reply = $isKm
+                    ? 'សូមអភ័យទោស ខ្ញុំមិនទាន់រកឃើញទំនិញដែលត្រូវគ្នាទាំងស្រុងទេ ប៉ុន្តែនេះជាទំនិញពេញនិយមដែលអ្នកអាចចូលចិត្ត៖'
+                    : "I couldn't find an exact match, but here are our top-rated picks you might love:";
+            } elseif ($wantsDeals) {
+                $reply = $isKm
+                    ? '🎁 អ្នកអាចប្រើកូដបញ្ចុះតម្លៃ **DARA20** ($20 OFF ≥ $80), **DARA10** (10% OFF) ឬ **FREESHIP** នៅក្នុងកន្ត្រកទំនិញ! នេះជាទំនិញកំពុងបញ្ចុះតម្លៃ៖'
+                    : '🎁 Use promo codes **DARA20** ($20 OFF ≥ $80), **DARA10** (10% OFF), or **FREESHIP** in your cart! Here are current deals:';
+            } elseif ($matchedCategory) {
+                $catNamesKm = [
+                    'perfumes' => 'ទឹកអប់',
+                    'phones' => 'ទូរស័ព្ទ',
+                    'computers' => 'កុំព្យូទ័រ',
+                    'fashion' => 'ខោអាវ & កាបូប',
+                    'beauty' => 'ថែរក្សាសម្រស់',
+                ];
+                $catLabel = $isKm ? ($catNamesKm[$matchedCategory] ?? $matchedCategory) : ucfirst($matchedCategory);
+                $reply = $isKm
+                    ? "នេះជាផលិតផលប្រភេទ **{$catLabel}** ដែលលក់ដាច់ និងមានគុណភាពខ្ពស់សម្រាប់អ្នក៖"
+                    : "Here are our top **{$catLabel}** picks for you:";
+            } else {
+                $reply = $isKm
+                    ? 'នេះជាផលិតផលដែលខ្ញុំសូមណែនាំសម្រាប់អ្នក៖'
+                    : 'Here are the matching products I found for you:';
+            }
+        }
+
+        $formattedProducts = $products->map(function (Product $p) use ($isKm): array {
+            return [
+                'id' => (string) $p->id,
+                'name' => $isKm ? ($p->name_km ?: $p->name_en) : ($p->name_en ?: $p->name_km),
+                'price' => number_format((float) $p->price, 2),
+                'old_price' => $p->old_price ? number_format((float) $p->old_price, 2) : null,
+                'image' => $p->image_url ?: asset('images/store-placeholder.svg'),
+                'url' => route('store.products.show', $p->id),
+            ];
+        })->values();
+
+        return response()->json([
+            'reply' => $reply,
+            'products' => $formattedProducts,
+            'action' => $action,
+        ]);
+    }
 }

@@ -1,26 +1,16 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Customers & CRM | Dara Market')
+@section('title', 'Customers')
 
 @section('content')
 <div class="admin-customers-view">
     <!-- Header with Action Buttons -->
     <div class="admin-page-heading">
         <div class="heading-content">
-            <span class="admin-eyebrow">STORE ACCOUNTS & CRM • គ្រប់គ្រងអតិថិជន</span>
             <h1>Customers Management</h1>
             <p>Monitor customer lifetime value, manage buyer profiles, track order history, and handle account credentials.</p>
         </div>
         <div class="heading-actions customers-head-actions">
-            <button type="button" class="cust-btn-add" onclick="openAddCustomerModal()">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="8.5" cy="7" r="4"></circle>
-                    <line x1="20" y1="8" x2="20" y2="14"></line>
-                    <line x1="23" y1="11" x2="17" y2="11"></line>
-                </svg>
-                <span>+ Add Customer</span>
-            </button>
             <a href="{{ route('admin.customers.export') }}" class="cust-btn-export" title="Export customers data as UTF-8 CSV">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -29,86 +19,55 @@
                 </svg>
                 <span>Export CSV</span>
             </a>
-            <a href="{{ route('admin.orders.index') }}" class="admin-secondary-button">
-                <span>View Orders</span>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
+            <button type="button" class="cust-btn-add" onclick="openAddCustomerModal()">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="8.5" cy="7" r="4"></circle>
+                    <line x1="20" y1="8" x2="20" y2="14"></line>
+                    <line x1="23" y1="11" x2="17" y2="11"></line>
                 </svg>
-            </a>
+                <span>Add Customer</span>
+            </button>
         </div>
     </div>
 
-    <!-- Luxury CRM KPI Cards -->
+    <!-- Clean CRM KPI Cards -->
     <div class="customers-stats-grid">
-        <div class="cust-stat-card card-primary">
-            <div class="cust-stat-icon icon-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-            </div>
+        <div class="cust-stat-card">
             <div class="cust-stat-info">
-                <span class="cust-stat-label">Total Customers • សមាជិកសរុប</span>
+                <span class="cust-stat-label">Total Customers</span>
                 <div class="cust-stat-val-row">
                     <span class="cust-stat-num" id="stat-total-cust">{{ $stats['total'] }}</span>
-                    <span class="cust-stat-badge badge-green">+{{ $stats['new_this_month'] }} new</span>
                 </div>
                 <span class="cust-stat-sub">Registered buyer accounts</span>
             </div>
         </div>
 
-        <div class="cust-stat-card card-gold">
-            <div class="cust-stat-icon icon-gold">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="12" y1="1" x2="12" y2="23"></line>
-                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                </svg>
-            </div>
+        <div class="cust-stat-card">
             <div class="cust-stat-info">
-                <span class="cust-stat-label">Customer Lifetime Value • ចំណូលសរុប</span>
+                <span class="cust-stat-label">Customer Lifetime Value</span>
                 <div class="cust-stat-val-row">
-                    <span class="cust-stat-num text-success">${{ number_format($stats['total_revenue'], 2) }}</span>
+                    <span class="cust-stat-num">${{ number_format($stats['total_revenue'], 2) }}</span>
                 </div>
                 <span class="cust-stat-sub">Total revenue across all customers</span>
             </div>
         </div>
 
-        <div class="cust-stat-card card-blue">
-            <div class="cust-stat-icon icon-blue">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="9" cy="21" r="1"></circle>
-                    <circle cx="20" cy="21" r="1"></circle>
-                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                </svg>
-            </div>
+        <div class="cust-stat-card">
             <div class="cust-stat-info">
-                <span class="cust-stat-label">Active Buyers • អ្នកបញ្ជាទិញសកម្ម</span>
+                <span class="cust-stat-label">Active Buyers</span>
                 <div class="cust-stat-val-row">
                     <span class="cust-stat-num">{{ $stats['buyers'] }}</span>
-                    @php
-                        $buyerPct = $stats['total'] > 0 ? round(($stats['buyers'] / $stats['total']) * 100) : 0;
-                    @endphp
-                    <span class="cust-stat-badge badge-green">{{ $buyerPct }}% active</span>
                 </div>
                 <span class="cust-stat-sub">{{ $stats['vip'] }} VIP high-value members</span>
             </div>
         </div>
 
-        <div class="cust-stat-card card-emerald">
-            <div class="cust-stat-icon icon-emerald">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                    <polyline points="9 12 11 14 15 10"></polyline>
-                </svg>
-            </div>
+        <div class="cust-stat-card">
             <div class="cust-stat-info">
-                <span class="cust-stat-label">Verified Accounts • គណនីផ្ទៀងផ្ទាត់</span>
+                <span class="cust-stat-label">Verified Accounts</span>
                 <div class="cust-stat-val-row">
                     <span class="cust-stat-num">{{ $stats['verified'] }}</span>
-                    <span class="cust-stat-badge badge-green">Protected</span>
                 </div>
                 <span class="cust-stat-sub">Verified email addresses</span>
             </div>
@@ -126,7 +85,7 @@
             <span class="tab-badge" id="tab-count-buyers">{{ $stats['buyers'] }}</span>
         </button>
         <button type="button" class="cust-tab-btn {{ $activeTab === 'vip' ? 'active' : '' }}" onclick="switchCustomerTab('vip', this)">
-            <span>VIP Spenders ⭐</span>
+            <span>VIP Spenders</span>
             <span class="tab-badge" id="tab-count-vip">{{ $stats['vip'] }}</span>
         </button>
         <button type="button" class="cust-tab-btn {{ $activeTab === 'verified' ? 'active' : '' }}" onclick="switchCustomerTab('verified', this)">
@@ -239,9 +198,6 @@
                                         <div class="cust-avatar" style="background: {{ $grad }};">
                                             {{ $initials }}
                                         </div>
-                                        @if ($isVip)
-                                            <span class="cust-vip-star" title="VIP High-Value Customer">⭐</span>
-                                        @endif
                                     </div>
                                     <div class="cust-info-col">
                                         <div class="cust-name-line">
@@ -1131,5 +1087,40 @@ function showToast(msg) {
     }, 2800);
 }
 </script>
+
+<style>
+/* Clean SaaS Customers CRM Polish */
+.customers-stats-grid .cust-stat-card,
+.admin-customers-card {
+    border-radius: 16px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03) !important;
+}
+.customers-stats-grid .cust-stat-card::before,
+.customers-stats-grid .cust-stat-card::after {
+    display: none !important;
+}
+.customers-stats-grid .cust-stat-num {
+    color: #0f172a !important;
+}
+#customers-table thead th {
+    background: #f8fafc !important;
+    color: #64748b !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    padding: 12px 16px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+#customers-table tbody td {
+    padding: 14px 16px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    vertical-align: middle !important;
+}
+#customers-table tbody tr:hover {
+    background: #fafcfb !important;
+}
+</style>
 @endsection
 

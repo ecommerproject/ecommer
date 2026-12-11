@@ -123,12 +123,18 @@ Route::post('/contact', [StoreController::class, 'submitContact'])
     ->name('store.contact.submit');
 Route::get('/track-order', [StoreController::class, 'trackOrder'])->name('store.track-order');
 Route::get('/api/search', [StoreController::class, 'searchApi'])->name('store.api.search');
+Route::post('/api/ai-assistant', [StoreController::class, 'aiAssistant'])
+    ->middleware('throttle:30,1')
+    ->name('store.api.ai');
 Route::get('/checkout', [CheckoutController::class, 'checkout'])->name('store.checkout');
 Route::post('/checkout', [CheckoutController::class, 'placeOrder'])->name('store.checkout.place');
 Route::get('/order-success/{order}', [CheckoutController::class, 'orderSuccess'])->name('store.order.success');
 Route::post('/order/{order}/upload-receipt', [CheckoutController::class, 'uploadReceipt'])
     ->middleware('throttle:20,1')
     ->name('store.order.upload-receipt');
+Route::post('/order/{order}/check-bakong-payment', [CheckoutController::class, 'checkBakongPayment'])
+    ->middleware('throttle:60,1')
+    ->name('store.order.check-bakong');
 Route::post('/newsletter/subscribe', [NewsletterSubscriptionController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('newsletter.subscribe');

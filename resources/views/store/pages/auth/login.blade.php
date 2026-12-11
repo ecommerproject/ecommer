@@ -4,94 +4,13 @@
 
 @section('content')
     <div class="container auth-page">
-        <!-- Left Showcase Panel -->
-        <section class="auth-showcase">
-            <div class="auth-showcase-decor-circle circle-1" aria-hidden="true"></div>
-            <div class="auth-showcase-decor-circle circle-2" aria-hidden="true"></div>
-
-            <div class="auth-showcase-header">
-                <a class="auth-brand-logo" href="{{ route('store.home') }}" title="Collection Trend">
-                    <span class="auth-logo-badge" aria-hidden="true">
-                        <img src="{{ asset('images/logo-icon.svg') }}?v={{ time() }}" alt="Collection Trend Logo" width="38" height="36">
-                    </span>
-                    <div class="auth-brand-text">
-                        <div class="auth-brand-name">collection<span>-trend</span></div>
-                        <small class="auth-brand-tagline">STORE &amp; LIVING</small>
-                    </div>
-                </a>
-                <span class="auth-verified-pill">
-                    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span>{{ $locale === 'km' ? 'ហាងទំនិញផ្លូវការ' : 'Official Store' }}</span>
-                </span>
-            </div>
-
-            <div class="auth-showcase-content">
-                <div class="auth-showcase-badge">
-                    <span class="sparkle-icon" aria-hidden="true">✦</span>
-                    <span>{{ $translations['account']['benefit_badge'] ?? ($locale === 'km' ? 'អត្ថប្រយោជន៍សមាជិកពិសេស' : 'Exclusive VIP Benefits') }}</span>
-                </div>
-                <h2 class="auth-showcase-headline">{{ $translations['account']['showcase_title'] }}</h2>
-                <p class="auth-showcase-desc">{{ $translations['account']['showcase_description'] }}</p>
-
-                <div class="auth-benefits-list">
-                    <div class="auth-benefit-card">
-                        <div class="benefit-icon-box emerald-disk">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-                        </div>
-                        <div class="benefit-card-text">
-                            <strong>{{ $translations['account']['benefit_delivery_title'] ?? ($locale === 'km' ? 'ដឹកជញ្ជូនរហ័ស & ឥតគិតថ្លៃ' : 'Fast & Free Delivery') }}</strong>
-                            <small>{{ $translations['account']['benefit_delivery_desc'] ?? ($locale === 'km' ? 'ដឹកជញ្ជូនដល់គេហដ្ឋាន និងតាមដានទំនិញបានគ្រប់ពេលវេលា' : 'Direct home delivery with real-time tracking') }}</small>
-                        </div>
-                    </div>
-
-                    <div class="auth-benefit-card">
-                        <div class="benefit-icon-box gold-disk">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
-                        </div>
-                        <div class="benefit-card-text">
-                            <strong>{{ $locale === 'km' ? 'ធានាគុណភាព 100% សុទ្ធពិត' : '100% Certified Authentic' }}</strong>
-                            <small>{{ $translations['account']['benefit_quality_desc'] ?? ($locale === 'km' ? 'ផលិតផលសុទ្ធល្អ មានស្តង់ដារ និងការត្រួតពិនិត្យច្បាស់លាស់' : 'Genuine brand products with strict inspection') }}</small>
-                        </div>
-                    </div>
-
-                    <div class="auth-benefit-card">
-                        <div class="benefit-icon-box amber-disk">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
-                        </div>
-                        <div class="benefit-card-text">
-                            <strong>{{ $translations['account']['benefit_rewards_title'] ?? ($locale === 'km' ? 'កាដូ & ពិន្ទុរង្វាន់សន្សំ' : 'Gifts & VIP Rewards') }}</strong>
-                            <small>{{ $translations['account']['benefit_rewards_desc'] ?? ($locale === 'km' ? 'សន្សំពិន្ទុរាល់ការទិញ និងទទួលបានប័ណ្ណបញ្ចុះតម្លៃពិសេស' : 'Earn reward points and unlock a welcome coupon') }}</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Social Proof Widget -->
-            <div class="auth-showcase-proof">
-                <div class="proof-avatars">
-                    <span class="proof-avatar" style="background: linear-gradient(135deg, #10b981, #047857);">S</span>
-                    <span class="proof-avatar" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">V</span>
-                    <span class="proof-avatar" style="background: linear-gradient(135deg, #f59e0b, #b45309);">K</span>
-                    <span class="proof-avatar plus-avatar">+</span>
-                </div>
-                <div class="proof-text">
-                    <div class="proof-rating">
-                        <span class="stars">★★★★★</span>
-                        <strong class="rating-val">4.9 / 5</strong>
-                    </div>
-                    <small>{{ $translations['account']['trusted_stat'] ?? ($locale === 'km' ? 'អតិថិជនជាង ១០,០០០+ នាក់ជឿទុកចិត្ត' : 'Trusted by 10,000+ happy customers') }}</small>
-                </div>
-            </div>
-        </section>
-
-        <!-- Right Form Card -->
+        <!-- Form Card -->
         <section class="auth-card" aria-labelledby="auth-title">
             <div class="auth-card-nav">
                 <a class="auth-back-link" href="{{ route('store.home') }}">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                     <span>{{ $translations['account']['back_to_home'] ?? 'ត្រឡប់ទៅទំព័រដើម' }}</span>
                 </a>
-                <span class="auth-free-badge">✨ {{ $locale === 'km' ? 'ចូលប្រើប្រាស់' : 'Sign In' }}</span>
             </div>
 
             <div class="auth-card-header">
@@ -140,7 +59,7 @@
                     </label>
                     <div class="auth-input-wrapper">
                         <span class="input-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="18" height="18" aria-label="Email"><path d="M1.5 6.5v11c0 1.1.9 2 2 2h3.5v-9L1.5 6.5z" fill="#4285f4"/><path d="M22.5 6.5v11c0 1.1-.9 2-2 2H17v-9l5.5-4z" fill="#34a853"/><path d="M1.5 6.5L12 14.5l10.5-8V5c0-1.5-1.7-2.4-2.9-1.5L12 9.2 4.4 3.5C3.2 2.6 1.5 3.5 1.5 5v1.5z" fill="#ea4335"/><path d="M7 10.5v9h10v-9L12 14.5 7 10.5z" fill="#fbbc04"/></svg>
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                         </span>
                         <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" maxlength="255" placeholder="{{ $translations['account']['email_placeholder'] ?? 'example@gmail.com' }}" required autofocus>
                     </div>
@@ -207,11 +126,6 @@
                 {{ $translations['account']['no_account'] }}
                 <a href="{{ route('register') }}" class="auth-switch-link">{{ $translations['account']['register_link'] }} →</a>
             </p>
-
-            <div class="auth-trust-note">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                <span>{{ $translations['account']['security_notice'] ?? 'ព័ត៌មានរបស់អ្នកត្រូវបានការពារដោយបច្ចេកវិទ្យា 256-bit SSL Encryption' }}</span>
-            </div>
         </section>
     </div>
 
@@ -246,14 +160,14 @@
            ULTRA-CLEAN LUXURY AUTHENTICATION (COMPACT & BALANCED)
            ======================================================== */
         .auth-page {
-            max-width: 980px !important;
-            margin: 28px auto 44px !important;
+            max-width: 460px !important;
+            margin: 40px auto 56px !important;
             border-radius: 22px !important;
             overflow: hidden !important;
             display: grid !important;
-            grid-template-columns: minmax(340px, 0.95fr) minmax(400px, 1.15fr) !important;
-            border: 1px solid rgba(16, 41, 31, 0.12) !important;
-            box-shadow: 0 20px 60px -15px rgba(16, 41, 31, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.9) inset !important;
+            grid-template-columns: 1fr !important;
+            border: 1px solid rgba(16, 41, 31, 0.08) !important;
+            box-shadow: 0 20px 50px -15px rgba(16, 41, 31, 0.14) !important;
             background: #ffffff !important;
         }
 
@@ -264,13 +178,33 @@
             flex-direction: column !important;
             justify-content: space-between !important;
             min-height: auto !important;
-            padding: 34px 32px !important;
-            background: radial-gradient(circle at 100% 0%, rgba(216, 169, 98, 0.18) 0%, transparent 45%),
-                        radial-gradient(circle at 0% 100%, rgba(36, 107, 79, 0.28) 0%, transparent 50%),
-                        linear-gradient(155deg, #092017 0%, #10291f 42%, #174230 100%) !important;
+            padding: 40px 36px !important;
+            background: radial-gradient(circle at 100% 0%, rgba(216, 169, 98, 0.16) 0%, transparent 45%),
+                        radial-gradient(circle at 0% 100%, rgba(36, 107, 79, 0.25) 0%, transparent 50%),
+                        linear-gradient(155deg, #092017 0%, #10291f 45%, #174230 100%) !important;
             color: #ffffff !important;
             overflow: hidden !important;
             z-index: 1 !important;
+        }
+
+        .auth-showcase-footer {
+            position: relative !important;
+            z-index: 2 !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            padding-top: 16px !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+            color: rgba(255, 255, 255, 0.7) !important;
+            font-size: 11.5px !important;
+            letter-spacing: 0.3px !important;
+        }
+        .auth-footer-accent {
+            width: 8px !important;
+            height: 8px !important;
+            border-radius: 50% !important;
+            background: #d8a962 !important;
+            flex-shrink: 0 !important;
         }
 
         .auth-showcase-decor-circle {

@@ -723,6 +723,141 @@ button, input, select {
 }
 
 /* ========================================================
+   DASHBOARD DRAG-AND-DROP SORTABLE (KPI CARDS & STATS)
+   ======================================================== */
+
+.kpi-drag-handle {
+    position: absolute;
+    left: -12px;
+    top: 12px;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #94a3b8;
+    cursor: grab;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transition: all 0.2s ease;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.kpi-drag-handle svg {
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+}
+
+.kpi-card:hover .kpi-drag-handle,
+.kpi-card.is-dragging .kpi-drag-handle {
+    opacity: 1;
+    color: #16a34a;
+    border-color: #16a34a;
+    background: #f0fdf4;
+    transform: scale(1.1);
+}
+
+.kpi-card:active .kpi-drag-handle {
+    cursor: grabbing;
+}
+
+.kpi-card.sortable-item {
+    position: relative;
+    cursor: grab;
+    transition: all 0.25s ease;
+}
+
+.kpi-card.sortable-item.is-dragging {
+    opacity: 0.5;
+    background: #f0fdf4;
+    border: 2px dashed #16a34a;
+    box-shadow: 0 10px 25px -5px rgba(22, 163, 74, 0.2);
+    transform: rotate(1deg) scale(1.02);
+    z-index: 100;
+}
+
+.kpi-card.sortable-item:active {
+    cursor: grabbing;
+}
+
+/* Stat icon wraps for trend footer */
+.stat-icon-wrap {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.stat-icon-wrap svg {
+    width: 18px;
+    height: 18px;
+}
+
+.stat-icon-revenue {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.stat-icon-orders {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.stat-icon-peak-revenue {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.stat-icon-peak-orders {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+/* Trend stats footer sortable */
+.trend-stats-footer.sortable-container {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.trend-stat-col.sortable-item {
+    cursor: grab;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.trend-stat-col.sortable-item.is-dragging {
+    opacity: 0.5;
+    background: #f0fdf4;
+    border: 2px dashed #16a34a;
+    transform: rotate(1deg);
+    z-index: 100;
+}
+
+.trend-stat-col.sortable-item:active {
+    cursor: grabbing;
+}
+
+.trend-stat-col.sortable-item:hover {
+    border-color: #16a34a;
+    background: #f0fdf4;
+}
+
+/* ========================================================
    MIDDLE ROW: CHARTS GRID
    ======================================================== */
 .food-charts-grid {
@@ -9612,6 +9747,143 @@ nav[role="navigation"] svg {
     .settings-premium-card {
         padding: 20px;
     }
+}
+
+/* ========================================================
+   DRAG-AND-DROP SORTABLE SETTINGS (ENHANCED UX)
+   ======================================================== */
+
+.sortable-container {
+    position: relative;
+}
+
+.sortable-item {
+    cursor: grab;
+    transition: all 0.2s ease;
+}
+
+.sortable-item:active {
+    cursor: grabbing;
+}
+
+.sortable-item.is-dragging {
+    opacity: 0.4;
+    background: #f0fdf4;
+    border: 2px dashed #16a34a;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    transform: rotate(2deg);
+    z-index: 100;
+}
+
+.sortable-ghost {
+    background: #f0fdf4;
+    border: 2px dashed #16a34a;
+    border-radius: 12px;
+    margin: 8px 0;
+    opacity: 0.8;
+    animation: sortablePulse 1.5s infinite;
+}
+
+@keyframes sortablePulse {
+    0%, 100% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.02); }
+}
+
+.sortable-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: #94a3b8;
+    cursor: grab;
+    border-radius: 6px;
+    background: #f1f5f9;
+    margin-right: 8px;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.sortable-handle:hover {
+    color: #16a34a;
+    background: #dcfce7;
+    border-color: #16a34a;
+    transform: scale(1.1);
+}
+
+.sortable-handle:active {
+    cursor: grabbing;
+}
+
+.sortable-handle svg {
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+}
+
+.settings-modern-tab.sortable-item {
+    cursor: grab;
+}
+
+.settings-modern-tab.sortable-item .tab-icon-wrap {
+    position: relative;
+}
+
+.settings-modern-tab.sortable-item .sortable-handle {
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.settings-modern-tab.sortable-item:hover .sortable-handle,
+.settings-modern-tab.sortable-item.is-dragging .sortable-handle {
+    opacity: 1;
+}
+
+.modern-gateway-item.sortable-item {
+    cursor: grab;
+}
+
+.modern-gateway-item.sortable-item .gateway-brand-col {
+    position: relative;
+}
+
+.modern-gateway-item.sortable-item .sortable-handle {
+    position: absolute;
+    left: -10px;
+    top: 12px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.modern-gateway-item.sortable-item:hover .sortable-handle,
+.modern-gateway-item.sortable-item.is-dragging .sortable-handle {
+    opacity: 1;
+}
+
+.storefront-section.sortable-item {
+    cursor: grab;
+    margin-bottom: 20px;
+}
+
+.storefront-section.sortable-item > .sortable-handle {
+    margin-bottom: 8px;
+    opacity: 0.4;
+    transition: opacity 0.2s ease;
+}
+
+.storefront-section.sortable-item:hover > .sortable-handle,
+.storefront-section.sortable-item.is-dragging > .sortable-handle {
+    opacity: 1;
+}
+
+.sortable-over {
+    border-top: 3px solid #16a34a;
+    margin-top: -3px;
 }
 
 /* ========================================================

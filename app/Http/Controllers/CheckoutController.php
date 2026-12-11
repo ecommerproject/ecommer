@@ -129,8 +129,8 @@ class CheckoutController extends Controller
         ];
         $paymentMethodName = $paymentMethodLabels[$validated['payment_method']] ?? 'ABA PAY (KHQR)';
 
-        // For ABA / Bakong simulation, mark as paid so revenue updates, COD is pending
-        $paymentStatus = in_array($validated['payment_method'], ['aba_pay', 'bakong']) ? 'paid' : 'pending';
+        // Payment starts as pending until verified via Bakong Open API / receipt or COD
+        $paymentStatus = 'pending';
         $orderStatus = 'processing';
 
         // Auto-associate or create Customer Account in Users table
@@ -212,8 +212,8 @@ class CheckoutController extends Controller
         $totalKhr = round((float) $order->total_amount * $exchangeRate);
 
         // Generate genuine NBC KHQR EMV payload
-        $bakongId = $settings['bakong_account_id'] ?? 'dara_market@abaa';
-        $merchantName = $settings['store_name_en'] ?? 'DARA MARKET';
+        $bakongId = config('services.bakong.account_id') ?: ($settings['bakong_account_id'] ?? 'dara_market@abaa');
+        $merchantName = $settings['store_name_en'] ?? 'COLLECTION TREND';
 
         $khqrPayload = BakongKhqrService::generateKhqr(
             bakongId: $bakongId,
@@ -225,6 +225,8 @@ class CheckoutController extends Controller
             mobileNumber: $order->customer_phone
         );
 
+        $khqrMd5 = BakongKhqrService::generateMd5($khqrPayload);
+
         $khqrImageUrl = !empty($settings['custom_khqr_image'])
             ? $settings['custom_khqr_image']
             : BakongKhqrService::getQrImageUrl($khqrPayload, 350);
@@ -235,6 +237,8 @@ class CheckoutController extends Controller
             'translations' => __('store'),
             'settings' => $settings,
             'khqrPayload' => $khqrPayload,
+            'khqrMd5' => $khqrMd5,
+            'bakongConfigured' => !empty(config('services.bakong.token')) || !empty($settings['bakong_api_token']),
             'khqrImageUrl' => $khqrImageUrl,
             'totalKhr' => $totalKhr,
         ]);
@@ -267,6 +271,65 @@ class CheckoutController extends Controller
         }
 
         return back()->with('success', 'បានផ្ញើបង្កាន់ដៃបង់ប្រាក់ជោគជ័យ!');
+    }
+
+    public function checkBakongPayment(Request $request, Order $order): JsonResponse
+    {
+        if ($order->payment_status === 'paid') {
+            return response()->json([
+                'ok' => true,
+                'paid' => true,
+                'already_paid' => true,
+                'transaction_ref' => $order->transaction_ref,
+                'redirect_url' => route('store.order.success', $order->id) . '?invoice=1',
+            ]);
+        }
+
+        $settings = StoreSettingService::all();
+        $bakongId = config('services.bakong.account_id') ?: ($settings['bakong_account_id'] ?? 'dara_market@abaa');
+        $merchantName = $settings['store_name_en'] ?? 'COLLECTION TREND';
+
+        $khqrPayload = BakongKhqrService::generateKhqr(
+            bakongId: $bakongId,
+            merchantName: $merchantName,
+            merchantCity: 'Phnom Penh',
+            amount: (float) $order->total_amount,
+            currency: 'USD',
+            billNumber: $order->order_number,
+            mobileNumber: $order->customer_phone
+        );
+
+        $md5 = $request->input('md5') ?: BakongKhqrService::generateMd5($khqrPayload);
+        $settingsToken = trim((string) ($settings['bakong_api_token'] ?? ''));
+        $result = BakongKhqrService::checkTransactionByMd5((string) $md5, $settingsToken !== '' ? $settingsToken : null);
+
+        if ($result['paid']) {
+            $txData = $result['data'] ?? [];
+            $txRef = $txData['hash']
+                ?? $txData['externalRef']
+                ?? $txData['transactionId']
+                ?? ('KHQR-' . strtoupper(substr((string) $md5, 0, 8)));
+
+            $order->update([
+                'payment_status' => 'paid',
+                'order_status' => $order->order_status === 'pending' ? 'processing' : $order->order_status,
+                'transaction_ref' => (string) $txRef,
+            ]);
+
+            return response()->json([
+                'ok' => true,
+                'paid' => true,
+                'transaction_ref' => $order->transaction_ref,
+                'redirect_url' => route('store.order.success', $order->id) . '?invoice=1',
+            ]);
+        }
+
+        return response()->json([
+            'ok' => $result['ok'],
+            'paid' => false,
+            'configured' => !empty(config('services.bakong.token')) || !empty($settings['bakong_api_token']),
+            'message' => $result['message'],
+        ]);
     }
 
     private function resolveLocale(Request $request): string

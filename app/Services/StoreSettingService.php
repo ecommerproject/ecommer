@@ -18,9 +18,9 @@ class StoreSettingService
         return [
             // General Profile
             'store_name_en' => 'Collection Trend',
-            'store_name_km' => 'ផ្សារតារា',
+            'store_name_km' => 'Collection Trend',
             'store_slogan' => 'Fresh Living, Electronics & Fashion Store in Cambodia',
-            'contact_email' => 'contact@daramarket.com',
+            'contact_email' => 'contact@collectiontrend.com',
             'contact_phone' => '+855 71 450 4547',
             'store_address' => 'Russian Federation Blvd, Sangkat Teuk Thla, Khan Sen Sok, Phnom Penh, Cambodia',
             'business_hours' => 'ច័ន្ទ - អាទិត្យ 7:00 AM - 9:00 PM',
@@ -38,15 +38,15 @@ class StoreSettingService
 
             // Payment Gateways & KHQR
             'enable_aba' => true,
-            'aba_merchant_id' => 'DARA_MARKET_KHQR',
-            'bakong_account_id' => 'dara_market@abaa',
-            'aba_account_number' => '001 888 999',
-            'aba_account_name' => 'DARA MARKET CO., LTD',
+            'aba_merchant_id' => 'COLLECTION_TREND_KHQR',
+            'bakong_account_id' => 'ny_net@aclb',
+            'aba_account_number' => '071 450 4547',
+            'aba_account_name' => 'NY NET',
             'custom_khqr_image' => '',
             'enable_wing' => true,
             'wing_account_number' => '071 450 4547',
             'enable_acleda' => true,
-            'acleda_account_name' => 'DARA MARKET CO., LTD',
+            'acleda_account_name' => 'NY NET',
             'enable_cod' => true,
             'cod_max_amount' => 500,
 

@@ -56,6 +56,7 @@ class AdminSettingController extends Controller
             'business_hours' => ['nullable', 'string', 'max:100'],
             'exchange_rate' => ['required', 'numeric', 'min:3000', 'max:5000'],
             'default_language' => ['required', 'in:km,en'],
+            'tab_order' => ['nullable', 'string'],
         ]);
 
         StoreSettingService::update($validated);
@@ -94,7 +95,18 @@ class AdminSettingController extends Controller
             'acleda_account_name' => $request->input('acleda_account_name', 'DARA MARKET CO., LTD'),
             'enable_cod' => $request->boolean('enable_cod'),
             'cod_max_amount' => (float)$request->input('cod_max_amount', 500),
+            'gateway_order' => $request->input('gateway_order', null),
         ];
+
+        // Only overwrite the token when a real value is provided.
+        // This prevents accidentally wiping the configured .env token with an empty form field.
+        $bakongToken = $request->input('bakong_api_token', null);
+        if (is_string($bakongToken)) {
+            $bakongToken = trim($bakongToken);
+            if ($bakongToken !== '') {
+                $payload['bakong_api_token'] = $bakongToken;
+            }
+        }
 
         if ($request->hasFile('custom_khqr_image')) {
             $path = $request->file('custom_khqr_image')->store('khqr', 'public');
@@ -167,6 +179,7 @@ class AdminSettingController extends Controller
             'telegram_support' => $request->input('telegram_support', 'https://t.me/daramarket_support'),
             'facebook_link' => $request->input('facebook_link', 'https://facebook.com/daramarket'),
             'tiktok_link' => $request->input('tiktok_link', 'https://tiktok.com/@daramarket'),
+            'widget_order' => $request->input('widget_order', null),
         ];
 
         // Handle Image uploads or URL inputs

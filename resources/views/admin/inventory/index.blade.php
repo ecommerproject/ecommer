@@ -1,15 +1,14 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Inventory Management | Dara Market')
+@section('title', 'Inventory')
 
 @section('content')
 <div class="admin-inventory-view">
     <!-- Header with Action Buttons -->
     <div class="admin-page-heading">
         <div class="heading-content">
-            <span class="admin-eyebrow">STOCK CONTROL & WAREHOUSE • គ្រប់គ្រងស្តុកទំនិញ</span>
             <h1>Inventory Management</h1>
-            <p>Monitor live warehouse inventory levels, adjust stock quantities with 0ms latency, and track overall stock valuation.</p>
+            <p>Monitor live warehouse inventory levels, adjust stock quantities, and track overall stock valuation.</p>
         </div>
         <div class="heading-actions customers-head-actions">
             <a href="{{ route('admin.inventory.export') }}" class="cust-btn-export" title="Export inventory report as UTF-8 CSV">
@@ -24,89 +23,46 @@
                 <span style="font-size: 16px; line-height: 1;">＋</span>
                 <span>Add Product</span>
             </a>
-            <a href="{{ route('admin.products.index') }}" class="admin-secondary-button">
-                <span>View Products</span>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-            </a>
         </div>
     </div>
 
-    <!-- Luxury Inventory KPI Cards -->
+    <!-- Clean Inventory KPI Cards -->
     <div class="inv-stats-grid">
-        <div class="inv-stat-card card-primary" onclick="switchInventoryTab('all', document.getElementById('tab-btn-all'))">
-            <div class="inv-stat-icon icon-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                </svg>
-            </div>
+        <div class="inv-stat-card" onclick="switchInventoryTab('all', document.getElementById('tab-btn-all'))">
             <div class="inv-stat-info">
-                <span class="inv-stat-label">Total Units in Stock • ស្តុកសរុប</span>
+                <span class="inv-stat-label">Total Units in Stock</span>
                 <div class="inv-stat-val-row">
                     <span class="inv-stat-num" id="stat-total-units">{{ number_format($stats['total_units']) }}</span>
-                    <span class="inv-stat-badge badge-green">{{ $stats['total_products'] }} SKUs</span>
                 </div>
-                <span class="inv-stat-sub">Across all warehouse categories</span>
+                <span class="inv-stat-sub">{{ $stats['total_products'] }} SKUs across catalog</span>
             </div>
         </div>
 
-        <div class="inv-stat-card card-gold">
-            <div class="inv-stat-icon icon-gold">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="12" y1="1" x2="12" y2="23"></line>
-                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                </svg>
-            </div>
+        <div class="inv-stat-card">
             <div class="inv-stat-info">
-                <span class="inv-stat-label">Stock Valuation • តម្លៃស្តុកសរុប</span>
+                <span class="inv-stat-label">Stock Valuation</span>
                 <div class="inv-stat-val-row">
-                    <span class="inv-stat-num text-success" id="stat-total-val">${{ number_format($stats['total_valuation'], 2) }}</span>
+                    <span class="inv-stat-num" id="stat-total-val">${{ number_format($stats['total_valuation'], 2) }}</span>
                 </div>
                 <span class="inv-stat-sub">Retail value of warehouse goods</span>
             </div>
         </div>
 
-        <div class="inv-stat-card card-warning" onclick="switchInventoryTab('low_stock', document.getElementById('tab-btn-low'))">
-            <div class="inv-stat-icon icon-warning">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-                    <line x1="12" y1="9" x2="12" y2="13"></line>
-                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                </svg>
-            </div>
+        <div class="inv-stat-card" onclick="switchInventoryTab('low_stock', document.getElementById('tab-btn-low'))">
             <div class="inv-stat-info">
-                <span class="inv-stat-label">Low Stock Alerts • ជិតអស់ពីស្តុក</span>
+                <span class="inv-stat-label">Low Stock Alerts</span>
                 <div class="inv-stat-val-row">
-                    <span class="inv-stat-num text-amber" id="stat-low-stock">{{ $stats['low_stock_count'] }}</span>
-                    @if ($stats['low_stock_count'] > 0)
-                        <span class="inv-stat-badge badge-alert-amber">Needs Restock</span>
-                    @endif
+                    <span class="inv-stat-num" id="stat-low-stock">{{ $stats['low_stock_count'] }}</span>
                 </div>
                 <span class="inv-stat-sub">Items with ≤ 10 units left</span>
             </div>
         </div>
 
-        <div class="inv-stat-card card-danger" onclick="switchInventoryTab('out_of_stock', document.getElementById('tab-btn-out'))">
-            <div class="inv-stat-icon icon-danger">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="15" y1="9" x2="9" y2="15"></line>
-                    <line x1="9" y1="9" x2="15" y2="15"></line>
-                </svg>
-            </div>
+        <div class="inv-stat-card" onclick="switchInventoryTab('out_of_stock', document.getElementById('tab-btn-out'))">
             <div class="inv-stat-info">
-                <span class="inv-stat-label">Out of Stock • អស់ពីស្តុក</span>
+                <span class="inv-stat-label">Out of Stock</span>
                 <div class="inv-stat-val-row">
-                    <span class="inv-stat-num {{ $stats['out_of_stock_count'] > 0 ? 'text-red' : 'text-muted' }}" id="stat-out-stock">{{ $stats['out_of_stock_count'] }}</span>
-                    @if ($stats['out_of_stock_count'] > 0)
-                        <span class="inv-stat-badge badge-alert-red">Critical</span>
-                    @else
-                        <span class="inv-stat-badge badge-green">Healthy</span>
-                    @endif
+                    <span class="inv-stat-num" id="stat-out-stock">{{ $stats['out_of_stock_count'] }}</span>
                 </div>
                 <span class="inv-stat-sub">Products unavailable to order</span>
             </div>
@@ -120,15 +76,15 @@
             <span class="tab-badge" id="tab-count-all">{{ $stats['total_products'] }}</span>
         </button>
         <button type="button" id="tab-btn-low" class="inv-tab-btn" onclick="switchInventoryTab('low_stock', this)">
-            <span>Low Stock Alerts ⚠️</span>
+            <span>Low Stock Alerts</span>
             <span class="tab-badge" id="tab-count-low">{{ $stats['low_stock_count'] }}</span>
         </button>
         <button type="button" id="tab-btn-out" class="inv-tab-btn" onclick="switchInventoryTab('out_of_stock', this)">
-            <span>Out of Stock 🚨</span>
+            <span>Out of Stock</span>
             <span class="tab-badge" id="tab-count-out">{{ $stats['out_of_stock_count'] }}</span>
         </button>
         <button type="button" id="tab-btn-healthy" class="inv-tab-btn" onclick="switchInventoryTab('in_stock', this)">
-            <span>Well Stocked (>10) ✓</span>
+            <span>Well Stocked (>10)</span>
             <span class="tab-badge" id="tab-count-healthy">{{ $stats['healthy_count'] }}</span>
         </button>
     </div>
@@ -747,5 +703,40 @@ function showToast(msg) {
     }, 2800);
 }
 </script>
+
+<style>
+/* Clean SaaS Inventory Polish */
+.inv-stats-grid .inv-stat-card,
+.admin-inventory-card {
+    border-radius: 16px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03) !important;
+}
+.inv-stats-grid .inv-stat-card::before,
+.inv-stats-grid .inv-stat-card::after {
+    display: none !important;
+}
+.inv-stats-grid .inv-stat-num {
+    color: #0f172a !important;
+}
+.admin-inventory-card table thead th {
+    background: #f8fafc !important;
+    color: #64748b !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    padding: 12px 16px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+.admin-inventory-card table tbody td {
+    padding: 14px 16px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    vertical-align: middle !important;
+}
+.admin-inventory-card table tbody tr:hover {
+    background: #fafcfb !important;
+}
+</style>
 @endsection
 

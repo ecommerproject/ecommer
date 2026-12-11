@@ -4,18 +4,13 @@
 
 @section('content')
 <div class="admin-orders-view">
-    <!-- Header with Breadcrumbs & Action Buttons -->
+    <!-- Header & Action Buttons -->
     <div class="admin-page-heading">
         <div class="heading-content">
-            <span class="admin-eyebrow">SALES & FULFILLMENT</span>
             <h1>Orders Management <span style="font-size: 16px; font-weight: 600; color: var(--food-muted); vertical-align: middle;">({{ $orders->total() }})</span></h1>
             <p>Track customer orders, manage shipping and fulfillment, and monitor real-time revenue.</p>
         </div>
         <div class="heading-actions">
-            <button type="button" class="admin-primary-button" onclick="openCreateOrderModal()" style="background:#245943; color:#ffffff; border:none; padding:9px 16px; border-radius:10px; font-weight:700; font-size:13px; display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                <span>+ Create Order</span>
-            </button>
             <a href="{{ route('admin.orders.export') }}" class="admin-export-button" title="Export orders catalog as UTF-8 CSV">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -24,26 +19,16 @@
                 </svg>
                 <span>Export CSV</span>
             </a>
-            <a href="{{ route('store.home') }}" target="_blank" class="admin-secondary-button" title="Open Storefront Homepage in new tab">
-                <span>View Storefront</span>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-            </a>
+            <button type="button" class="admin-primary-button" onclick="openCreateOrderModal()">
+                <span class="btn-plus">＋</span>
+                <span>Create Order</span>
+            </button>
         </div>
     </div>
 
     <!-- Orders Metric KPI Cards -->
     <div class="orders-stats-grid">
-        <div class="stat-pill-card {{ ($filters['status'] ?? 'all') === 'all' ? 'is-selected' : '' }}">
-            <div class="stat-pill-icon icon-all">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
-                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
-                    <path d="M9 14l2 2 4-4"></path>
-                </svg>
-            </div>
+        <div class="stat-pill-card">
             <div class="stat-pill-info">
                 <span class="stat-pill-label">Total Orders</span>
                 <span class="stat-pill-num" id="statTotalOrders">{{ $stats['total_orders'] }}</span>
@@ -51,41 +36,23 @@
         </div>
 
         <div class="stat-pill-card">
-            <div class="stat-pill-icon icon-revenue">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                </svg>
-            </div>
             <div class="stat-pill-info">
                 <span class="stat-pill-label">Paid Revenue</span>
-                <span class="stat-pill-num text-success" id="statPaidRevenue">${{ number_format($stats['total_revenue'], 2) }}</span>
+                <span class="stat-pill-num" id="statPaidRevenue">${{ number_format($stats['total_revenue'], 2) }}</span>
             </div>
         </div>
 
         <div class="stat-pill-card">
-            <div class="stat-pill-icon icon-pending">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-            </div>
             <div class="stat-pill-info">
                 <span class="stat-pill-label">Needs Processing</span>
-                <span class="stat-pill-num text-amber" id="statProcessingCount">{{ $stats['processing_count'] }}</span>
+                <span class="stat-pill-num" id="statProcessingCount">{{ $stats['processing_count'] }}</span>
             </div>
         </div>
 
         <div class="stat-pill-card">
-            <div class="stat-pill-icon icon-delivered">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                </svg>
-            </div>
             <div class="stat-pill-info">
                 <span class="stat-pill-label">Delivered Orders</span>
-                <span class="stat-pill-num text-success" id="statDeliveredCount">{{ $stats['delivered_count'] }}</span>
+                <span class="stat-pill-num" id="statDeliveredCount">{{ $stats['delivered_count'] }}</span>
             </div>
         </div>
     </div>
@@ -97,23 +64,23 @@
             <span class="tab-count" id="tabCountAll">{{ $stats['total_orders'] }}</span>
         </a>
         <a href="{{ route('admin.orders.index', array_merge(request()->except('page'), ['status' => 'pending'])) }}" class="quick-tab-item {{ ($filters['status'] ?? '') === 'pending' ? 'is-active' : '' }}">
-            <span>⏳ Pending</span>
+            <span>Pending</span>
             <span class="tab-count count-amber" id="tabCountPending">{{ $stats['pending_count'] }}</span>
         </a>
         <a href="{{ route('admin.orders.index', array_merge(request()->except('page'), ['status' => 'processing'])) }}" class="quick-tab-item {{ ($filters['status'] ?? '') === 'processing' ? 'is-active' : '' }}">
-            <span>⚙ Processing</span>
+            <span>Processing</span>
             <span class="tab-count count-blue" id="tabCountProcessing">{{ $stats['processing_count'] }}</span>
         </a>
         <a href="{{ route('admin.orders.index', array_merge(request()->except('page'), ['status' => 'shipped'])) }}" class="quick-tab-item {{ ($filters['status'] ?? '') === 'shipped' ? 'is-active' : '' }}">
-            <span>🚚 Shipped</span>
+            <span>Shipped</span>
             <span class="tab-count" id="tabCountShipped">{{ $stats['shipped_count'] }}</span>
         </a>
         <a href="{{ route('admin.orders.index', array_merge(request()->except('page'), ['status' => 'delivered'])) }}" class="quick-tab-item {{ ($filters['status'] ?? '') === 'delivered' ? 'is-active' : '' }}">
-            <span>✓ Delivered</span>
+            <span>Delivered</span>
             <span class="tab-count count-green" id="tabCountDelivered">{{ $stats['delivered_count'] }}</span>
         </a>
         <a href="{{ route('admin.orders.index', array_merge(request()->except('page'), ['status' => 'cancelled'])) }}" class="quick-tab-item {{ ($filters['status'] ?? '') === 'cancelled' ? 'is-active' : '' }}">
-            <span>✕ Cancelled</span>
+            <span>Cancelled</span>
             <span class="tab-count count-muted" id="tabCountCancelled">{{ $stats['cancelled_count'] }}</span>
         </a>
     </div>
@@ -132,10 +99,10 @@
                     <span>Mark Delivered</span>
                 </button>
                 <button type="button" class="btn-bulk btn-bulk-activate" style="background: #7c3aed;" onclick="executeBulkOrderAction('shipped')">
-                    <span>🚚 Shipped</span>
+                    <span>Shipped</span>
                 </button>
                 <button type="button" class="btn-bulk btn-bulk-activate" style="background: #2563eb;" onclick="executeBulkOrderAction('processing')">
-                    <span>⚙ Processing</span>
+                    <span>Processing</span>
                 </button>
                 <button type="button" class="btn-bulk btn-bulk-delete" onclick="executeBulkOrderAction('delete')">
                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg>
@@ -184,7 +151,7 @@
                         <th class="col-check">
                             <input type="checkbox" id="selectAllOrdersCheckbox" class="custom-checkbox" title="Select all orders" onchange="toggleSelectAllOrders(this)">
                         </th>
-                        <th style="width: 130px;">Order ID</th>
+                        <th style="min-width: 150px;">Order ID</th>
                         <th style="width: 220px;">Customer</th>
                         <th>Items</th>
                         <th>Total</th>
@@ -245,17 +212,17 @@
                             <td>
                                 <span class="pay-status-pill pay-{{ $order->payment_status }}">
                                     @if ($order->payment_status === 'paid')
-                                        ✓ Paid
+                                        Paid
                                     @elseif ($order->payment_status === 'pending')
-                                        ⏳ Pending
+                                        Pending
                                     @else
-                                        ✕ {{ ucfirst($order->payment_status) }}
+                                        {{ ucfirst($order->payment_status) }}
                                     @endif
                                 </span>
                                 @if ($order->payment_proof)
                                     <div style="margin-top: 4px;">
                                         <a href="{{ $order->payment_proof }}" target="_blank" style="font-size: 11px; color: #245943; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 3px;" title="View Payment Proof Slip">
-                                            📸 Slip
+                                            Receipt
                                         </a>
                                     </div>
                                 @endif
@@ -265,11 +232,11 @@
                                         onchange="updateFulfillmentStatus({{ $order->id }}, this)" 
                                         class="order-status-select status-{{ $order->order_status }}"
                                         title="Click to instantly update status">
-                                    <option value="pending" @selected($order->order_status === 'pending')>⏳ Pending</option>
-                                    <option value="processing" @selected($order->order_status === 'processing')>⚙ Processing</option>
-                                    <option value="shipped" @selected($order->order_status === 'shipped')>🚚 Shipped</option>
-                                    <option value="delivered" @selected($order->order_status === 'delivered')>✓ Delivered</option>
-                                    <option value="cancelled" @selected($order->order_status === 'cancelled')>✕ Cancelled</option>
+                                    <option value="pending" @selected($order->order_status === 'pending')>Pending</option>
+                                    <option value="processing" @selected($order->order_status === 'processing')>Processing</option>
+                                    <option value="shipped" @selected($order->order_status === 'shipped')>Shipped</option>
+                                    <option value="delivered" @selected($order->order_status === 'delivered')>Delivered</option>
+                                    <option value="cancelled" @selected($order->order_status === 'cancelled')>Cancelled</option>
                                 </select>
                             </td>
                             <td>
@@ -845,4 +812,47 @@ async function submitAdminCreateOrder(e) {
         </form>
     </div>
 </div>
+
+<style>
+/* Clean SaaS Orders Page Polish */
+.orders-stats-grid .stat-pill-card,
+.admin-orders-card {
+    border-radius: 16px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03) !important;
+}
+.orders-stats-grid .stat-pill-num {
+    color: #0f172a !important;
+}
+.orders-quick-tabs .quick-tab-item {
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+.order-id-badge {
+    white-space: nowrap !important;
+    display: inline-block !important;
+    font-family: ui-monospace, monospace !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+}
+#ordersTable thead th {
+    background: #f8fafc !important;
+    color: #64748b !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    padding: 12px 16px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+#ordersTable tbody td {
+    padding: 14px 16px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    vertical-align: middle !important;
+}
+#ordersTable tbody tr:hover {
+    background: #fafcfb !important;
+}
+</style>
 @endsection

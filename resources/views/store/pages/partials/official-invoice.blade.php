@@ -3,24 +3,21 @@
     <div class="inv-head-row">
         <div class="inv-head-brand">
             <div class="inv-brand-logo-wrap">
-                <span class="inv-brand-symbol">🛍️</span>
+                <img src="{{ asset('images/logo-icon.svg') }}" alt="Collection Trend" width="46" height="46" class="inv-brand-logo-img">
                 <div class="inv-brand-names">
-                    <h2 class="inv-brand-title">DARA MARKET</h2>
-                    <span class="inv-brand-kh">{{ $settings['store_name_km'] ?? 'ដារ៉ា ម៉ាត - ហាងទំនិញអនឡាញឈានមុខ' }}</span>
+                    <h2 class="inv-brand-title">{{ $settings['store_name_en'] ?? 'COLLECTION TREND' }}</h2>
+                    <span class="inv-brand-kh">{{ $settings['store_name_km'] ?? 'Collection Trend • Modern Lifestyle Store' }}</span>
                 </div>
             </div>
             <div class="inv-store-info">
                 <div class="inv-info-item">
-                    <span class="info-icon">📍</span>
                     <span><strong>អាសយដ្ឋាន៖</strong> រាជធានីភ្នំពេញ, ព្រះរាជាណាចក្រកម្ពុជា</span>
                 </div>
                 <div class="inv-info-item">
-                    <span class="info-icon">📞</span>
-                    <span><strong>ទូរស័ព្ទ៖</strong> <span class="inv-phone-highlight">071 450 4547</span> | <strong>Telegram:</strong> @daramarket</span>
+                    <span><strong>ទូរស័ព្ទ៖</strong> <span class="inv-phone-highlight">{{ $settings['contact_phone'] ?? '071 450 4547' }}</span></span>
                 </div>
                 <div class="inv-info-item">
-                    <span class="info-icon">✉️</span>
-                    <span><strong>អ៊ីមែល៖</strong> contact@daramarket.com | <strong>វេបសាយ៖</strong> {{ request()->getHost() }}</span>
+                    <span><strong>អ៊ីមែល៖</strong> {{ $settings['contact_email'] ?? 'contact@collectiontrend.com' }} | <strong>វេបសាយ៖</strong> {{ request()->getHost() }}</span>
                 </div>
             </div>
         </div>
@@ -63,8 +60,7 @@
         <!-- Customer Details -->
         <div class="inv-box-card">
             <div class="inv-box-header">
-                <span class="box-icon">👤</span>
-                <strong>ព័ត៌មានអតិថិជន (BILL / SHIP TO):</strong>
+                <strong>ព័ត៌មានអតិថិជន (BILL / SHIP TO)</strong>
             </div>
             <div class="inv-box-body">
                 <div class="box-row">
@@ -91,8 +87,7 @@
         <!-- Dispatch & Shipping Details -->
         <div class="inv-box-card">
             <div class="inv-box-header">
-                <span class="box-icon">🚚</span>
-                <strong>ព័ត៌មានដឹកជញ្ជូន (DISPATCH & ORDER):</strong>
+                <strong>ព័ត៌មានដឹកជញ្ជូន (DISPATCH &amp; ORDER)</strong>
             </div>
             <div class="inv-box-body">
                 <div class="box-row">
@@ -163,16 +158,15 @@
         <!-- Left Memo -->
         <div class="inv-calc-memo">
             <div class="inv-bank-box">
-                <div class="bank-head-title">💳 គណនីទូទាត់ប្រាក់ផ្លូវការ (Official Bank Account)</div>
+                <div class="bank-head-title">គណនីទូទាត់ប្រាក់ផ្លូវការ (Official Bank Account)</div>
                 <div class="bank-grid">
                     <div>ធនាគារ៖ <strong>ABA Bank (KHQR)</strong></div>
                     <div>លេខគណនី៖ <strong class="acc-num-txt">{{ $settings['aba_account_number'] ?? '001 888 999' }}</strong></div>
-                    <div>ឈ្មោះគណនី៖ <strong>{{ $settings['aba_account_name'] ?? 'DARA MARKET CO., LTD' }}</strong></div>
+                    <div>ឈ្មោះគណនី៖ <strong>{{ $settings['aba_account_name'] ?? 'COLLECTION TREND CO., LTD' }}</strong></div>
                 </div>
             </div>
 
             <div class="inv-policy-alert">
-                <span class="policy-icon">🛡️</span>
                 <div class="policy-txt">
                     <strong>ការធានា និងប្តូរទំនិញ៖</strong> រាល់ទំនិញអាចប្តូរបានក្នុងរយៈពេល <strong>៧ ថ្ងៃ</strong> គិតចាប់ពីថ្ងៃទទួល ប្រសិនបើមានបញ្ហាបច្ចេកទេស ឬខុសទំហំ (សូមរក្សាទុកវិក្កយបត្រនេះ)។
                 </div>

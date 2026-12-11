@@ -4,11 +4,10 @@
 
 @section('content')
 <div class="admin-reviews-view">
-    <!-- Header with Breadcrumbs & Action Buttons -->
+    <!-- Header with Action Buttons -->
     <div class="admin-page-heading">
         <div class="heading-content">
-            <span class="admin-eyebrow">CUSTOMER FEEDBACK & REPUTATION</span>
-            <h1>Customer Reviews & Ratings</h1>
+            <h1>Customer Reviews &amp; Ratings</h1>
             <p>Moderate customer testimonials, audit product satisfaction scores, and publish official store replies.</p>
         </div>
         <div class="heading-actions">
@@ -18,36 +17,19 @@
                     <span>{{ $stats['pending_count'] }} Pending Approvals</span>
                 </a>
             @endif
-            <a href="{{ route('store.products') }}" target="_blank" class="admin-primary-button">
-                <span>View Storefront</span>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-            </a>
         </div>
     </div>
 
     <!-- Review Metric KPI Cards -->
     <div class="reviews-kpi-grid">
-        <div class="review-kpi-card highlight-rating">
-            <div class="review-kpi-icon icon-star">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                </svg>
-            </div>
+        <div class="review-kpi-card">
             <div class="review-kpi-info">
                 <span class="review-kpi-label">Average Store Rating</span>
-                <span class="review-kpi-val text-amber">{{ number_format($stats['avg_rating'], 1) }} / 5.0</span>
+                <span class="review-kpi-val">{{ number_format($stats['avg_rating'], 1) }} / 5.0</span>
             </div>
         </div>
 
         <div class="review-kpi-card">
-            <div class="review-kpi-icon icon-reviews">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-            </div>
             <div class="review-kpi-info">
                 <span class="review-kpi-label">Total Reviews</span>
                 <span class="review-kpi-val">{{ $stats['total_reviews'] }}</span>
@@ -55,27 +37,16 @@
         </div>
 
         <div class="review-kpi-card">
-            <div class="review-kpi-icon icon-pending">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 14 14"></polyline>
-                </svg>
-            </div>
             <div class="review-kpi-info">
                 <span class="review-kpi-label">Needs Moderation</span>
-                <span class="review-kpi-val {{ $stats['pending_count'] > 0 ? 'text-amber' : 'text-muted' }}">{{ $stats['pending_count'] }} pending</span>
+                <span class="review-kpi-val">{{ $stats['pending_count'] }} pending</span>
             </div>
         </div>
 
         <div class="review-kpi-card">
-            <div class="review-kpi-icon icon-satisfaction">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
-                </svg>
-            </div>
             <div class="review-kpi-info">
                 <span class="review-kpi-label">5-Star Satisfaction</span>
-                <span class="review-kpi-val text-success">{{ $stats['satisfaction_rate'] }}%</span>
+                <span class="review-kpi-val">{{ $stats['satisfaction_rate'] }}%</span>
             </div>
         </div>
     </div>
@@ -182,7 +153,7 @@
                     @if ($review->admin_reply)
                         <div class="admin-reply-box">
                             <div class="admin-reply-head">
-                                <span class="store-badge">🏪 Dara Market Store Manager</span>
+                                <span class="store-badge">Store Manager</span>
                                 <span class="reply-time">Official Response</span>
                             </div>
                             <p class="admin-reply-text">{{ $review->admin_reply }}</p>
@@ -196,7 +167,7 @@
                                 <form action="{{ route('admin.reviews.approve', $review) }}" method="POST" style="margin: 0;">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="btn-action-approve">✓ Approve & Publish</button>
+                                    <button type="submit" class="btn-action-approve">Approve &amp; Publish</button>
                                 </form>
                             @endif
 
@@ -204,12 +175,12 @@
                                 <form action="{{ route('admin.reviews.reject', $review) }}" method="POST" style="margin: 0;">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="btn-action-reject">⊘ Reject</button>
+                                    <button type="submit" class="btn-action-reject">Reject</button>
                                 </form>
                             @endif
 
                             <button type="button" class="btn-action-toggle-reply" onclick="const f = document.getElementById('reply-form-{{ $review->id }}'); f.style.display = f.style.display === 'none' ? 'block' : 'none';">
-                                💬 {{ $review->admin_reply ? 'Edit Reply' : 'Reply as Store' }}
+                                {{ $review->admin_reply ? 'Edit Reply' : 'Reply as Store' }}
                             </button>
                         </div>
 
@@ -226,7 +197,7 @@
                     <form id="reply-form-{{ $review->id }}" action="{{ route('admin.reviews.reply', $review) }}" method="POST" class="inline-reply-form" style="display: none;">
                         @csrf
                         <label class="sr-only" for="reply-input-{{ $review->id }}">Your reply</label>
-                        <textarea id="reply-input-{{ $review->id }}" name="admin_reply" class="admin-form-textarea" rows="2" placeholder="Write an official response from Dara Market..." required>{{ $review->admin_reply }}</textarea>
+                        <textarea id="reply-input-{{ $review->id }}" name="admin_reply" class="admin-form-textarea" rows="2" placeholder="Write an official response from Collection Trend..." required>{{ $review->admin_reply }}</textarea>
                         <div class="reply-form-actions">
                             <button type="submit" class="admin-primary-button" style="padding: 6px 14px; font-size: 12px;">Publish Response</button>
                             <button type="button" class="admin-secondary-button" style="padding: 6px 14px; font-size: 12px;" onclick="document.getElementById('reply-form-{{ $review->id }}').style.display = 'none';">Cancel</button>
@@ -260,4 +231,23 @@
         @endif
     </section>
 </div>
+
+<style>
+/* Clean SaaS Reviews Polish */
+.reviews-kpi-grid .review-kpi-card,
+.admin-reviews-panel {
+    border-radius: 16px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03) !important;
+}
+.reviews-kpi-grid .review-kpi-val {
+    color: #0f172a !important;
+}
+.review-item-card {
+    border-radius: 14px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-left-width: 1px !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02) !important;
+}
+</style>
 @endsection

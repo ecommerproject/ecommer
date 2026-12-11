@@ -41,4 +41,10 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI') ?: env('APP_URL').'/auth/google/callback',
     ],
 
+    'bakong' => [
+        'token' => env('BAKONG_API_TOKEN'),
+        'account_id' => env('BAKONG_ACCOUNT_ID'),
+        'base_url' => env('BAKONG_API_URL', 'https://api-bakong.nbc.gov.kh/v1'),
+    ],
+
 ];

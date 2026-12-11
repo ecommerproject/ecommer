@@ -202,7 +202,7 @@
                                 </div>
                             </div>
                             <div class="guest-cta-buttons">
-                                <a href="{{ route('login') }}" class="guest-btn-signin">
+                                <a href="{{ route('login') }}" class="guest-btn-signin" onclick="openLoginModal(event)">
                                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
                                     <span>{{ $translations['nav']['login'] ?? 'ចូលគណនី' }}</span>
                                 </a>
@@ -240,29 +240,148 @@
                         <svg class="nav-category-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <!-- Mega Menu Dropdown -->
+                    @php
+                        $megaCategoryMeta = [
+                            'perfumes' => [
+                                'km_sub' => 'ទឹកអប់ប្រណីត និងក្លិនក្រអូបជាប់បានយូរ',
+                                'en_sub' => 'Luxury fragrances & long-lasting mists',
+                                'color' => 'rose',
+                            ],
+                            'phones' => [
+                                'km_sub' => 'ទូរស័ព្ទទំនើប និងគ្រឿងបន្លាស់សុទ្ធ',
+                                'en_sub' => 'Smartphones, cases & fast chargers',
+                                'color' => 'blue',
+                            ],
+                            'computers' => [
+                                'km_sub' => 'កុំព្យូទ័រយួរដៃ និងឧបករណ៍ការិយាល័យ',
+                                'en_sub' => 'Laptops, monitors & workspace gear',
+                                'color' => 'teal',
+                            ],
+                            'fashion' => [
+                                'km_sub' => 'សម្លៀកបំពាក់ទាន់សម័យ និងកាបូបស្អាតៗ',
+                                'en_sub' => 'Apparel, everyday bags & accessories',
+                                'color' => 'amber',
+                            ],
+                            'beauty' => [
+                                'km_sub' => 'ផលិតផលថែរក្សាស្បែក និងសម្រស់សុទ្ធ',
+                                'en_sub' => 'Skincare essentials & beauty care',
+                                'color' => 'purple',
+                            ],
+                        ];
+                        $megaCounts = [];
+                        $megaFeatured = [];
+                        $megaTotalProducts = 0;
+                        try {
+                            $activeProductsQuery = \App\Models\Product::query()->where('is_active', true);
+                            $megaCounts = (clone $activeProductsQuery)
+                                ->selectRaw('category, COUNT(*) as total')
+                                ->groupBy('category')
+                                ->pluck('total', 'category')
+                                ->all();
+                            $megaTotalProducts = array_sum($megaCounts);
+                            $megaFeatured = (clone $activeProductsQuery)
+                                ->orderByDesc('is_new')
+                                ->orderBy('sort_order')
+                                ->get()
+                                ->groupBy('category')
+                                ->map(fn ($items) => $items->first())
+                                ->all();
+                        } catch (\Throwable $e) {
+                            $megaCounts = [];
+                            $megaFeatured = [];
+                        }
+                    @endphp
                     <div class="nav-mega-menu" id="navMegaMenu" style="display: none;">
+                        <div class="mega-menu-topbar">
+                            <div class="mega-search-wrap">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                <input type="text" id="megaCategorySearch" placeholder="{{ $locale === 'km' ? 'ស្វែងរកប្រភេទទំនិញ...' : 'Filter categories...' }}" oninput="filterMegaCategories(this.value)" autocomplete="off">
+                            </div>
+                            <div class="mega-quick-pills">
+                                <a href="{{ route('store.deals') }}" class="mega-quick-pill deal">{{ $locale === 'km' ? 'ប្រូម៉ូសិន -30%' : 'Deals -30%' }}</a>
+                                <a href="{{ route('store.new-arrivals') }}" class="mega-quick-pill new">{{ $locale === 'km' ? 'ទំនិញថ្មី' : 'New' }}</a>
+                            </div>
+                        </div>
+
                         <div class="mega-menu-grid">
-                            <div class="mega-menu-categories">
+                            <div class="mega-menu-categories" id="megaCategoryList" onmouseleave="resetMegaPreview()">
                                 @foreach(config('store.categories') as $cat)
-                                    <a href="{{ route('store.products', ['category' => $cat]) }}" class="mega-cat-item">
-                                        <div class="mega-cat-icon-box">
-                                            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                                        </div>
+                                    @php
+                                        $meta = $megaCategoryMeta[$cat] ?? ['km_sub' => '', 'en_sub' => '', 'color' => 'emerald'];
+                                        $catLabel = $translations['categories'][$cat] ?? ucfirst($cat);
+                                        $catSub = $locale === 'km' ? $meta['km_sub'] : $meta['en_sub'];
+                                        $catCount = $megaCounts[$cat] ?? 0;
+                                        $catUrl = route('store.products', ['category' => $cat]);
+                                        $feat = $megaFeatured[$cat] ?? null;
+                                        $featName = $feat ? ($locale === 'km' ? ($feat->name_km ?: $feat->name_en) : ($feat->name_en ?: $feat->name_km)) : '';
+                                        $featImg = $feat ? ($feat->image_url ?? '') : '';
+                                        $featPrice = $feat ? number_format((float) $feat->price, 2) : '';
+                                    @endphp
+                                    <a
+                                        href="{{ $catUrl }}"
+                                        class="mega-cat-item"
+                                        data-cat-search="{{ strtolower($cat . ' ' . $catLabel . ' ' . $catSub) }}"
+                                        data-title="{{ $catLabel }}"
+                                        data-sub="{{ $catSub }}"
+                                        data-count="{{ $catCount }}"
+                                        data-url="{{ $catUrl }}"
+                                        data-feat-name="{{ $featName }}"
+                                        data-feat-img="{{ $featImg }}"
+                                        data-feat-price="{{ $featPrice }}"
+                                        onmouseenter="previewMegaCategory(this)"
+                                        onfocus="previewMegaCategory(this)"
+                                    >
                                         <div class="mega-cat-info">
                                             <div class="mega-cat-title-row">
-                                                <strong>{{ $translations['categories'][$cat] ?? ucfirst($cat) }}</strong>
+                                                <strong>{{ $catLabel }}</strong>
+                                                @if($catCount > 0)
+                                                    <span class="mega-cat-count">{{ $catCount }}</span>
+                                                @endif
                                             </div>
+                                            @if($catSub)
+                                                <small>{{ $catSub }}</small>
+                                            @endif
                                         </div>
                                         <span class="mega-cat-arrow">›</span>
                                     </a>
                                 @endforeach
+                                <a href="{{ route('store.products') }}" class="mega-cat-item mega-cat-all" data-cat-search="all ទាំងអស់">
+                                    <div class="mega-cat-info">
+                                        <div class="mega-cat-title-row">
+                                            <strong>{{ $locale === 'km' ? 'ទំនិញទាំងអស់' : 'All Products' }}</strong>
+                                            @if($megaTotalProducts > 0)
+                                                <span class="mega-cat-count">{{ $megaTotalProducts }}</span>
+                                            @endif
+                                        </div>
+                                        <small>{{ $locale === 'km' ? 'មើលផលិតផលសរុបទាំងអស់ក្នុងហាង' : 'Browse complete catalog' }}</small>
+                                    </div>
+                                    <span class="mega-cat-arrow">›</span>
+                                </a>
                             </div>
-                            <div class="mega-menu-promo-card">
-                                <span class="mega-promo-badge">HOT DEAL</span>
-                                <h4>Collection Trend</h4>
-                                <p>{{ $locale === 'km' ? 'បញ្ចុះតម្លៃរហូតដល់ 35% លើផលិតផលថ្មីៗប្រចាំសប្តាហ៍!' : 'Up to 35% discount on trending new arrivals!' }}</p>
-                                <a href="{{ route('store.products') }}" class="mega-promo-btn">
-                                    <span>{{ $locale === 'km' ? 'ទស្សនាទាំងអស់' : 'Explore All' }}</span>
+
+                            <div class="mega-menu-promo-card" id="megaPromoPreview"
+                                data-default-badge="HOT DEAL"
+                                data-default-title="Collection Trend"
+                                data-default-desc="{{ $locale === 'km' ? 'បញ្ចុះតម្លៃរហូតដល់ 35% លើផលិតផលថ្មីៗប្រចាំសប្តាហ៍!' : 'Up to 35% discount on trending new arrivals!' }}"
+                                data-default-url="{{ route('store.products') }}"
+                                data-default-cta="{{ $locale === 'km' ? 'ទស្សនាទាំងអស់' : 'Explore All' }}"
+                            >
+                                <div>
+                                    <span class="mega-promo-badge" id="megaPreviewBadge">HOT DEAL</span>
+                                    <h4 id="megaPreviewTitle">Collection Trend</h4>
+                                    <p id="megaPreviewDesc">{{ $locale === 'km' ? 'បញ្ចុះតម្លៃរហូតដល់ 35% លើផលិតផលថ្មីៗប្រចាំសប្តាហ៍!' : 'Up to 35% discount on trending new arrivals!' }}</p>
+                                </div>
+
+                                <div class="mega-preview-product" id="megaPreviewProduct" style="display: none;">
+                                    <img id="megaPreviewImg" src="" alt="" loading="lazy">
+                                    <div class="mega-preview-product-meta">
+                                        <strong id="megaPreviewProdName"></strong>
+                                        <span id="megaPreviewProdPrice"></span>
+                                    </div>
+                                </div>
+
+                                <a href="{{ route('store.products') }}" class="mega-promo-btn" id="megaPreviewBtn">
+                                    <span id="megaPreviewCta">{{ $locale === 'km' ? 'ទស្សនាទាំងអស់' : 'Explore All' }}</span>
                                     <span>→</span>
                                 </a>
                             </div>
@@ -273,29 +392,23 @@
                 <!-- Nav Links Track -->
                 <div class="nav-links-track">
                     <a href="{{ route('store.home') }}" class="nav-link-pill {{ request()->routeIs('store.home') ? 'active' : '' }}">
-                        <span class="nav-pill-icon"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
                         <span>{{ $translations['nav']['home'] ?? ($locale === 'km' ? 'ទំព័រដើម' : 'Home') }}</span>
                     </a>
                     <a href="{{ route('store.products') }}" class="nav-link-pill {{ request()->routeIs('store.products') ? 'active' : '' }}">
-                        <span class="nav-pill-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span>
                         <span>{{ $translations['nav']['products'] ?? ($locale === 'km' ? 'ផលិតផល' : 'Products') }}</span>
                     </a>
                     <a href="{{ route('store.categories') }}" class="nav-link-pill {{ request()->routeIs('store.categories') ? 'active' : '' }}">
-                        <span class="nav-pill-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></span>
                         <span>{{ $translations['nav']['categories'] ?? ($locale === 'km' ? 'ប្រភេទទំនិញ' : 'Categories') }}</span>
                     </a>
                     <a href="{{ route('store.new-arrivals') }}" class="nav-link-pill {{ request()->routeIs('store.new-arrivals') ? 'active' : '' }}">
-                        <span class="nav-pill-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>
                         <span>{{ $translations['nav']['new'] ?? ($locale === 'km' ? 'ទំនិញថ្មី' : 'New Arrivals') }}</span>
                         <span class="nav-micro-badge badge-new">NEW</span>
                     </a>
                     <a href="{{ route('store.deals') }}" class="nav-link-pill nav-deal-pill {{ request()->routeIs('store.deals') ? 'active' : '' }}">
-                        <span class="nav-pill-icon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
                         <span>{{ $translations['nav']['deals'] ?? ($locale === 'km' ? 'ប្រូម៉ូសិនពិសេស' : 'Special Deals') }}</span>
                         <span class="nav-micro-badge badge-discount">-30%</span>
                     </a>
                     <a href="{{ route('store.services') }}" class="nav-link-pill {{ request()->routeIs('store.services') ? 'active' : '' }}">
-                        <span class="nav-pill-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
                         <span>{{ $translations['nav']['guarantee'] ?? ($locale === 'km' ? 'ការធានា&សេវា' : 'Warranty & Services') }}</span>
                     </a>
                     <a href="{{ route('store.about') }}" class="nav-link-pill {{ request()->routeIs('store.about') ? 'active' : '' }}">
@@ -488,6 +601,80 @@
         </div>
     </div>
 
+    @guest
+    <!-- Login Interactive Modal -->
+    <div id="loginModal" class="store-modal-backdrop login-modal-backdrop" style="display: none;" onclick="if(event.target === this) closeLoginModal()">
+        <div class="store-modal-card login-modal-card">
+            <div class="store-modal-header login-modal-header">
+                <div class="login-modal-title-wrap">
+                    <span class="login-modal-badge-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </span>
+                    <div>
+                        <h3>{{ $translations['account']['login_title'] ?? ($locale === 'km' ? 'ចូលគណនីរបស់អ្នក' : 'Sign in to your account') }}</h3>
+                        <p class="login-modal-sub">{{ $locale === 'km' ? 'ស្វាគមន៍ការត្រឡប់មកវិញ • Collection Trend' : 'Welcome back • Collection Trend' }}</p>
+                    </div>
+                </div>
+                <button type="button" class="store-modal-close" onclick="closeLoginModal()" aria-label="Close">✕</button>
+            </div>
+            <div class="store-modal-body login-modal-body">
+                <a class="login-modal-google-btn" href="{{ route('google.redirect') }}">
+                    <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="flex-shrink: 0;"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+                    <span>{{ $translations['account']['google_continue'] ?? ($locale === 'km' ? 'បន្តជាមួយ Google' : 'Continue with Google') }}</span>
+                </a>
+
+                <div class="login-modal-divider">
+                    <span>{{ $translations['account']['or_email'] ?? ($locale === 'km' ? 'ឬបន្តដោយប្រើអ៊ីមែល' : 'or continue with email') }}</span>
+                </div>
+
+                <form action="{{ route('login.store') }}" method="POST">
+                    @csrf
+                    <div class="track-input-group login-field">
+                        <label for="modal_login_email">{{ $translations['account']['email'] ?? ($locale === 'km' ? 'អាសយដ្ឋានអ៊ីមែល' : 'Email address') }} <span style="color:#ef4444;">*</span></label>
+                        <div class="login-modal-input-wrap">
+                            <span class="login-modal-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            </span>
+                            <input id="modal_login_email" name="email" type="email" autocomplete="email" placeholder="{{ $translations['account']['email_placeholder'] ?? 'example@gmail.com' }}" required>
+                        </div>
+                    </div>
+
+                    <div class="track-input-group login-field">
+                        <label for="modal_login_password">{{ $translations['account']['password'] ?? ($locale === 'km' ? 'ពាក្យសម្ងាត់' : 'Password') }} <span style="color:#ef4444;">*</span></label>
+                        <div class="login-modal-input-wrap">
+                            <span class="login-modal-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            </span>
+                            <input id="modal_login_password" name="password" type="password" autocomplete="current-password" placeholder="{{ $translations['account']['password_placeholder'] ?? '••••••••' }}" required style="padding-right: 40px;">
+                            <button type="button" class="login-modal-pwd-toggle" onclick="toggleModalPassword('modal_login_password', this)" aria-label="Toggle password" tabindex="-1">
+                                <svg class="eye-open" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg class="eye-closed" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="login-modal-remember">
+                        <label for="modal_remember">
+                            <input id="modal_remember" name="remember" type="checkbox" value="1">
+                            <span>{{ $translations['account']['remember'] ?? ($locale === 'km' ? 'ចងចាំខ្ញុំ' : 'Remember me') }}</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="login-modal-submit-btn">
+                        <span>{{ $translations['account']['login'] ?? ($locale === 'km' ? 'ចូលគណនី' : 'Sign in') }}</span>
+                        <span class="login-modal-arrow">→</span>
+                    </button>
+                </form>
+
+                <p class="login-modal-switch">
+                    {{ $translations['account']['no_account'] ?? ($locale === 'km' ? 'មិនទាន់មានគណនីមែនទេ?' : "Don't have an account?") }}
+                    <a href="{{ route('register') }}">{{ $translations['account']['register_link'] ?? ($locale === 'km' ? 'បង្កើតគណនី' : 'Create one') }} →</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    @endguest
+
     <style>
     /* Modern Track Order Modal Enhancements */
     .store-modal-card {
@@ -500,6 +687,204 @@
         max-height: calc(92vh - 65px);
         scrollbar-width: thin;
         scrollbar-color: #cbd5e1 #f8fafc;
+    }
+    .login-modal-backdrop {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        background: rgba(10, 29, 21, 0.62);
+    }
+    .login-modal-card {
+        max-width: 440px;
+        border-radius: 22px;
+        box-shadow: 0 28px 70px -12px rgba(9, 32, 23, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+    .login-modal-header {
+        padding: 20px 24px;
+        background: radial-gradient(circle at 90% 10%, rgba(216, 169, 98, 0.22) 0%, transparent 55%),
+                    linear-gradient(135deg, #10291f 0%, #173e2c 55%, #20523d 100%);
+        border-bottom: 1.5px solid rgba(216, 169, 98, 0.35);
+    }
+    .login-modal-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .login-modal-badge-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: rgba(216, 169, 98, 0.18);
+        border: 1px solid rgba(216, 169, 98, 0.4);
+        color: #f4d79e;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+    }
+    .login-modal-header h3 {
+        font-size: 16.5px;
+        margin: 0;
+        line-height: 1.25;
+    }
+    .login-modal-sub {
+        margin: 3px 0 0;
+        font-size: 11.5px;
+        color: rgba(226, 237, 224, 0.78);
+        font-weight: 500;
+    }
+    .login-modal-body {
+        padding: 24px 26px 26px;
+    }
+    .login-modal-google-btn {
+        width: 100%;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1.5px solid #e2e8f0;
+        color: #1e293b;
+        font-size: 13.5px;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .login-modal-google-btn:hover {
+        border-color: #4285f4;
+        color: #1a56db;
+        background: #f8faff;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(66, 133, 244, 0.14);
+    }
+    .login-modal-divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 18px 0 16px;
+        color: #94a3b8;
+        font-size: 11.5px;
+        font-weight: 600;
+    }
+    .login-modal-divider::before,
+    .login-modal-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #e2e8f0;
+    }
+    .login-field {
+        margin-bottom: 14px;
+    }
+    .login-modal-input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    .login-modal-input-wrap input {
+        width: 100%;
+        height: 46px;
+        padding-left: 40px !important;
+        border-radius: 12px;
+        border: 1.5px solid #dde6df;
+        background: #f8faf9;
+        font-size: 13.5px;
+        transition: all 0.2s ease;
+    }
+    .login-modal-input-wrap input:focus {
+        background: #ffffff;
+        border-color: #173e2c;
+        box-shadow: 0 0 0 3.5px rgba(36, 89, 67, 0.12);
+    }
+    .login-modal-input-wrap:focus-within .login-modal-icon {
+        color: #173e2c;
+    }
+    .login-modal-icon {
+        position: absolute;
+        left: 13px;
+        color: #7b8d81;
+        display: flex;
+        align-items: center;
+        pointer-events: none;
+        transition: color 0.2s ease;
+    }
+    .login-modal-pwd-toggle {
+        position: absolute;
+        right: 11px;
+        background: none;
+        border: none;
+        color: #94a3b8;
+        cursor: pointer;
+        padding: 4px;
+        display: flex;
+        align-items: center;
+        transition: color 0.15s ease;
+    }
+    .login-modal-pwd-toggle:hover {
+        color: #173e2c;
+    }
+    .login-modal-remember {
+        margin: 2px 0 18px;
+        font-size: 12.5px;
+        color: #475569;
+    }
+    .login-modal-remember label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+    .login-modal-remember input[type="checkbox"] {
+        accent-color: #173e2c;
+        width: 15px;
+        height: 15px;
+    }
+    .login-modal-submit-btn {
+        width: 100%;
+        height: 46px;
+        border-radius: 12px;
+        border: 1px solid rgba(216, 169, 98, 0.35);
+        background: linear-gradient(135deg, #10291f 0%, #173e2c 55%, #245943 100%);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        box-shadow: 0 8px 20px -4px rgba(16, 41, 31, 0.35);
+        transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .login-modal-submit-btn:hover {
+        transform: translateY(-1.5px);
+        box-shadow: 0 12px 26px -4px rgba(16, 41, 31, 0.45);
+        border-color: rgba(216, 169, 98, 0.65);
+    }
+    .login-modal-arrow {
+        transition: transform 0.2s ease;
+    }
+    .login-modal-submit-btn:hover .login-modal-arrow {
+        transform: translateX(3px);
+    }
+    .login-modal-switch {
+        margin: 18px 0 0;
+        padding-top: 16px;
+        border-top: 1px solid #eef2ef;
+        text-align: center;
+        font-size: 12.5px;
+        color: #64748b;
+    }
+    .login-modal-switch a {
+        color: #173e2c;
+        font-weight: 700;
+        text-decoration: none;
+        margin-left: 4px;
+    }
+    .login-modal-switch a:hover {
+        text-decoration: underline;
     }
     .track-result-box {
         margin-top: 18px;
@@ -2156,6 +2541,118 @@
     .btn-drawer-continue:hover {
         color: #173e2c;
     }
+
+    /* Upgraded Mega Menu Styles */
+    .nav-mega-menu {
+        width: 650px !important;
+        padding: 16px !important;
+        border-radius: 18px !important;
+        border: 1px solid #d9e7dc !important;
+        box-shadow: 0 20px 48px rgba(16, 41, 31, 0.16) !important;
+    }
+    .mega-menu-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid #edf3ee;
+    }
+    .mega-search-wrap {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #f5f9f6;
+        border: 1px solid #dce8de;
+        border-radius: 10px;
+        padding: 6px 10px;
+        color: #64748b;
+        transition: all 0.2s ease;
+    }
+    .mega-search-wrap:focus-within {
+        background: #ffffff;
+        border-color: #245943;
+        box-shadow: 0 0 0 3px rgba(36, 89, 67, 0.1);
+    }
+    .mega-search-wrap input {
+        border: none;
+        outline: none;
+        background: transparent;
+        width: 100%;
+        font-size: 12px;
+        color: #10291f;
+    }
+    .mega-quick-pills {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+    .mega-quick-pill {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: transform 0.15s ease;
+    }
+    .mega-quick-pill:hover { transform: translateY(-1px); }
+    .mega-quick-pill.deal { background: #fee2e2; color: #dc2626; }
+    .mega-quick-pill.new { background: #dcfce7; color: #15803d; }
+
+    .mega-cat-icon-box.tone-rose { background: #fff1f2; color: #e11d48; }
+    .mega-cat-icon-box.tone-blue { background: #eff6ff; color: #2563eb; }
+    .mega-cat-icon-box.tone-teal { background: #f0fdfa; color: #0d9488; }
+    .mega-cat-icon-box.tone-amber { background: #fffbeb; color: #d97706; }
+    .mega-cat-icon-box.tone-purple { background: #faf5ff; color: #9333ea; }
+    .mega-cat-icon-box.tone-emerald { background: #eaf3ed; color: #245943; }
+
+    .mega-cat-count {
+        font-size: 10px;
+        font-weight: 800;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: #edf4ef;
+        color: #245943;
+    }
+    .mega-preview-product {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        margin: 10px 0 12px;
+    }
+    .mega-preview-product img {
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        object-fit: cover;
+        background: #ffffff;
+        flex-shrink: 0;
+    }
+    .mega-preview-product-meta {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+    .mega-preview-product-meta strong {
+        font-size: 11.5px;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .mega-preview-product-meta span {
+        font-size: 12px;
+        font-weight: 800;
+        color: #f4d79e;
+    }
     </style>
 
     <script>
@@ -2501,6 +2998,73 @@
         const isShown = mega.style.display === 'block';
         mega.style.display = isShown ? 'none' : 'block';
         if (btn) btn.classList.toggle('is-open', !isShown);
+        if (!isShown) {
+            const search = document.getElementById('megaCategorySearch');
+            if (search) {
+                search.value = '';
+                filterMegaCategories('');
+                setTimeout(() => search.focus(), 40);
+            }
+        }
+    };
+
+    window.filterMegaCategories = function(query) {
+        const q = (query || '').trim().toLowerCase();
+        const items = document.querySelectorAll('#megaCategoryList .mega-cat-item');
+        items.forEach(item => {
+            const hay = item.dataset.catSearch || '';
+            item.style.display = (!q || hay.includes(q)) ? 'flex' : 'none';
+        });
+    };
+
+    window.previewMegaCategory = function(el) {
+        const card = document.getElementById('megaPromoPreview');
+        if (!card || !el) return;
+        const badge = document.getElementById('megaPreviewBadge');
+        const title = document.getElementById('megaPreviewTitle');
+        const desc = document.getElementById('megaPreviewDesc');
+        const btn = document.getElementById('megaPreviewBtn');
+        const cta = document.getElementById('megaPreviewCta');
+        const prodWrap = document.getElementById('megaPreviewProduct');
+        const prodImg = document.getElementById('megaPreviewImg');
+        const prodName = document.getElementById('megaPreviewProdName');
+        const prodPrice = document.getElementById('megaPreviewProdPrice');
+
+        const count = el.dataset.count || '0';
+        const isKm = document.documentElement.lang === 'km';
+        if (badge) badge.textContent = count > 0 ? `${count} ${isKm ? 'មុខទំនិញ' : 'ITEMS'}` : 'CATEGORY';
+        if (title) title.textContent = el.dataset.title || '';
+        if (desc) desc.textContent = el.dataset.sub || '';
+        if (btn) btn.href = el.dataset.url || '#';
+        if (cta) cta.textContent = isKm ? `មើល${el.dataset.title}` : `Shop ${el.dataset.title}`;
+
+        if (prodWrap && el.dataset.featImg && el.dataset.featName) {
+            prodImg.src = el.dataset.featImg;
+            prodImg.alt = el.dataset.featName;
+            prodName.textContent = el.dataset.featName;
+            prodPrice.textContent = el.dataset.featPrice ? `$${el.dataset.featPrice}` : '';
+            prodWrap.style.display = 'flex';
+        } else if (prodWrap) {
+            prodWrap.style.display = 'none';
+        }
+    };
+
+    window.resetMegaPreview = function() {
+        const card = document.getElementById('megaPromoPreview');
+        if (!card) return;
+        const badge = document.getElementById('megaPreviewBadge');
+        const title = document.getElementById('megaPreviewTitle');
+        const desc = document.getElementById('megaPreviewDesc');
+        const btn = document.getElementById('megaPreviewBtn');
+        const cta = document.getElementById('megaPreviewCta');
+        const prodWrap = document.getElementById('megaPreviewProduct');
+
+        if (badge) badge.textContent = card.dataset.defaultBadge || 'HOT DEAL';
+        if (title) title.textContent = card.dataset.defaultTitle || 'Collection Trend';
+        if (desc) desc.textContent = card.dataset.defaultDesc || '';
+        if (btn) btn.href = card.dataset.defaultUrl || '#';
+        if (cta) cta.textContent = card.dataset.defaultCta || 'Explore All';
+        if (prodWrap) prodWrap.style.display = 'none';
     };
 
     window.openCartModal = function() {
@@ -2590,8 +3154,44 @@
         if (e.key === 'Escape') {
             window.closeMobileNav();
             window.closeMobileAccountSheet();
+            if (typeof closeLoginModal === 'function') closeLoginModal();
         }
     });
+
+    window.openLoginModal = function(e) {
+        const modal = document.getElementById('loginModal');
+        if (!modal) return;
+        if (e) e.preventDefault();
+        const accountMenu = document.getElementById('accountDropdownMenu');
+        if (accountMenu) accountMenu.style.display = 'none';
+        window.closeMobileAccountSheet();
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        const emailInput = document.getElementById('modal_login_email');
+        if (emailInput) setTimeout(() => emailInput.focus(), 60);
+    };
+
+    window.closeLoginModal = function() {
+        const modal = document.getElementById('loginModal');
+        if (modal) modal.style.display = 'none';
+        document.body.style.overflow = '';
+    };
+
+    window.toggleModalPassword = function(fieldId, btn) {
+        const input = document.getElementById(fieldId);
+        if (!input || !btn) return;
+        const eyeOpen = btn.querySelector('.eye-open');
+        const eyeClosed = btn.querySelector('.eye-closed');
+        if (input.type === 'password') {
+            input.type = 'text';
+            if (eyeOpen) eyeOpen.style.display = 'none';
+            if (eyeClosed) eyeClosed.style.display = 'block';
+        } else {
+            input.type = 'password';
+            if (eyeOpen) eyeOpen.style.display = 'block';
+            if (eyeClosed) eyeClosed.style.display = 'none';
+        }
+    };
 
     // Initialize UI on load
     document.addEventListener('DOMContentLoaded', function() {
@@ -2710,7 +3310,7 @@
                         <span>✨ {{ $locale === 'km' ? 'ចុះឈ្មោះបង្កើតគណនី (Create Account)' : 'Create New Account' }}</span>
                         <span class="guest-bonus-pill">+$15</span>
                     </a>
-                    <a href="{{ route('login') }}" class="guest-btn-signin-secondary" onclick="closeMobileAccountSheet()">
+                    <a href="{{ route('login') }}" class="guest-btn-signin-secondary" onclick="openLoginModal(event)">
                         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
                         <span>{{ $locale === 'km' ? 'ចូលគណនីដែលមានស្រាប់ (Sign In)' : 'Sign In to Your Account' }}</span>
                     </a>
@@ -2773,6 +3373,570 @@
             <span>{{ auth()->check() ? (explode(' ', auth()->user()->name)[0]) : ($locale === 'km' ? 'គណនី' : 'Account') }}</span>
         </button>
     </nav>
+
+    <!-- Floating AI Shopping Assistant Bot -->
+    <div class="ai-bot-root" id="aiBotRoot">
+        <div class="ai-bot-window" id="aiBotWindow" style="display: none;" role="dialog" aria-label="AI Shopping Assistant">
+            <div class="ai-bot-header">
+                <div class="ai-bot-header-left">
+                    <span class="ai-bot-avatar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                            <path d="M12 2L14.2 8.2L20.5 10.5L14.2 12.8L12 19L9.8 12.8L3.5 10.5L9.8 8.2L12 2Z" fill="url(#aiGoldGrad)" stroke="#fce7b2" stroke-width="1.2" stroke-linejoin="round"/>
+                            <circle cx="19" cy="5" r="1.4" fill="#fde68a"/>
+                            <circle cx="5.5" cy="18.5" r="1.1" fill="#6ee7b7"/>
+                            <defs>
+                                <linearGradient id="aiGoldGrad" x1="3.5" y1="2" x2="20.5" y2="19" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#fef08a"/>
+                                    <stop offset="1" stop-color="#d8a962"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </span>
+                    <div>
+                        <strong>Collection Trend AI</strong>
+                        <small><span class="ai-online-dot"></span> {{ $locale === 'km' ? 'ជំនួយការទិញទំនិញ 24/7' : 'Shopping Assistant • Online' }}</small>
+                    </div>
+                </div>
+                <div class="ai-bot-header-actions">
+                    <button type="button" class="ai-bot-clear" onclick="clearAiChat()" title="{{ $locale === 'km' ? 'សម្អាតការសន្ទនា' : 'Clear chat' }}" aria-label="Clear chat">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                    </button>
+                    <button type="button" class="ai-bot-close" onclick="toggleAiBot()" aria-label="Close AI Chat">✕</button>
+                </div>
+            </div>
+
+            <div class="ai-bot-messages" id="aiBotMessages">
+                <div class="ai-msg ai-msg-bot">
+                    <div class="ai-msg-bubble">
+                        {{ $locale === 'km'
+                            ? 'សួស្តី! 👋 ខ្ញុំជាជំនួយការ AI របស់ Collection Trend។ តើអ្នកចង់ស្វែងរកទំនិញអ្វី ឬសួរអំពីប្រូម៉ូសិន និងការដឹកជញ្ជូន?'
+                            : 'Hi there! 👋 I am Collection Trend AI. Ask me to find products, check deals, or help with shipping!' }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-bot-chips" id="aiBotChips">
+                <button type="button" onclick="sendAiPrompt('{{ $locale === 'km' ? 'ប្រូម៉ូសិនបញ្ចុះតម្លៃ' : 'Show me deals' }}')">🔥 {{ $locale === 'km' ? 'ប្រូម៉ូសិន' : 'Deals' }}</button>
+                <button type="button" onclick="sendAiPrompt('{{ $locale === 'km' ? 'ទឹកអប់' : 'Perfumes' }}')">🧴 {{ $locale === 'km' ? 'ទឹកអប់' : 'Perfumes' }}</button>
+                <button type="button" onclick="sendAiPrompt('{{ $locale === 'km' ? 'ទូរស័ព្ទ' : 'Phones' }}')">📱 {{ $locale === 'km' ? 'ទូរស័ព្ទ' : 'Phones' }}</button>
+                <button type="button" onclick="sendAiPrompt('{{ $locale === 'km' ? 'ការដឹកជញ្ជូន' : 'Shipping info' }}')">🚚 {{ $locale === 'km' ? 'ដឹកជញ្ជូន' : 'Shipping' }}</button>
+                <button type="button" onclick="sendAiPrompt('{{ $locale === 'km' ? 'តាមដានការកុម្ម៉ង់' : 'Track order' }}')">📦 {{ $locale === 'km' ? 'តាមដាន' : 'Track' }}</button>
+            </div>
+
+            <form class="ai-bot-input-bar" onsubmit="handleAiSubmit(event)">
+                <input type="text" id="aiBotInput" placeholder="{{ $locale === 'km' ? 'សួរ AI ឬស្វែងរកទំនិញ...' : 'Ask AI or search products...' }}" autocomplete="off" maxlength="300">
+                <button type="submit" id="aiBotSendBtn" aria-label="Send message">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </form>
+        </div>
+
+        <button type="button" class="ai-bot-fab" id="aiBotFab" onclick="toggleAiBot()" aria-label="Open AI Assistant" title="{{ $locale === 'km' ? 'សួរជំនួយការ AI' : 'Ask AI Assistant' }}">
+            <span class="ai-fab-pulse" aria-hidden="true"></span>
+            <span class="ai-fab-icon-open" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+                    <path d="M14 2.5L16.7 10.3L24.5 13L16.7 15.7L14 23.5L11.3 15.7L3.5 13L11.3 10.3L14 2.5Z" fill="url(#aiFabGold)" stroke="#fff7d6" stroke-width="1.3" stroke-linejoin="round"/>
+                    <circle cx="22.5" cy="5.5" r="1.7" fill="#fde68a"/>
+                    <circle cx="6" cy="21.5" r="1.3" fill="#6ee7b7"/>
+                    <defs>
+                        <linearGradient id="aiFabGold" x1="3.5" y1="2.5" x2="24.5" y2="23.5" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#fff3b0"/>
+                            <stop offset="0.55" stop-color="#e5b35a"/>
+                            <stop offset="1" stop-color="#c98e32"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </span>
+            <span class="ai-fab-icon-close" aria-hidden="true">✕</span>
+            <span class="ai-fab-tag">AI</span>
+        </button>
+    </div>
+
+    <style>
+    .ai-bot-root {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 950;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+    }
+    .ai-bot-fab {
+        position: relative;
+        width: 58px;
+        height: 58px;
+        padding: 0;
+        border-radius: 20px;
+        display: grid;
+        place-items: center;
+        border: 1.5px solid rgba(244, 215, 158, 0.7);
+        background: radial-gradient(circle at 30% 25%, rgba(216, 169, 98, 0.25) 0%, transparent 55%),
+                    linear-gradient(140deg, #0d261c 0%, #173e2c 52%, #245943 100%);
+        color: #ffffff;
+        cursor: pointer;
+        box-shadow: 0 14px 32px rgba(16, 41, 31, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ai-bot-fab:hover {
+        transform: translateY(-3px) scale(1.05);
+        border-color: #fde68a;
+        box-shadow: 0 18px 40px rgba(16, 41, 31, 0.48), 0 0 20px rgba(216, 169, 98, 0.32);
+    }
+    .ai-fab-pulse {
+        position: absolute;
+        inset: -5px;
+        border-radius: 24px;
+        border: 2px solid rgba(216, 169, 98, 0.45);
+        animation: aiFabPulse 2.4s infinite ease-out;
+        pointer-events: none;
+    }
+    @keyframes aiFabPulse {
+        0% { transform: scale(0.95); opacity: 0.75; }
+        70% { transform: scale(1.16); opacity: 0; }
+        100% { transform: scale(1.16); opacity: 0; }
+    }
+    .ai-fab-icon-open {
+        display: grid;
+        place-items: center;
+        transition: transform 0.25s ease;
+    }
+    .ai-bot-fab:hover .ai-fab-icon-open {
+        transform: rotate(12deg) scale(1.06);
+    }
+    .ai-fab-icon-close {
+        display: none;
+        font-size: 18px;
+        font-weight: 700;
+        color: #f4d79e;
+    }
+    .ai-bot-fab.is-open .ai-fab-icon-open,
+    .ai-bot-fab.is-open .ai-fab-tag,
+    .ai-bot-fab.is-open .ai-fab-pulse {
+        display: none;
+    }
+    .ai-bot-fab.is-open .ai-fab-icon-close {
+        display: block;
+    }
+    .ai-fab-tag {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        padding: 2px 6px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #f4d79e 0%, #d8a962 100%);
+        color: #10291f;
+        font-size: 9.5px;
+        font-weight: 900;
+        letter-spacing: 0.4px;
+        border: 1.5px solid #ffffff;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+    }
+    .ai-bot-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .ai-bot-clear {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.85);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition: background 0.15s;
+    }
+    .ai-bot-clear:hover { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+
+    .ai-bot-window {
+        width: 360px;
+        max-width: calc(100vw - 32px);
+        height: 490px;
+        max-height: calc(100vh - 110px);
+        background: #ffffff;
+        border-radius: 20px;
+        border: 1px solid #d5e3d8;
+        box-shadow: 0 24px 60px -12px rgba(16, 41, 31, 0.32);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        animation: zoomInModal 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ai-bot-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        background: linear-gradient(135deg, #10291f 0%, #173e2c 60%, #245943 100%);
+        border-bottom: 1.5px solid rgba(216, 169, 98, 0.35);
+        color: #ffffff;
+    }
+    .ai-bot-header-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .ai-bot-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: rgba(216, 169, 98, 0.2);
+        border: 1px solid rgba(216, 169, 98, 0.45);
+        color: #f4d79e;
+        display: grid;
+        place-items: center;
+    }
+    .ai-bot-header-left strong {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 800;
+    }
+    .ai-bot-header-left small {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.78);
+    }
+    .ai-online-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #4ade80;
+    }
+    .ai-bot-close {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition: background 0.15s;
+    }
+    .ai-bot-close:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .ai-bot-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px;
+        background: #f7faf8;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .ai-msg { display: flex; flex-direction: column; gap: 6px; max-width: 88%; }
+    .ai-msg-bot { align-self: flex-start; }
+    .ai-msg-user { align-self: flex-end; }
+    .ai-msg-bubble {
+        padding: 10px 13px;
+        border-radius: 14px;
+        font-size: 12.5px;
+        line-height: 1.5;
+        word-break: break-word;
+    }
+    .ai-msg-bot .ai-msg-bubble {
+        background: #ffffff;
+        color: #1e293b;
+        border: 1px solid #e2ece4;
+        border-bottom-left-radius: 4px;
+    }
+    .ai-msg-user .ai-msg-bubble {
+        background: linear-gradient(135deg, #173e2c 0%, #245943 100%);
+        color: #ffffff;
+        border-bottom-right-radius: 4px;
+    }
+
+    .ai-products-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        width: 100%;
+    }
+    .ai-prod-card {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1px solid #dce8de;
+        transition: border-color 0.15s, transform 0.15s;
+    }
+    .ai-prod-card:hover {
+        border-color: #245943;
+        transform: translateY(-1px);
+    }
+    .ai-prod-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+        min-width: 0;
+        text-decoration: none;
+        color: inherit;
+    }
+    .ai-prod-add-btn {
+        flex-shrink: 0;
+        padding: 5px 9px;
+        border-radius: 8px;
+        border: 1px solid #cde0d2;
+        background: #eef6f0;
+        color: #173e2c;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+    .ai-prod-add-btn:hover {
+        background: #173e2c;
+        color: #ffffff;
+        border-color: #173e2c;
+    }
+    .ai-prod-card img {
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        object-fit: cover;
+        flex-shrink: 0;
+        background: #f1f5f9;
+    }
+    .ai-prod-meta { flex: 1; min-width: 0; }
+    .ai-prod-meta strong {
+        display: block;
+        font-size: 12px;
+        color: #10291f;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .ai-prod-meta span {
+        font-size: 12px;
+        font-weight: 800;
+        color: #173e2c;
+    }
+    .ai-prod-meta del {
+        font-size: 10.5px;
+        color: #94a3b8;
+        margin-left: 5px;
+    }
+    .ai-action-btn {
+        align-self: flex-start;
+        padding: 7px 12px;
+        border-radius: 8px;
+        border: none;
+        background: #173e2c;
+        color: #ffffff;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .ai-bot-chips {
+        display: flex;
+        gap: 6px;
+        padding: 8px 12px;
+        background: #ffffff;
+        border-top: 1px solid #edf3ee;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .ai-bot-chips::-webkit-scrollbar { display: none; }
+    .ai-bot-chips button {
+        flex-shrink: 0;
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1px solid #dce8de;
+        background: #f5f9f6;
+        color: #173e2c;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+    .ai-bot-chips button:hover {
+        background: #173e2c;
+        color: #ffffff;
+        border-color: #173e2c;
+    }
+
+    .ai-bot-input-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        background: #ffffff;
+        border-top: 1px solid #e6eee7;
+    }
+    .ai-bot-input-bar input {
+        flex: 1;
+        height: 38px;
+        padding: 0 12px;
+        border-radius: 10px;
+        border: 1px solid #dce6de;
+        background: #f8faf9;
+        font-size: 12.5px;
+        outline: none;
+    }
+    .ai-bot-input-bar input:focus {
+        border-color: #173e2c;
+        background: #ffffff;
+    }
+    .ai-bot-input-bar button {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        border: none;
+        background: linear-gradient(135deg, #10291f 0%, #245943 100%);
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+        .ai-bot-root {
+            right: 14px;
+            bottom: 72px;
+        }
+        .ai-bot-window {
+            height: 430px;
+        }
+    }
+    </style>
+
+    <script>
+    window.toggleAiBot = function() {
+        const win = document.getElementById('aiBotWindow');
+        const fab = document.getElementById('aiBotFab');
+        const input = document.getElementById('aiBotInput');
+        if (!win) return;
+        const isOpen = win.style.display === 'flex';
+        win.style.display = isOpen ? 'none' : 'flex';
+        if (fab) fab.classList.toggle('is-open', !isOpen);
+        if (!isOpen && input) {
+            setTimeout(() => input.focus(), 60);
+        }
+    };
+
+    window.clearAiChat = function() {
+        const box = document.getElementById('aiBotMessages');
+        if (!box) return;
+        box.innerHTML = `<div class="ai-msg ai-msg-bot"><div class="ai-msg-bubble">{{ $locale === 'km' ? 'សួស្តី! 👋 ខ្ញុំជាជំនួយការ AI របស់ Collection Trend។ តើអ្នកចង់ស្វែងរកទំនិញអ្វី ឬសួរអំពីប្រូម៉ូសិន និងការដឹកជញ្ជូន?' : 'Hi there! 👋 I am Collection Trend AI. Ask me to find products, check deals, or help with shipping!' }}</div></div>`;
+    };
+
+    window.sendAiPrompt = function(text) {
+        const input = document.getElementById('aiBotInput');
+        if (!input) return;
+        input.value = text;
+        handleAiSubmit(new Event('submit'));
+    };
+
+    window.handleAiSubmit = async function(e) {
+        if (e) e.preventDefault();
+        const input = document.getElementById('aiBotInput');
+        const box = document.getElementById('aiBotMessages');
+        if (!input || !box) return;
+        const text = input.value.trim();
+        if (!text) return;
+
+        input.value = '';
+        const userEl = document.createElement('div');
+        userEl.className = 'ai-msg ai-msg-user';
+        userEl.innerHTML = `<div class="ai-msg-bubble"></div>`;
+        userEl.querySelector('.ai-msg-bubble').textContent = text;
+        box.appendChild(userEl);
+
+        const typingEl = document.createElement('div');
+        typingEl.className = 'ai-msg ai-msg-bot';
+        typingEl.innerHTML = `<div class="ai-msg-bubble">...</div>`;
+        box.appendChild(typingEl);
+        box.scrollTop = box.scrollHeight;
+
+        try {
+            const res = await fetch('{{ route('store.api.ai') }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({
+                    message: text,
+                    locale: '{{ $locale }}'
+                })
+            });
+            const data = await res.json();
+            typingEl.remove();
+
+            const botEl = document.createElement('div');
+            botEl.className = 'ai-msg ai-msg-bot';
+
+            const bubble = document.createElement('div');
+            bubble.className = 'ai-msg-bubble';
+            bubble.innerHTML = (data.reply || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            botEl.appendChild(bubble);
+
+            if (Array.isArray(data.products) && data.products.length > 0) {
+                const stack = document.createElement('div');
+                stack.className = 'ai-products-stack';
+                data.products.forEach(p => {
+                    const card = document.createElement('div');
+                    card.className = 'ai-prod-card';
+                    const fallbackImg = '{{ asset('images/store-placeholder.svg') }}';
+                    const link = document.createElement('a');
+                    link.className = 'ai-prod-link';
+                    link.href = p.url || '#';
+                    link.innerHTML = `
+                        <img src="${p.image}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImg}';">
+                        <div class="ai-prod-meta">
+                            <strong></strong>
+                            <span>$${p.price}</span>${p.old_price ? `<del>$${p.old_price}</del>` : ''}
+                        </div>
+                    `;
+                    link.querySelector('strong').textContent = p.name;
+
+                    const addBtn = document.createElement('button');
+                    addBtn.type = 'button';
+                    addBtn.className = 'ai-prod-add-btn';
+                    addBtn.textContent = '{{ $locale === "km" ? "+ កន្ត្រក" : "+ Cart" }}';
+                    addBtn.onclick = function() {
+                        if (typeof window.storeAddToCart === 'function') {
+                            window.storeAddToCart(p.id, p.name, p.price, 1, p.image);
+                        }
+                    };
+
+                    card.appendChild(link);
+                    card.appendChild(addBtn);
+                    stack.appendChild(card);
+                });
+                botEl.appendChild(stack);
+            }
+
+            if (data.action === 'track_order') {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'ai-action-btn';
+                btn.textContent = '{{ $locale === "km" ? "📦 បើកប្រអប់តាមដានការកុម្ម៉ង់" : "📦 Open Track Order" }}';
+                btn.onclick = function() {
+                    if (typeof openTrackOrderModal === 'function') openTrackOrderModal();
+                };
+                botEl.appendChild(btn);
+            }
+
+            box.appendChild(botEl);
+            box.scrollTop = box.scrollHeight;
+        } catch (err) {
+            typingEl.querySelector('.ai-msg-bubble').textContent = '{{ $locale === "km" ? "មានបញ្ហាក្នុងការតភ្ជាប់ សូមព្យាយាមម្តងទៀត។" : "Connection error, please try again." }}';
+        }
+    };
+    </script>
 </body>
 </html>
 

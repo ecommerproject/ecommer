@@ -97,8 +97,15 @@
     </div>
 
     <!-- Enhanced Navigation Tabs Bar -->
-    <div class="settings-nav-bar-modern">
-        <a href="{{ route('admin.settings.index', ['tab' => 'general']) }}" class="settings-modern-tab {{ $tab === 'general' ? 'is-active' : '' }}">
+    <div class="settings-nav-bar-modern sortable-container" data-sortable="settings-tabs">
+        <a href="{{ route('admin.settings.index', ['tab' => 'general']) }}" class="settings-modern-tab sortable-item {{ $tab === 'general' ? 'is-active' : '' }}" data-sortable-item data-tab-id="general">
+            <div class="sortable-handle" title="Drag to reorder tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="9" r="1"></circle>
+                    <circle cx="12" cy="15" r="1"></circle>
+                    <path d="M5 12h14"></path>
+                </svg>
+            </div>
             <div class="tab-icon-wrap">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -111,7 +118,14 @@
             </div>
         </a>
 
-        <a href="{{ route('admin.settings.index', ['tab' => 'shipping']) }}" class="settings-modern-tab {{ $tab === 'shipping' ? 'is-active' : '' }}">
+        <a href="{{ route('admin.settings.index', ['tab' => 'shipping']) }}" class="settings-modern-tab sortable-item {{ $tab === 'shipping' ? 'is-active' : '' }}" data-sortable-item data-tab-id="shipping">
+            <div class="sortable-handle" title="Drag to reorder tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="9" r="1"></circle>
+                    <circle cx="12" cy="15" r="1"></circle>
+                    <path d="M5 12h14"></path>
+                </svg>
+            </div>
             <div class="tab-icon-wrap">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="1" y="3" width="15" height="13"></rect>
@@ -129,6 +143,28 @@
         <a href="{{ route('admin.settings.index', ['tab' => 'payments']) }}" class="settings-modern-tab {{ $tab === 'payments' ? 'is-active' : '' }}">
             <div class="tab-icon-wrap">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="3" width="15" height="13"></rect>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                </svg>
+            </div>
+            <div class="tab-label-group">
+                <span class="tab-title">Shipping & Logistics</span>
+                <span class="tab-desc">សេវាដឹកជញ្ជូន 25 ខេត្ត/ក្រុង</span>
+            </div>
+        </a>
+
+        <a href="{{ route('admin.settings.index', ['tab' => 'payments']) }}" class="settings-modern-tab sortable-item {{ $tab === 'payments' ? 'is-active' : '' }}" data-sortable-item data-tab-id="payments">
+            <div class="sortable-handle" title="Drag to reorder tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="9" r="1"></circle>
+                    <circle cx="12" cy="15" r="1"></circle>
+                    <path d="M5 12h14"></path>
+                </svg>
+            </div>
+            <div class="tab-icon-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
                     <line x1="1" y1="10" x2="23" y2="10"></line>
                 </svg>
@@ -139,7 +175,27 @@
             </div>
         </a>
 
-        <a href="{{ route('admin.settings.index', ['tab' => 'announcements']) }}" class="settings-modern-tab {{ $tab === 'announcements' ? 'is-active' : '' }}">
+        <a href="{{ route('admin.settings.index', ['tab' => 'announcements']) }}" class="settings-modern-tab sortable-item {{ $tab === 'announcements' ? 'is-active' : '' }}" data-sortable-item data-tab-id="announcements">
+            <div class="sortable-handle" title="Drag to reorder tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="9" r="1"></circle>
+                    <circle cx="12" cy="15" r="1"></circle>
+                    <path d="M5 12h14"></path>
+                </svg>
+            </div>
+            <div class="tab-icon-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+            </div>
+            <div class="tab-label-group">
+                <span class="tab-title">Announcements</span>
+                <span class="tab-desc">របារដំណឹង & កូដប័ណ្ចុះតម្លៃ</span>
+            </div>
+        </a>
+
+        <a href="{{ route('admin.settings.index', ['tab' => 'storefront']) }}" class="settings-modern-tab {{ $tab === 'storefront' ? 'is-active' : '' }}">
             <div class="tab-icon-wrap">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
@@ -152,7 +208,14 @@
             </div>
         </a>
 
-        <a href="{{ route('admin.settings.index', ['tab' => 'storefront']) }}" class="settings-modern-tab {{ $tab === 'storefront' ? 'is-active' : '' }}">
+        <a href="{{ route('admin.settings.index', ['tab' => 'storefront']) }}" class="settings-modern-tab sortable-item {{ $tab === 'storefront' ? 'is-active' : '' }}" data-sortable-item data-tab-id="storefront">
+            <div class="sortable-handle" title="Drag to reorder tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="9" r="1"></circle>
+                    <circle cx="12" cy="15" r="1"></circle>
+                    <path d="M5 12h14"></path>
+                </svg>
+            </div>
             <div class="tab-icon-wrap">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
@@ -166,7 +229,29 @@
             </div>
         </a>
 
-        <a href="{{ route('admin.settings.index', ['tab' => 'profile']) }}" class="settings-modern-tab {{ $tab === 'profile' ? 'is-active' : '' }}">
+        <a href="{{ route('admin.settings.index', ['tab' => 'profile']) }}" class="settings-modern-tab sortable-item {{ $tab === 'profile' ? 'is-active' : '' }}" data-sortable-item data-tab-id="profile">
+            <div class="sortable-handle" title="Drag to reorder tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="9" r="1"></circle>
+                    <circle cx="12" cy="15" r="1"></circle>
+                    <path d="M5 12h14"></path>
+                </svg>
+            </div>
+            <div class="tab-icon-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+            <div class="tab-label-group">
+                <span class="tab-title">Admin Credentials</span>
+                <span class="tab-desc">គណនី & ពាក្យសម្ងាត់ Admin</span>
+            </div>
+        </a>
+    </div>
+
+    <!-- Hidden input to persist tab order -->
+    <input type="hidden" id="settingsTabOrder" name="tab_order" value="">
             <div class="tab-icon-wrap">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -445,9 +530,16 @@
                         @csrf
                         @method('PUT')
 
-                        <div class="gateways-card-list">
+                        <div class="gateways-card-list sortable-container" data-sortable="payment-gateways">
                             <!-- 1. ABA KHQR -->
-                            <div class="modern-gateway-item {{ !empty($settings['enable_aba']) ? 'is-enabled' : '' }}">
+                            <div class="modern-gateway-item sortable-item {{ !empty($settings['enable_aba']) ? 'is-enabled' : '' }}" data-sortable-item data-gateway-id="aba">
+                                <div class="sortable-handle" title="Drag to reorder gateway">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="9" r="1"></circle>
+                                        <circle cx="12" cy="15" r="1"></circle>
+                                        <path d="M5 12h14"></path>
+                                    </svg>
+                                </div>
                                 <div class="gateway-brand-col">
                                     <div class="gateway-logo-pill logo-aba">
                                         <span>ABA</span>
@@ -473,6 +565,14 @@
                                     <label class="admin-form-label" for="bakong_account_id">Bakong Account ID / Phone</label>
                                     <input type="text" id="bakong_account_id" name="bakong_account_id" class="admin-form-input modern-input" value="{{ old('bakong_account_id', $settings['bakong_account_id'] ?? 'dara_market@abaa') }}" placeholder="e.g. 0714504547@abaa ឬ username@abaa">
                                     <span class="field-hint">Bakong Account សម្រាប់បង្កើត EMV KHQR Code ស្កេនបង់លុយពិតប្រាកដ។</span>
+                                </div>
+                                <div class="admin-form-group" style="grid-column: 1 / -1;">
+                                    <label class="admin-form-label" for="bakong_api_token">Bakong API Token (NBC Open API)</label>
+                                    <input type="password" id="bakong_api_token" name="bakong_api_token" class="admin-form-input modern-input" value="{{ old('bakong_api_token', $settings['bakong_api_token'] ?? '') }}" placeholder="JWT access token from NBC Bakong Open API portal" autocomplete="off">
+                                    <div class="password-input-group" style="margin-top: 6px;">
+                                        <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('bakong_api_token', this)" title="បង្ហាញ/លាក់">👁️</button>
+                                    </div>
+                                    <span class="field-hint">ប្រើសម្រាប់កំណត់ប្រើ Bakong Open API ក្នុងការពិនិត្យស្នីក្រោយ KHQR។ ប្រើក្រោយពី .env បើមិនមាន។</span>
                                 </div>
                                 <div class="admin-form-group">
                                     <label class="admin-form-label" for="aba_merchant_id">Merchant / Shop Display Name</label>
@@ -503,7 +603,14 @@
                             </div>
 
                             <!-- 2. Wing Bank -->
-                            <div class="modern-gateway-item {{ !empty($settings['enable_wing']) ? 'is-enabled' : '' }}">
+                            <div class="modern-gateway-item sortable-item {{ !empty($settings['enable_wing']) ? 'is-enabled' : '' }}" data-sortable-item data-gateway-id="wing">
+                                <div class="sortable-handle" title="Drag to reorder gateway">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="9" r="1"></circle>
+                                        <circle cx="12" cy="15" r="1"></circle>
+                                        <path d="M5 12h14"></path>
+                                    </svg>
+                                </div>
                                 <div class="gateway-brand-col">
                                     <div class="gateway-logo-pill logo-wing">
                                         <span>WING</span>
@@ -532,7 +639,14 @@
                             </div>
 
                             <!-- 3. ACLEDA Mobile -->
-                            <div class="modern-gateway-item {{ !empty($settings['enable_acleda']) ? 'is-enabled' : '' }}">
+                            <div class="modern-gateway-item sortable-item {{ !empty($settings['enable_acleda']) ? 'is-enabled' : '' }}" data-sortable-item data-gateway-id="acleda">
+                                <div class="sortable-handle" title="Drag to reorder gateway">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="9" r="1"></circle>
+                                        <circle cx="12" cy="15" r="1"></circle>
+                                        <path d="M5 12h14"></path>
+                                    </svg>
+                                </div>
                                 <div class="gateway-brand-col">
                                     <div class="gateway-logo-pill logo-acleda">
                                         <span>ACL</span>
@@ -561,7 +675,14 @@
                             </div>
 
                             <!-- 4. Cash on Delivery (COD) -->
-                            <div class="modern-gateway-item {{ !empty($settings['enable_cod']) ? 'is-enabled' : '' }}">
+                            <div class="modern-gateway-item sortable-item {{ !empty($settings['enable_cod']) ? 'is-enabled' : '' }}" data-sortable-item data-gateway-id="cod">
+                                <div class="sortable-handle" title="Drag to reorder gateway">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="9" r="1"></circle>
+                                        <circle cx="12" cy="15" r="1"></circle>
+                                        <path d="M5 12h14"></path>
+                                    </svg>
+                                </div>
                                 <div class="gateway-brand-col">
                                     <div class="gateway-logo-pill logo-cod">
                                         <span>💵</span>
@@ -591,6 +712,7 @@
                             </div>
                         </div>
 
+                        <input type="hidden" id="paymentGatewayOrder" name="gateway_order" value="">
                         <div class="form-actions-bar-modern">
                             <button type="submit" class="admin-primary-button button-with-glow">
                                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
@@ -692,15 +814,23 @@
                         <span class="badge-status-pill badge-active">🎨 Live App Customizer</span>
                     </div>
 
-                    <form action="{{ route('admin.settings.storefront') }}" method="POST" enctype="multipart/form-data" class="settings-modern-form">
+                    <form action="{{ route('admin.settings.storefront') }}" method="POST" enctype="multipart/form-data" class="settings-modern-form sortable-container" data-sortable="storefront-widgets">
                         @csrf
                         @method('PUT')
 
-                        <!-- Section 1: Flash Deal of the Day Widget -->
-                        <div class="form-section-title">
-                            <h4>⚡ 1. Flash Deal of the Day (ប្រូម៉ូសិនពិសេសប្រចាំថ្ងៃ)</h4>
-                            <p>Widget បង្ហាញនៅខាងឆ្វេងក្រោមប្រភេទមុខទំនិញ ជាមួយកម្មវិធីរាប់ថយក្រោយ</p>
-                        </div>
+                        <!-- Section 1: Flash Deal of the Day Widget (Drag-and-Drop Reorderable) -->
+                        <div class="storefront-section sortable-item" data-sortable-item data-section-id="deal">
+                            <div class="sortable-handle" title="Drag to reorder widget section">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="9" r="1"></circle>
+                                    <circle cx="12" cy="15" r="1"></circle>
+                                    <path d="M5 12h14"></path>
+                                </svg>
+                            </div>
+                            <div class="form-section-title">
+                                <h4>⚡ 1. Flash Deal of the Day (ប្រូម៉ូសិនពិសេសប្រចាំថ្ងៃ)</h4>
+                                <p>Widget បង្ហាញនៅខាងឆ្វេងក្រោមប្រភេទមុខទំនិញ ជាមួយកម្មវិធីរាប់ថយក្រោយ</p>
+                            </div>
 
                         <div class="admin-form-group">
                             <div class="toggle-row-card">
@@ -767,19 +897,28 @@
                             <span class="field-hint">ឬផ្ទុករូបភាពឡើងពីកុំព្យូទ័ររបស់អ្នក៖</span>
                             <input type="file" name="deal_image_file" accept="image/*" class="admin-form-input modern-input" style="margin-top: 6px;">
                         </div>
+                        </div>
 
-                        <!-- Section 2: Special Voucher Coupon Card -->
-                        <div class="form-divider-modern">
-                            <div class="divider-icon">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
-                                    <path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path>
+                        <!-- Section 2: Exclusive Voucher Coupon (Drag-and-Drop Reorderable) -->
+                        <div class="storefront-section sortable-item" data-sortable-item data-section-id="voucher">
+                            <div class="sortable-handle" title="Drag to reorder widget section">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="9" r="1"></circle>
+                                    <circle cx="12" cy="15" r="1"></circle>
+                                    <path d="M5 12h14"></path>
                                 </svg>
                             </div>
-                            <div class="divider-text">
-                                <h4>🎟 2. Exclusive Voucher Coupon (ប័ណ្ណបញ្ចុះតម្លៃពិសេស)</h4>
-                                <p>Widget បង្ហាញនៅខាងស្ដាំជាមួយប៊ូតុង Copy កូដ និងបញ្ចុះតម្លៃ</p>
-                            </div>
+                            <div class="form-divider-modern">
+                                <div class="divider-icon">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+                                        <path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path>
+                                    </svg>
+                                </div>
+                                <div class="divider-text">
+                                    <h4>🎟 2. Exclusive Voucher Coupon (ប័ណ្ណបញ្ចុះតម្លៃពិសេស)</h4>
+                                    <p>Widget បង្ហាញនៅខាងស្ដាំជាមួយប៊ូតុង Copy កូដ និងបញ្ចុះតម្លៃ</p>
+                                </div>
                         </div>
 
                         <div class="form-row-two-col">
@@ -808,9 +947,18 @@
                                 <input type="number" step="0.01" min="0" id="voucher_min_spend" name="voucher_min_spend" class="admin-form-input modern-input" value="{{ old('voucher_min_spend', $settings['voucher_min_spend'] ?? 80.00) }}" required>
                             </div>
                         </div>
+                        </div>
 
-                        <!-- Section 3: Spotlight & Side Feature Banners -->
-                        <div class="form-divider-modern">
+                        <!-- Section 3: Spotlight & Side Feature Banners (Drag-and-Drop Reorderable) -->
+                        <div class="storefront-section sortable-item" data-sortable-item data-section-id="spotlight">
+                            <div class="sortable-handle" title="Drag to reorder widget section">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="9" r="1"></circle>
+                                    <circle cx="12" cy="15" r="1"></circle>
+                                    <path d="M5 12h14"></path>
+                                </svg>
+                            </div>
+                            <div class="form-divider-modern">
                             <div class="divider-icon">
                                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
                                     <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
@@ -859,9 +1007,18 @@
                             <input type="url" id="side_feature_image" name="side_feature_image" class="admin-form-input modern-input" value="{{ old('side_feature_image', $settings['side_feature_image'] ?? 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=80') }}">
                             <input type="file" name="side_feature_image_file" accept="image/*" class="admin-form-input modern-input" style="margin-top: 6px;">
                         </div>
+                        </div>
 
-                        <!-- Section 4: Customer Support & Social Channels -->
-                        <div class="form-divider-modern">
+                        <!-- Section 4: Customer Support & Social Channels (Drag-and-Drop Reorderable) -->
+                        <div class="storefront-section sortable-item" data-sortable-item data-section-id="help">
+                            <div class="sortable-handle" title="Drag to reorder widget section">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="9" r="1"></circle>
+                                    <circle cx="12" cy="15" r="1"></circle>
+                                    <path d="M5 12h14"></path>
+                                </svg>
+                            </div>
+                            <div class="form-divider-modern">
                             <div class="divider-icon">
                                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
@@ -901,7 +1058,9 @@
                                 <input type="url" id="tiktok_link" name="tiktok_link" class="admin-form-input modern-input" value="{{ old('tiktok_link', $settings['tiktok_link'] ?? 'https://tiktok.com/@daramarket') }}">
                             </div>
                         </div>
+                        </div>
 
+                        <input type="hidden" id="storefrontWidgetOrder" name="widget_order" value="">
                         <div class="form-actions-bar-modern">
                             <button type="submit" class="admin-primary-button button-with-glow">
                                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
@@ -1210,6 +1369,102 @@ function togglePasswordVisibility(fieldId, btn) {
         field.type = 'password';
         btn.textContent = '👁️';
     }
+}
+
+// ========================================================
+// DRAG-AND-DROP SORTABLE SETTINGS (SortableJS)
+// ========================================================
+
+// Load SortableJS from CDN
+const sortableScript = document.createElement('script');
+sortableScript.src = 'https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js';
+sortableScript.onload = initSortables;
+document.head.appendChild(sortableScript);
+
+function initSortables() {
+    // Helper: get current order from data attributes
+    function getOrder(containerId) {
+        const container = document.querySelector(`[data-sortable="${containerId}"]`);
+        if (!container) return [];
+        const items = container.querySelectorAll('[data-sortable-item]');
+        return Array.from(items).map(el => el.dataset.sortableItem || el.dataset.tabId || el.dataset.gatewayId || el.dataset.sectionId);
+    }
+
+    // Helper: save order to hidden input
+    function saveOrder(inputId, containerId) {
+        const input = document.getElementById(inputId);
+        const order = getOrder(containerId);
+        if (input) input.value = JSON.stringify(order);
+    }
+
+    // 1. Settings Tabs Sortable
+    const tabsContainer = document.querySelector('[data-sortable="settings-tabs"]');
+    if (tabsContainer) {
+        new Sortable(tabsContainer, {
+            animation: 150,
+            handle: '.sortable-handle',
+            ghostClass: 'sortable-ghost',
+            chosenClass: 'sortable-chosen',
+            dragClass: 'is-dragging',
+            onEnd: function() {
+                saveOrder('settingsTabOrder', 'settings-tabs');
+            }
+        });
+    }
+
+    // 2. Payment Gateways Sortable
+    const gatewaysContainer = document.querySelector('[data-sortable="payment-gateways"]');
+    if (gatewaysContainer) {
+        new Sortable(gatewaysContainer, {
+            animation: 150,
+            handle: '.sortable-handle',
+            ghostClass: 'sortable-ghost',
+            chosenClass: 'sortable-chosen',
+            dragClass: 'is-dragging',
+            onEnd: function() {
+                saveOrder('paymentGatewayOrder', 'payment-gateways');
+            }
+        });
+    }
+
+    // 3. Storefront Widgets Sortable
+    const storefrontForm = document.querySelector('form[action*="settings.storefront"]');
+    if (storefrontForm) {
+        // Find all storefront-section sortable items within the form
+        const storefrontSections = storefrontForm.querySelectorAll('.storefront-section.sortable-item');
+        // We need a common parent. The sections are direct children of .settings-modern-form
+        const form = storefrontForm;
+        new Sortable(form, {
+            animation: 150,
+            handle: '.sortable-handle',
+            ghostClass: 'sortable-ghost',
+            chosenClass: 'sortable-chosen',
+            dragClass: 'is-dragging',
+            filter: '.form-actions-bar-modern, input[type="hidden"]',
+            onEnd: function() {
+                saveOrder('storefrontWidgetOrder', 'storefront-widgets');
+            }
+        });
+    }
+
+    // Auto-save order on form submit
+    document.querySelectorAll('form.settings-modern-form').forEach(form => {
+        form.addEventListener('submit', function() {
+            const tabOrderInput = document.getElementById('settingsTabOrder');
+            const gatewayOrderInput = document.getElementById('paymentGatewayOrder');
+            const widgetOrderInput = document.getElementById('storefrontWidgetOrder');
+
+            if (tabOrderInput) {
+                tabOrderInput.value = JSON.stringify(getOrder('settings-tabs'));
+            }
+            if (gatewayOrderInput) {
+                gatewayOrderInput.value = JSON.stringify(getOrder('payment-gateways'));
+            }
+            if (widgetOrderInput) {
+                widgetOrderInput.value = JSON.stringify(getOrder('storefront-widgets'));
+            }
+        });
+    });
 }
 </script>
 @endsection

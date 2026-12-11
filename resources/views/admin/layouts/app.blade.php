@@ -380,6 +380,72 @@
             background: #059669 !important;
             color: #ffffff !important;
         }
+        .sidebar-clean-footer {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #eef2f6;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .sidebar-footer-link,
+        .sidebar-footer-logout {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .sidebar-footer-link:hover {
+            background: #f1f5f9;
+            color: #173e2c;
+        }
+        .sidebar-footer-logout {
+            color: #dc2626;
+        }
+        .sidebar-footer-logout:hover {
+            background: #fef2f2;
+        }
+        .pro-dropdown-menu {
+            border-radius: 14px !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 16px 40px -8px rgba(15, 23, 42, 0.14) !important;
+            overflow: hidden;
+        }
+        .pro-dropdown-link {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            padding: 9px 12px !important;
+            border-radius: 9px !important;
+            width: 100%;
+            border: none;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            color: #334155 !important;
+        }
+        .pro-dropdown-link:hover {
+            background: #f4f7f5 !important;
+            color: #173e2c !important;
+        }
+        .pro-dropdown-link.danger {
+            color: #dc2626 !important;
+        }
+        .pro-dropdown-link.danger:hover {
+            background: #fef2f2 !important;
+        }
     </style>
 </head>
 <body class="food-admin-body {{ request()->routeIs('admin.dashboard') ? 'is-dashboard-view' : '' }}">
@@ -396,7 +462,7 @@
                 <div class="food-brand-title"><span class="brand-dark">collection</span><span class="brand-orange">-trend</span></div>
                 <span class="food-brand-sub">
                     <span class="brand-sub-dot"></span>
-                    <span>{{ $storeSettings['store_name_km'] ?? 'គ្រប់គ្រងហាង' }}</span>
+                    <span>Admin Panel</span>
                 </span>
             </div>
         </a>
@@ -524,75 +590,21 @@
             </a>
         </nav>
 
-        <!-- Modern Live Store Hub Widget -->
-        <div class="sidebar-live-hub">
-            <!-- Hub Header with Live Pulse -->
-            <div class="live-hub-header">
-                <div class="live-hub-status">
-                    <span class="hub-pulse-dot"></span>
-                    <span class="hub-status-text">STORE LIVE</span>
-                </div>
-                <div class="live-hub-clock" id="sidebarCambodiaClock" title="Cambodia Local Time (ICT)">
-                    🇰🇭 --:--:--
-                </div>
-            </div>
-
-            <!-- Hub Brand / Identity -->
-            <div class="live-hub-identity">
-                <div class="hub-avatar">
-                    <img src="{{ asset('images/logo-icon.svg') }}?v={{ time() }}" alt="Collection Trend" width="22" height="22">
-                </div>
-                <div class="hub-text">
-                    <strong class="hub-name">{{ $storeSettings['store_name_km'] ?? 'ផ្សារតារា' }}</strong>
-                    <span class="hub-sub">{{ $storeSettings['store_name_en'] ?? 'Collection Trend Live' }}</span>
-                </div>
-            </div>
-
-            <!-- Live Real-time Micro Metrics -->
-            <div class="live-hub-metrics">
-                <div class="hub-metric-chip" title="Total Orders Recorded">
-                    <span class="chip-label">Orders</span>
-                    <strong class="chip-val">{{ \App\Models\Order::count() }}</strong>
-                </div>
-                <div class="hub-metric-chip" title="Active Products in Store">
-                    <span class="chip-label">Products</span>
-                    <strong class="chip-val">{{ \App\Models\Product::where('is_active', true)->count() }}</strong>
-                </div>
-                <div class="hub-metric-chip" title="Exchange Rate (USD to KHR)">
-                    <span class="chip-label">Rate (៛)</span>
-                    <strong class="chip-val">{{ number_format((float)($storeSettings['exchange_rate'] ?? 4100)) }}</strong>
-                </div>
-            </div>
-
-            <!-- Primary Action: View Storefront -->
-            <a href="{{ route('store.home') }}" target="_blank" class="hub-primary-btn" title="View Customer Storefront">
+        <!-- Clean Sidebar Footer -->
+        <div class="sidebar-clean-footer">
+            <a href="{{ route('store.home') }}" target="_blank" class="sidebar-footer-link">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                 <span>View Storefront</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
             </a>
-
-            <!-- Quick Interactive Tools (New Features) -->
-            <div class="hub-quick-tools">
-                <button type="button" class="hub-tool-btn" onclick="copyStoreUrl(this)" title="Copy Storefront URL">
-                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                    <span id="copyUrlBtnText">Copy Link</span>
-                </button>
-
-                <button type="button" class="hub-tool-btn" onclick="openQrModal()" title="Scan QR Code on Phone to Preview Mobile Storefront">
-                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="3" width="7" height="7"></rect>
-                        <rect x="14" y="3" width="7" height="7"></rect>
-                        <rect x="14" y="14" width="7" height="7"></rect>
-                        <rect x="3" y="14" width="7" height="7"></rect>
-                    </svg>
-                    <span>Mobile QR</span>
-                </button>
-            </div>
+            @if(auth()->check())
+                <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
+                    @csrf
+                    <button type="submit" class="sidebar-footer-logout">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        <span>Sign Out</span>
+                    </button>
+                </form>
+            @endif
         </div>
     </aside>
 
@@ -624,46 +636,69 @@
                     </svg>
                 </a>
 
-                <!-- Notifications Dropdown -->
+                <!-- Notifications Dropdown (Live Database Notifications) -->
+                <?php
+                    $adminNotifs = collect();
+                    try {
+                        $recentOrders = \App\Models\Order::latest()->limit(2)->get();
+                        foreach ($recentOrders as $ord) {
+                            $adminNotifs->push([
+                                'type' => 'order',
+                                'title' => 'Order #' . $ord->order_number,
+                                'desc' => ($ord->customer_name ?? 'Customer') . ' • $' . number_format((float) $ord->total_amount, 2),
+                                'time' => $ord->created_at ? $ord->created_at->diffForHumans() : 'Just now',
+                                'url' => route('admin.orders.show', $ord->id),
+                            ]);
+                        }
+                        $lowStockProd = \App\Models\Product::where('is_active', true)->where('stock', '<=', 10)->orderBy('stock')->first();
+                        if ($lowStockProd) {
+                            $adminNotifs->push([
+                                'type' => 'alert',
+                                'title' => 'Low Inventory Alert',
+                                'desc' => ($lowStockProd->name_en ?: $lowStockProd->name_km) . ' (' . $lowStockProd->stock . ' left)',
+                                'time' => 'Stock check',
+                                'url' => route('admin.inventory.index'),
+                            ]);
+                        }
+                    } catch (\Throwable $e) {
+                        $adminNotifs = collect();
+                    }
+                ?>
                 <div class="topbar-dropdown-wrapper" style="position: relative;">
-                    <button type="button" id="notifDropdownBtn" class="topbar-icon-btn has-badge" aria-label="Notifications" onclick="toggleNotifMenu()">
+                    <button type="button" id="notifDropdownBtn" class="topbar-icon-btn {{ $adminNotifs->count() > 0 ? 'has-badge' : '' }}" aria-label="Notifications" onclick="toggleNotifMenu()">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                         </svg>
-                        <span id="notifBadge" class="badge-count">3</span>
+                        @if($adminNotifs->count() > 0)
+                            <span id="notifBadge" class="badge-count">{{ $adminNotifs->count() }}</span>
+                        @endif
                     </button>
 
-                    <div id="notifDropdownMenu" class="topbar-dropdown-menu" style="display: none;">
+                    <div id="notifDropdownMenu" class="topbar-dropdown-menu pro-dropdown-menu" style="display: none;">
                         <div class="dropdown-header">
-                            <h4>Store Notifications</h4>
+                            <h4>Notifications</h4>
                             <button type="button" class="dropdown-mark-read" onclick="clearNotifBadge()">Mark all read</button>
                         </div>
                         <div class="dropdown-list">
-                            <a href="{{ route('admin.orders.index', ['status' => 'pending']) }}" class="dropdown-item">
-                                <span class="item-icon icon-order">🛍️</span>
-                                <div class="item-content">
-                                    <strong>New Order Received</strong>
-                                    <p>Order #ORD-8937 requires packing & fulfillment.</p>
-                                    <small>10 mins ago</small>
-                                </div>
-                            </a>
-                            <a href="{{ route('admin.products.index') }}" class="dropdown-item">
-                                <span class="item-icon icon-alert">⚠️</span>
-                                <div class="item-content">
-                                    <strong>Low Inventory Alert</strong>
-                                    <p>Wireless headphones is down to 8 units in stock.</p>
-                                    <small>1 hour ago</small>
-                                </div>
-                            </a>
-                            <a href="{{ route('admin.orders.index', ['status' => 'delivered']) }}" class="dropdown-item">
-                                <span class="item-icon icon-order">✓</span>
-                                <div class="item-content">
-                                    <strong>Order Delivered</strong>
-                                    <p>Order #ORD-8938 marked delivered to Dara Keo.</p>
-                                    <small>Today, 07:25 AM</small>
-                                </div>
-                            </a>
+                            @forelse($adminNotifs as $notif)
+                                <a href="{{ $notif['url'] }}" class="dropdown-item">
+                                    <span class="item-icon {{ $notif['type'] === 'alert' ? 'icon-alert' : 'icon-order' }}">
+                                        @if($notif['type'] === 'alert')
+                                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                                        @else
+                                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                                        @endif
+                                    </span>
+                                    <div class="item-content">
+                                        <strong>{{ $notif['title'] }}</strong>
+                                        <p>{{ $notif['desc'] }}</p>
+                                        <small>{{ $notif['time'] }}</small>
+                                    </div>
+                                </a>
+                            @empty
+                                <div style="padding: 18px; text-align: center; color: #64748b; font-size: 12.5px;">No new notifications</div>
+                            @endforelse
                         </div>
                         <div class="dropdown-footer">
                             <a href="{{ route('admin.orders.index') }}">View All Orders →</a>
@@ -692,25 +727,29 @@
                         </svg>
                     </div>
 
-                    <div id="profileDropdownMenu" class="topbar-dropdown-menu" style="display: none; width: 220px; right: 0;">
+                    <div id="profileDropdownMenu" class="topbar-dropdown-menu pro-dropdown-menu" style="display: none; width: 230px; right: 0;">
                         <div class="dropdown-header">
                             <div>
-                                <strong>{{ auth()->user()?->name ?? 'Dara Admin' }}</strong>
-                                <small style="display: block; color: var(--food-muted); font-size: 11px;">{{ auth()->user()?->email ?? 'admin@daramarket.com' }}</small>
+                                <strong>{{ auth()->user()?->name ?? 'Admin' }}</strong>
+                                <small style="display: block; color: var(--food-muted); font-size: 11px;">{{ auth()->user()?->email ?? 'admin@collectiontrend.com' }}</small>
                             </div>
                         </div>
-                        <div class="dropdown-list" style="padding: 6px 0;">
-                            <a href="{{ route('admin.settings.index') }}" class="dropdown-item" style="padding: 8px 16px;">
-                                <span>⚙ Settings</span>
+                        <div class="dropdown-list" style="padding: 6px;">
+                            <a href="{{ route('admin.settings.index') }}" class="dropdown-item pro-dropdown-link">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                <span>Settings</span>
                             </a>
-                            <a href="{{ route('store.home') }}" target="_blank" class="dropdown-item" style="padding: 8px 16px;">
-                                <span>🛍️ View Storefront ↗</span>
+                            <a href="{{ route('store.home') }}" target="_blank" class="dropdown-item pro-dropdown-link">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                <span>View Storefront</span>
                             </a>
                             @if(auth()->check())
+                                <div style="height: 1px; background: #f1f5f9; margin: 4px 6px;"></div>
                                 <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
                                     @csrf
-                                    <button type="submit" class="dropdown-item" style="width: 100%; border: none; background: none; text-align: left; cursor: pointer; color: #dc2626; padding: 8px 16px; font-weight: 600;">
-                                        <span>🚪 Sign Out</span>
+                                    <button type="submit" class="dropdown-item pro-dropdown-link danger">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                        <span>Sign Out</span>
                                     </button>
                                 </form>
                             @endif

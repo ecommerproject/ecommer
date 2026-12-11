@@ -8,7 +8,6 @@
         {{-- Breadcrumb Navigation (Luxury Minimalist Trail) --}}
         <nav class="pdp-breadcrumbs" aria-label="Breadcrumb">
             <a href="{{ route('store.home') }}" class="pdp-crumb-home">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                 <span>{{ $translations['nav']['home'] ?? 'Home' }}</span>
             </a>
             <span class="pdp-crumb-separator">/</span>
@@ -93,26 +92,9 @@
 
             {{-- Right Column: Brand, Title, Swatches, Sizes & Purchase Actions --}}
             <div class="pdp-details-container">
-                {{-- Brand Row (Flagship Official Partner Capsule) --}}
+                {{-- Brand & Stock Row (Clean Editorial Style) --}}
                 <div class="pdp-brand-row">
-                    <div class="pdp-brand-pill">
-                        <div class="pdp-brand-badge">
-                            @if (strtolower($product['brand']) === 'nike')
-                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                                    <path d="M21.707 5.293c-.27-.27-.69-.32-1.01-.12L4.35 15.39c-1.35.84-1.92 2.51-1.31 3.99.58 1.41 1.99 2.29 3.51 2.29 1.15 0 2.29-.5 3.12-1.42L21.71 6.71c.39-.39.39-1.02 0-1.42z"/>
-                                </svg>
-                            @elseif (str_contains(strtolower($product['brand']), 'apparel') || str_contains(strtolower($product['brand']), 'cloth'))
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"/></svg>
-                            @else
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
-                            @endif
-                        </div>
-                        <span class="pdp-brand-name">{{ $product['brand'] }}</span>
-                        <span class="pdp-brand-verified" title="Official Verified Partner">
-                            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                            <span>{{ $locale === 'km' ? 'ហាងផ្លូវការ' : 'Official Store' }}</span>
-                        </span>
-                    </div>
+                    <span class="pdp-brand-name">{{ $product['brand'] }}</span>
                     <div class="pdp-stock-status-pill">
                         <span class="pdp-stock-pulse"></span>
                         <span>{{ $locale === 'km' ? 'មានក្នុងស្តុក' : 'In Stock' }}</span>
@@ -133,9 +115,7 @@
                         @endfor
                     </div>
                     <span class="pdp-rating-val">{{ number_format($product['rating'], 1) }}</span>
-                    <span class="pdp-reviews-count">{{ $product['reviews_count'] }} {{ $locale === 'km' ? 'ការវាយតម្លៃ' : 'reviews' }}</span>
-                    <span class="pdp-rating-divider">•</span>
-                    <span class="pdp-rating-satisfaction">{{ $locale === 'km' ? 'ពេញចិត្ត 99.8%' : '99.8% Satisfied' }}</span>
+                    <span class="pdp-reviews-count">({{ $product['reviews_count'] }} {{ $locale === 'km' ? 'ការវាយតម្លៃ' : 'reviews' }})</span>
                 </div>
 
                 {{-- Price Block --}}
@@ -228,6 +208,21 @@
                             </button>
                         </div>
 
+                        {{-- Add to Cart Button --}}
+                        <button
+                            type="button"
+                            class="pdp-btn-add-cart"
+                            id="pdp-add-to-cart-btn"
+                            onclick="handleDetailAddToCart()"
+                        >
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.5L22 8H6"></path>
+                                <circle cx="10" cy="20" r="1.2"></circle>
+                                <circle cx="18" cy="20" r="1.2"></circle>
+                            </svg>
+                            <span>{{ $translations['cart']['add'] ?? ($locale === 'km' ? 'ដាក់កន្ត្រក' : 'Add to Cart') }}</span>
+                        </button>
+
                         {{-- Favorite Wishlist Toggle Button --}}
                         <button
                             type="button"
@@ -245,21 +240,6 @@
                     </div>
 
                     <div class="pdp-buttons-row">
-                        {{-- Add to Cart Button --}}
-                        <button
-                            type="button"
-                            class="pdp-btn-add-cart"
-                            id="pdp-add-to-cart-btn"
-                            onclick="handleDetailAddToCart()"
-                        >
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
-                                <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.5L22 8H6"></path>
-                                <circle cx="10" cy="20" r="1.2"></circle>
-                                <circle cx="18" cy="20" r="1.2"></circle>
-                            </svg>
-                            <span>{{ $translations['cart']['add'] ?? ($locale === 'km' ? 'ដាក់កន្ត្រក' : 'Add to Cart') }}</span>
-                        </button>
-
                         {{-- Direct Buy & Pay Now Button --}}
                         <button
                             type="button"
@@ -271,7 +251,7 @@
                             data-product-image="{{ $product['main_image'] }}"
                             onclick="handleDirectBuyNow(this)"
                         >
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
                                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                             </svg>
                             <span>{{ $locale === 'km' ? 'ទិញឥឡូវនេះ (បង់ប្រាក់)' : 'Buy Now (Direct Checkout)' }}</span>
@@ -638,4 +618,82 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 </script>
+
+<style>
+/* Professional Luxury PDP Refinements */
+.pdp-brand-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-bottom: 6px !important;
+}
+.pdp-brand-name {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.4px !important;
+    text-transform: uppercase !important;
+    color: #245943 !important;
+}
+.pdp-stock-status-pill {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #15803d !important;
+}
+.pdp-title {
+    font-size: clamp(22px, 2.2vw, 28px) !important;
+    line-height: 1.3 !important;
+    margin-bottom: 6px !important;
+}
+.pdp-actions-top-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+}
+.pdp-qty-stepper {
+    flex: 0 0 124px !important;
+    width: 124px !important;
+    height: 48px !important;
+    border-radius: 12px !important;
+    border: 1.5px solid #d5e0d8 !important;
+    background: #ffffff !important;
+}
+.pdp-btn-add-cart {
+    flex: 1 !important;
+    height: 48px !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+}
+.pdp-btn-wishlist {
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 12px !important;
+    border: 1.5px solid #d5e0d8 !important;
+}
+.pdp-buttons-row {
+    display: block !important;
+}
+.pdp-btn-buy-now {
+    width: 100% !important;
+    height: 48px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, #10291f 0%, #173e2c 55%, #245943 100%) !important;
+    border: 1px solid rgba(216, 169, 98, 0.35) !important;
+    box-shadow: 0 8px 20px -4px rgba(16, 41, 31, 0.32) !important;
+}
+.pdp-btn-buy-now:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 12px 26px -4px rgba(16, 41, 31, 0.42) !important;
+}
+.pdp-guarantee-box {
+    border-radius: 14px !important;
+    background: #f9fbf9 !important;
+    border: 1px solid #e3ece5 !important;
+    padding: 14px 16px !important;
+}
+</style>
 @endsection
