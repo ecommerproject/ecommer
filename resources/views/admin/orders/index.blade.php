@@ -659,6 +659,10 @@ function showToast(message, icon = '✓') {
         toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
         toast.style.opacity = '0';
         toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+    }, 3200);
+}
+
 // 8. Create Order Modal handlers
 function openCreateOrderModal() {
     const modal = document.getElementById('createOrderModal');
