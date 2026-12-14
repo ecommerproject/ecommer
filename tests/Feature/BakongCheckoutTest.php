@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Order;
 use App\Models\User;
+use App\Services\BakongKhqrService;
 use App\Services\StoreSettingService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request as ClientRequest;
@@ -37,12 +38,63 @@ class BakongCheckoutTest extends TestCase
         $this->assertTrue($order->isKhqrPayment());
         $this->assertNotEmpty($order->khqr_payload);
         $this->assertSame(md5($order->khqr_payload), $order->khqr_md5);
-        $this->assertSame('14.00', $order->total_amount);
+        $this->assertSame('12.50', $order->total_amount);
 
         $settings = StoreSettingService::all();
         $accountId = $settings['bakong_account_id'];
         $this->assertStringContainsString('00'.str_pad((string) strlen($accountId), 2, '0', STR_PAD_LEFT).$accountId, $order->khqr_payload);
         $this->assertStringContainsString('5303840', $order->khqr_payload);
+        $expiryMs = BakongKhqrService::extractExpirationTimestamp($order->khqr_payload);
+        $this->assertNotNull($expiryMs);
+        $this->assertGreaterThan((int) floor(microtime(true) * 1000), $expiryMs);
+    }
+
+    public function test_legacy_or_expired_khqr_payload_is_regenerated_with_tag_99(): void
+    {
+        $order = $this->makeKhqrOrder();
+        $accountId = StoreSettingService::all()['bakong_account_id'];
+
+        // Simulate a previously persisted dynamic payload without Tag 99.
+        $legacyPayload = BakongKhqrService::generateKhqr(
+            bakongId: $accountId,
+            merchantName: 'NY NET',
+            merchantCity: 'Phnom Penh',
+            amount: (float) $order->total_amount,
+            currency: 'USD',
+            billNumber: (string) $order->order_number
+        );
+        $order->forceFill([
+            'khqr_payload' => $legacyPayload,
+            'khqr_md5' => md5($legacyPayload),
+        ])->save();
+
+        $this->get(route('store.order.qr', $order))->assertOk();
+
+        $fresh = $order->fresh();
+        $this->assertNotSame($legacyPayload, $fresh->khqr_payload);
+        $this->assertSame(md5($fresh->khqr_payload), $fresh->khqr_md5);
+        $this->assertNotNull(BakongKhqrService::extractExpirationTimestamp($fresh->khqr_payload));
+    }
+
+    public function test_store_pickup_checkout_charges_zero_delivery_fee(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post(route('store.checkout.place'), [
+            'customer_name' => 'Dara Shopper',
+            'customer_phone' => '0714504547',
+            'delivery_method' => 'pickup',
+            'payment_method' => 'bakong',
+            'items' => [
+                ['name' => 'Pure Glow 50ml', 'price' => 0.20, 'quantity' => 1],
+            ],
+        ])->assertRedirect();
+
+        $order = Order::query()->latest('id')->firstOrFail();
+
+        $this->assertSame('0.20', $order->total_amount);
+        $this->assertStringContainsString('Store Pickup', $order->shipping_address);
+        $this->assertStringContainsString('54040.20', $order->khqr_payload);
     }
 
     public function test_the_khqr_route_returns_a_real_png(): void

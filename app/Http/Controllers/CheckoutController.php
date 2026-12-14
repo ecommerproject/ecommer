@@ -83,8 +83,9 @@ class CheckoutController extends Controller
             'customer_name' => ['required', 'string', 'min:2', 'max:100'],
             'customer_phone' => ['required', 'string', 'min:8', 'max:25'],
             'customer_email' => ['nullable', 'email', 'max:100'],
-            'province' => ['required', 'string', 'max:100'],
-            'street_address' => ['required', 'string', 'min:3', 'max:255'],
+            'delivery_method' => ['nullable', 'string', 'in:delivery,pickup'],
+            'province' => ['required_unless:delivery_method,pickup', 'nullable', 'string', 'max:100'],
+            'street_address' => ['required_unless:delivery_method,pickup', 'nullable', 'string', 'min:3', 'max:255'],
             'payment_method' => ['required', 'string', 'in:aba_pay,bakong,cod'],
             'notes' => ['nullable', 'string', 'max:500'],
             'items' => ['required', 'array', 'min:1'],
@@ -120,12 +121,20 @@ class CheckoutController extends Controller
             }
         }
 
-        $isPhnomPenh = str_contains(strtolower($validated['province']), 'phnom penh') || str_contains($validated['province'], 'ភ្នំពេញ');
-        $shippingFee = ($subtotal >= 35.00) ? 0.00 : ($isPhnomPenh ? 1.50 : 2.50);
-        $totalAmount = round($subtotal + $shippingFee, 2);
+        $deliveryMethod = ($validated['delivery_method'] ?? 'delivery') === 'pickup' ? 'pickup' : 'delivery';
+        $shippingFee = 0.00;
 
-        // Build full shipping address
-        $fullAddress = trim($validated['street_address'].', '.$validated['province']);
+        if ($deliveryMethod === 'pickup') {
+            $settings = StoreSettingService::all();
+            $storeAddress = trim((string) ($settings['store_address'] ?? 'Phnom Penh, Cambodia'));
+            $fullAddress = 'មកយកផ្ទាល់នៅហាង (Store Pickup) — '.$storeAddress;
+        } else {
+            $province = (string) ($validated['province'] ?? '');
+            $streetAddress = (string) ($validated['street_address'] ?? '');
+            $fullAddress = trim($streetAddress.', '.$province);
+        }
+
+        $totalAmount = round($subtotal, 2);
 
         // Determine payment method label & status
         $paymentMethodLabels = [
@@ -147,7 +156,7 @@ class CheckoutController extends Controller
             $customerUser->update([
                 'name' => $validated['customer_name'] ?: $currentUser->name,
                 'phone' => $validated['customer_phone'] ?: $currentUser->phone,
-                'address' => $fullAddress ?: $currentUser->address,
+                'address' => $deliveryMethod === 'delivery' ? ($fullAddress ?: $currentUser->address) : $currentUser->address,
             ]);
         } else {
             $email = ! empty($validated['customer_email']) ? trim($validated['customer_email']) : ('shopper.'.preg_replace('/[^0-9]/', '', $validated['customer_phone']).'@daramarket.com');
@@ -399,8 +408,15 @@ class CheckoutController extends Controller
         $bakongId = $this->bakongAccountId($settings);
         $accountTlv = '00'.str_pad((string) strlen($bakongId), 2, '0', STR_PAD_LEFT).$bakongId;
 
+        $nowMs = (int) floor(microtime(true) * 1000);
         $stored = (string) ($order->khqr_payload ?? '');
-        if ($stored !== '' && str_contains($stored, $accountTlv)) {
+        $storedExpiryMs = $stored !== '' ? BakongKhqrService::extractExpirationTimestamp($stored) : null;
+        $isPaid = $order->payment_status === 'paid';
+        $hasValidDynamicExpiry = (float) $order->total_amount <= 0
+            || $isPaid
+            || ($storedExpiryMs !== null && $storedExpiryMs > $nowMs);
+
+        if ($stored !== '' && str_contains($stored, $accountTlv) && $hasValidDynamicExpiry) {
             if (! $order->khqr_md5) {
                 $order->forceFill(['khqr_md5' => md5($stored)])->save();
             }
@@ -409,6 +425,7 @@ class CheckoutController extends Controller
         }
 
         $merchantName = $this->bakongMerchantName($settings, $bakongId);
+        $expiresMs = $nowMs + (15 * 60 * 1000);
 
         $payload = BakongKhqrService::generateKhqr(
             bakongId: $bakongId,
@@ -418,7 +435,9 @@ class CheckoutController extends Controller
             currency: 'USD',
             billNumber: (string) $order->order_number,
             accountInformation: $this->bakongAccountInformation($settings),
-            acquiringBank: $this->bakongAcquiringBank($settings)
+            acquiringBank: $this->bakongAcquiringBank($settings),
+            creationTimestamp: (string) $nowMs,
+            expirationTimestamp: (string) $expiresMs
         );
 
         $order->forceFill([

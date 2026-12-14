@@ -125,4 +125,27 @@ class BakongKhqrTest extends TestCase
             $this->assertSame("\x00", $raw[$row * $rowBytes], "Row {$row} has an unexpected filter byte.");
         }
     }
+
+    public function test_it_encodes_and_extracts_tag_99_creation_and_expiration_timestamps(): void
+    {
+        $created = '1739495778722';
+        $expires = '1739496678722';
+
+        $payload = BakongKhqrService::generateKhqr(
+            bakongId: 'khqr@aclb',
+            merchantName: 'NY NET',
+            merchantCity: 'Phnom Penh',
+            amount: 115.00,
+            currency: 'USD',
+            billNumber: 'ORD-2026-1051',
+            accountInformation: '0714504547',
+            acquiringBank: 'ACLEDA',
+            creationTimestamp: $created,
+            expirationTimestamp: $expires
+        );
+
+        $this->assertStringContainsString("99340013{$created}0113{$expires}", $payload);
+        $this->assertSame((int) $expires, BakongKhqrService::extractExpirationTimestamp($payload));
+        $this->assertNull(BakongKhqrService::extractExpirationTimestamp(self::OFFICIAL_PAYLOAD));
+    }
 }

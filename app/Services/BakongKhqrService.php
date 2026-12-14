@@ -32,7 +32,8 @@ class BakongKhqrService
      * @param  string|null  $mobileNumber  optional mobile number
      * @param  string|null  $accountInformation  optional KHQR account information (tag 29-01)
      * @param  string|null  $acquiringBank  optional acquiring bank code (tag 29-02)
-     * @param  string|null  $creationTimestamp  optional 13-digit creation timestamp (tag 99)
+     * @param  string|null  $creationTimestamp  optional 13-digit creation timestamp (tag 99-00)
+     * @param  string|null  $expirationTimestamp  optional 13-digit expiration timestamp (tag 99-01)
      * @return string EMVCo formatted KHQR payload
      */
     public static function generateKhqr(
@@ -45,7 +46,8 @@ class BakongKhqrService
         ?string $mobileNumber = null,
         ?string $accountInformation = null,
         ?string $acquiringBank = null,
-        ?string $creationTimestamp = null
+        ?string $creationTimestamp = null,
+        ?string $expirationTimestamp = null
     ): string {
         $bakongId = trim($bakongId ?: 'ny_net@aclb');
 
@@ -108,9 +110,16 @@ class BakongKhqrService
             $payload .= self::formatTlv('62', $tag62Value); // Additional Data
         }
 
+        $tag99Value = '';
         if ($creationTimestamp !== null && preg_match('/^\d{13}$/', (string) $creationTimestamp)) {
-            // Tag 99: timestamp template, nested tag 00 = creation timestamp.
-            $payload .= self::formatTlv('99', self::formatTlv('00', (string) $creationTimestamp));
+            $tag99Value .= self::formatTlv('00', (string) $creationTimestamp);
+        }
+        if ($expirationTimestamp !== null && preg_match('/^\d{13}$/', (string) $expirationTimestamp)) {
+            $tag99Value .= self::formatTlv('01', (string) $expirationTimestamp);
+        }
+        if ($tag99Value !== '') {
+            // Tag 99: timestamp template (00 = creation ms, 01 = expiration ms).
+            $payload .= self::formatTlv('99', $tag99Value);
         }
 
         $payload .= '6304'; // CRC ID + length
@@ -118,6 +127,58 @@ class BakongKhqrService
         $crc = self::calculateCrc16($payload);
 
         return $payload.$crc;
+    }
+
+    /**
+     * Extract the Tag 99-01 expiration timestamp (ms) from a KHQR payload, if present.
+     */
+    public static function extractExpirationTimestamp(string $payload): ?int
+    {
+        $pos = 0;
+        $len = strlen($payload);
+
+        while ($pos + 4 <= $len) {
+            $tag = substr($payload, $pos, 2);
+            $valLenStr = substr($payload, $pos + 2, 2);
+            if (! ctype_digit($valLenStr)) {
+                return null;
+            }
+
+            $valLen = (int) $valLenStr;
+            $valStart = $pos + 4;
+            if ($valStart + $valLen > $len) {
+                return null;
+            }
+
+            $value = substr($payload, $valStart, $valLen);
+            if ($tag === '99') {
+                $subPos = 0;
+                $subTotal = strlen($value);
+                while ($subPos + 4 <= $subTotal) {
+                    $subTag = substr($value, $subPos, 2);
+                    $subLenStr = substr($value, $subPos + 2, 2);
+                    if (! ctype_digit($subLenStr)) {
+                        return null;
+                    }
+                    $subLen = (int) $subLenStr;
+                    $subStart = $subPos + 4;
+                    if ($subStart + $subLen > $subTotal) {
+                        return null;
+                    }
+                    $subVal = substr($value, $subStart, $subLen);
+                    if ($subTag === '01' && preg_match('/^\d{13}$/', $subVal)) {
+                        return (int) $subVal;
+                    }
+                    $subPos = $subStart + $subLen;
+                }
+
+                return null;
+            }
+
+            $pos = $valStart + $valLen;
+        }
+
+        return null;
     }
 
     /**

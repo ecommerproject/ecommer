@@ -79,12 +79,12 @@
                             >
                         </div>
 
-                        <div class="form-group full-width">
+                        <div class="form-group full-width" id="provinceGroup">
                             <label for="cust_province">
                                 <span>{{ $locale === 'km' ? 'រាជធានី / ខេត្ត' : 'City / Province' }} <span class="req-star">*</span></span>
                             </label>
                             <select id="cust_province" name="province" class="checkout-select" onchange="calculateShippingByProvince(this.value)" required>
-                                <option value="រាជធានីភ្នំពេញ (Phnom Penh)" selected>រាជធានីភ្នំពេញ (Phnom Penh) — ដឹកជញ្ជូន $1.50 (ឥតគិតថ្លៃចាប់ពី $35)</option>
+                                <option value="រាជធានីភ្នំពេញ (Phnom Penh)" selected>រាជធានីភ្នំពេញ (Phnom Penh)</option>
                                 <option value="ខេត្តកណ្ដាល (Kandal)">ខេត្តកណ្ដាល (Kandal)</option>
                                 <option value="ខេត្តសៀមរាប (Siem Reap)">ខេត្តសៀមរាប (Siem Reap)</option>
                                 <option value="ខេត្តបាត់ដំបង (Battambang)">ខេត្តបាត់ដំបង (Battambang)</option>
@@ -97,7 +97,7 @@
                             </select>
                         </div>
 
-                        <div class="form-group full-width">
+                        <div class="form-group full-width" id="addressGroup">
                             <label for="cust_address">
                                 <span>{{ $locale === 'km' ? 'អាសយដ្ឋានលម្អិត (ផ្ទះលេខ, ផ្លូវ, សង្កាត់, ខណ្ឌ)' : 'Street Address / Sangkat / Khan' }} <span class="req-star">*</span></span>
                             </label>
@@ -109,6 +109,16 @@
                                 placeholder="{{ $locale === 'km' ? 'ឧ. ផ្ទះលេខ 42B, ផ្លូវ 310, សង្កាត់បឹងកេងកង 1, ខណ្ឌបឹងកេងកង' : 'e.g. #42B, St. 310, Sangkat BKK1, Khan BKK' }}"
                                 required
                             >{{ auth()->user()?->address ?? '' }}</textarea>
+                        </div>
+
+                        <div class="form-group full-width" id="storePickupInfoBox" style="display: none;">
+                            <div class="store-pickup-info-box">
+                                <div class="pickup-info-title">
+                                    <span>{{ $locale === 'km' ? 'មកយកទំនិញផ្ទាល់នៅហាង (Store Pickup — ឥតគិតថ្លៃដឹក)' : 'Store Pickup (Free — $0.00)' }}</span>
+                                </div>
+                                <p class="pickup-info-addr">{{ $settings['store_address'] ?? 'Russian Federation Blvd, Sangkat Teuk Thla, Khan Sen Sok, Phnom Penh, Cambodia' }}</p>
+                                <small class="pickup-info-hours">{{ $settings['business_hours'] ?? '7:00 AM - 9:00 PM' }}</small>
+                            </div>
                         </div>
 
                         <div class="form-group full-width">
@@ -222,14 +232,16 @@
                         </div>
                     </div>
 
-                    <!-- Free Delivery Progress Pill -->
-                    <div class="free-shipping-bar-box" id="shippingProgressBar">
-                        <div class="fs-text-row">
-                            <span id="fsStatusText">🚚 Free Delivery on orders ≥ $35.00</span>
-                        </div>
-                        <div class="fs-progress-track">
-                            <div class="fs-progress-fill" id="fsProgressFill" style="width: 100%;"></div>
-                        </div>
+                    <!-- Delivery vs Store Pickup Selector -->
+                    <div class="delivery-method-toggle" role="radiogroup" aria-label="{{ $locale === 'km' ? 'វិធីទទួលទំនិញ' : 'Fulfillment Method' }}">
+                        <button type="button" class="delivery-mode-btn is-active" id="btnModeDelivery" onclick="setDeliveryMethod('delivery')">
+                            <span class="mode-title">{{ $locale === 'km' ? 'ដឹកជញ្ជូន (Delivery)' : 'Delivery' }}</span>
+                            <span class="mode-sub">{{ $locale === 'km' ? 'ដឹកដល់ទីកន្លែង' : 'To your address' }}</span>
+                        </button>
+                        <button type="button" class="delivery-mode-btn" id="btnModePickup" onclick="setDeliveryMethod('pickup')">
+                            <span class="mode-title">{{ $locale === 'km' ? 'មកយកផ្ទាល់ (Pickup)' : 'Store Pickup' }}</span>
+                            <span class="mode-sub is-free">{{ $locale === 'km' ? 'មកយកនៅហាង' : 'Pick up at store' }}</span>
+                        </button>
                     </div>
 
                     <!-- Cost Breakdown Details -->
@@ -238,14 +250,10 @@
                             <span>{{ $locale === 'km' ? 'តម្លៃទំនិញសរុប (Subtotal)' : 'Subtotal' }}</span>
                             <strong id="summarySubtotal" class="subtotal-val">$0.00</strong>
                         </div>
-                        <div class="breakdown-row">
-                            <span>{{ $locale === 'km' ? 'សេវាដឹកជញ្ជូន (Delivery)' : 'Delivery Fee' }}</span>
-                            <span id="summaryShipping" class="shipping-fee-pill">$0.00</span>
-                        </div>
                         <div class="breakdown-row total-row">
                             <div>
                                 <span class="total-lbl">{{ $locale === 'km' ? 'ទឹកប្រាក់ត្រូវទូទាត់សរុប (Total)' : 'Grand Total' }}</span>
-                                <small class="total-tax-note">{{ $locale === 'km' ? 'រួមបញ្ចូលពន្ធ និងសេវាដឹក' : 'Includes all taxes & delivery' }}</small>
+                                <small class="total-tax-note">{{ $locale === 'km' ? 'មិនគិតថ្លៃសេវាដឹកជញ្ជូនបន្ថែម' : 'No delivery fee added' }}</small>
                             </div>
                             <div class="total-values-block">
                                 <strong id="summaryTotal" class="grand-total-num">$0.00</strong>
@@ -1042,9 +1050,10 @@
 </style>
 
 <script>
-let currentShippingFee = 1.50;
+let currentShippingFee = 0.00;
 let currentSubtotal = 0;
 let currentCartItems = [];
+let currentDeliveryMethod = 'delivery';
 
 document.addEventListener('DOMContentLoaded', function () {
     loadCheckoutCart();
@@ -1131,25 +1140,34 @@ function renderCheckoutSummary() {
     calculateShippingByProvince(provinceSelect ? provinceSelect.value : 'Phnom Penh');
 }
 
+function setDeliveryMethod(method) {
+    currentDeliveryMethod = method === 'pickup' ? 'pickup' : 'delivery';
+
+    const btnDelivery = document.getElementById('btnModeDelivery');
+    const btnPickup = document.getElementById('btnModePickup');
+    const provinceGroup = document.getElementById('provinceGroup');
+    const addressGroup = document.getElementById('addressGroup');
+    const pickupBox = document.getElementById('storePickupInfoBox');
+    const provinceEl = document.getElementById('cust_province');
+    const addressEl = document.getElementById('cust_address');
+
+    if (btnDelivery) btnDelivery.classList.toggle('is-active', currentDeliveryMethod === 'delivery');
+    if (btnPickup) btnPickup.classList.toggle('is-active', currentDeliveryMethod === 'pickup');
+
+    const isPickup = currentDeliveryMethod === 'pickup';
+    if (provinceGroup) provinceGroup.style.display = isPickup ? 'none' : '';
+    if (addressGroup) addressGroup.style.display = isPickup ? 'none' : '';
+    if (pickupBox) pickupBox.style.display = isPickup ? '' : 'none';
+    if (provinceEl) provinceEl.required = !isPickup;
+    if (addressEl) addressEl.required = !isPickup;
+
+    calculateShippingByProvince(provinceEl ? provinceEl.value : 'Phnom Penh');
+}
+
 function calculateShippingByProvince(provinceValue) {
-    const isPhnomPenh = provinceValue.includes('Phnom Penh') || provinceValue.includes('ភ្នំពេញ');
-    const standardFee = isPhnomPenh ? 1.50 : 2.50;
+    currentShippingFee = 0.00;
 
-    if (currentSubtotal >= 35.00) {
-        currentShippingFee = 0.00;
-        document.getElementById('summaryShipping').innerHTML = '<span style="color:#16a34a; font-weight:800;">FREE (ឥតគិតថ្លៃ)</span>';
-        document.getElementById('fsStatusText').textContent = '🎉 Congratulations! You unlocked Free Delivery!';
-        document.getElementById('fsProgressFill').style.width = '100%';
-    } else {
-        currentShippingFee = standardFee;
-        document.getElementById('summaryShipping').textContent = '$' + currentShippingFee.toFixed(2);
-        const needed = 35.00 - currentSubtotal;
-        document.getElementById('fsStatusText').textContent = `🚚 Add $${needed.toFixed(2)} more for FREE Delivery!`;
-        const pct = Math.min(100, Math.round((currentSubtotal / 35.00) * 100));
-        document.getElementById('fsProgressFill').style.width = pct + '%';
-    }
-
-    const grandTotal = currentSubtotal + currentShippingFee;
+    const grandTotal = currentSubtotal;
     document.getElementById('summarySubtotal').textContent = '$' + currentSubtotal.toFixed(2);
     document.getElementById('summaryTotal').textContent = '$' + grandTotal.toFixed(2);
 
@@ -1193,8 +1211,9 @@ async function submitCheckoutOrder(e) {
         customer_name: form.customer_name.value.trim(),
         customer_phone: form.customer_phone.value.trim(),
         customer_email: form.customer_email.value.trim(),
-        province: form.province.value,
-        street_address: form.street_address.value.trim(),
+        delivery_method: currentDeliveryMethod,
+        province: form.province ? form.province.value : '',
+        street_address: form.street_address ? form.street_address.value.trim() : '',
         payment_method: form.payment_method.value,
         notes: form.notes.value.trim(),
         items: currentCartItems,
@@ -1303,6 +1322,67 @@ async function submitCheckoutOrder(e) {
     justify-content: center !important;
     font-size: 11.5px !important;
     color: #64748b !important;
+}
+.delivery-method-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 14px 0 4px;
+}
+.delivery-mode-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid #dce5de;
+    background: #ffffff;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s ease;
+}
+.delivery-mode-btn:hover {
+    border-color: #245943;
+}
+.delivery-mode-btn.is-active {
+    border-color: #173e2c;
+    background: #f2f8f4;
+    box-shadow: 0 3px 10px rgba(23, 62, 44, 0.08);
+}
+.delivery-mode-btn .mode-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #10291f;
+}
+.delivery-mode-btn .mode-sub {
+    font-size: 11.5px;
+    color: #64748b;
+    font-weight: 600;
+}
+.delivery-mode-btn .mode-sub.is-free {
+    color: #16a34a;
+}
+.store-pickup-info-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f2f8f4;
+    border: 1px solid #cce3d4;
+}
+.pickup-info-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #173e2c;
+    margin-bottom: 4px;
+}
+.pickup-info-addr {
+    margin: 0 0 4px;
+    font-size: 12.5px;
+    color: #334155;
+}
+.pickup-info-hours {
+    font-size: 11.5px;
+    color: #64748b;
 }
 </style>
 @endsection
