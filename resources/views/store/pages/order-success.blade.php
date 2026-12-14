@@ -313,7 +313,13 @@
                                 alt="KHQR Code"
                                 id="khqrActualImage"
                                 class="actual-qr-image"
+                                onerror="retryQrImage(this)"
                             >
+                            <div id="qrImageFallback" style="display:none; position:absolute; inset:0; background:#fff; border-radius:12px; padding:14px; font-size:12px; color:#475569; text-align:center; align-items:center; justify-content:center; flex-direction:column; gap:8px;">
+                                <strong style="color:#b91c1c;">QR failed to load</strong>
+                                <span>The QR image could not be generated. Tap to retry.</span>
+                                <button type="button" onclick="event.stopPropagation(); retryQrImage(document.getElementById('khqrActualImage'), true)" style="background:#10291f;color:#fff;border:0;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">Retry QR</button>
+                            </div>
                         </div>
 
                         <!-- Bank & Account Detail Strip -->
@@ -3052,6 +3058,28 @@ function showCustomToast(msg) {
 }
 
 // 5. QR Lightbox (Enlarge QR Code)
+function retryQrImage(img, force) {
+    if (!img) return;
+    const fallback = document.getElementById('qrImageFallback');
+    const base = (img.dataset.baseSrc || img.getAttribute('src').split('?')[0]);
+    img.dataset.baseSrc = base;
+
+    if (force) {
+        img.dataset.retried = '';
+        if (fallback) fallback.style.display = 'none';
+        img.style.display = '';
+    }
+
+    if (!img.dataset.retried) {
+        img.dataset.retried = '1';
+        img.src = base + '?v=retry-' + Date.now();
+        return;
+    }
+
+    img.style.display = 'none';
+    if (fallback) fallback.style.display = 'flex';
+}
+
 function openQrLightbox() {
     const modal = document.getElementById('qrLightboxModal');
     if (modal) modal.style.display = 'flex';

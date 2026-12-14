@@ -228,7 +228,11 @@ class CheckoutController extends Controller
         $isKhqrOrder = $order->isKhqrPayment();
         $khqrPayload = $isKhqrOrder ? $this->ensureKhqrForOrder($order) : '';
         $khqrMd5 = $order->khqr_md5 ?: ($khqrPayload !== '' ? md5($khqrPayload) : '');
-        $khqrImageUrl = $isKhqrOrder ? route('store.order.qr', $order->id) : '';
+        // A relative URL avoids broken QRs when APP_URL/proxy scheme differs
+        // from the public domain (mixed content, localhost URLs behind a proxy).
+        $khqrImageUrl = $isKhqrOrder
+            ? route('store.order.qr', ['order' => $order->id, 'v' => $khqrMd5 ?: $order->id], absolute: false)
+            : '';
 
         return view('store.pages.order-success', [
             'locale' => $locale,
@@ -380,7 +384,9 @@ class CheckoutController extends Controller
         return response($png, 200, [
             'Content-Type' => 'image/png',
             'Content-Disposition' => 'inline; filename="KHQR-'.$order->order_number.'.png"',
-            'Cache-Control' => 'public, max-age=3600',
+            // Always revalidate: a previously cached broken render must never
+            // keep a blank QR on the page. The ?v= hash busts URL-level caches.
+            'Cache-Control' => 'no-store, max-age=0',
         ]);
     }
 

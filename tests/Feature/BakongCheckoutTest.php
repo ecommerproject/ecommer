@@ -197,16 +197,19 @@ class BakongCheckoutTest extends TestCase
     public function test_order_success_page_shows_the_khqr_card_only_for_khqr_orders(): void
     {
         $khqrOrder = $this->makeKhqrOrder();
+        $khqrPath = '/order/'.$khqrOrder->id.'/khqr.png';
+
         $this->get(route('store.order.success', ['order' => $khqrOrder, 'lang' => 'en']))
             ->assertOk()
-            ->assertSee(route('store.order.qr', $khqrOrder), false)
+            ->assertSee($khqrPath, false)
             ->assertSee('Verify Payment Now')
-            ->assertSee('Upload Payment Slip');
+            ->assertSee('Upload Payment Slip')
+            ->assertSee('retryQrImage', false);
 
         $codOrder = $this->makeKhqrOrder('Cash on Delivery (COD)');
         $this->get(route('store.order.success', ['order' => $codOrder, 'lang' => 'en']))
             ->assertOk()
-            ->assertDontSee(route('store.order.qr', $codOrder), false)
+            ->assertDontSee('/order/'.$codOrder->id.'/khqr.png', false)
             ->assertDontSee('Upload Payment Slip')
             ->assertSee('Cash on Delivery');
     }
