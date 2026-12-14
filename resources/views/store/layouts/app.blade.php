@@ -441,8 +441,8 @@
         <div class="container footer-grid">
             <div class="footer-about">
                 <a class="brand footer-brand" href="{{ route('store.home') }}">
-                    <span class="brand-mark" aria-hidden="true"><img src="{{ asset('images/logo-icon.svg') }}?v=1793855471" alt="Collection Trend Logo" width="60" height="56"></span>
-                    <span class="brand-copy">collection<span>-trend</span><small class="footer-tagline-text">{{ $translations['footer']['tagline'] }}</small></span>
+                    <span class="brand-mark" aria-hidden="true"><img src="{{ asset('images/logo-icon.svg') }}?v=1793855471" alt="Collection Trend Logo" width="44" height="44"></span>
+                    <span class="brand-copy"><span class="brand-title-line">Collection <span>Trend</span></span><small class="footer-tagline-text">{{ $translations['footer']['tagline'] }}</small></span>
                 </a>
                 <p>{{ $translations['footer']['about'] }}</p>
                 <div class="social-links" aria-label="{{ $translations['footer']['social'] }}">
