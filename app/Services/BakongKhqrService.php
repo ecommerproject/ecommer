@@ -388,10 +388,11 @@ class BakongKhqrService
                 3 => 'Bakong reports this transaction as failed.',
                 6 => 'Bakong rejected the API token. Please renew it in Admin Settings > Payment Gateways.',
                 10 => 'Bakong API credentials are invalid or expired.',
+                17 => 'Bakong API daily request limit (100/day) exceeded. Please try again tomorrow or renew your token.',
             ];
 
             return [
-                'ok' => $response->successful() && $code === 1,
+                'ok' => $response->successful() && $code === 1 && ($errorCode === null || $errorCode === 1),
                 'paid' => false,
                 'code' => $errorCode ?? $code,
                 'error_code' => $errorCode,

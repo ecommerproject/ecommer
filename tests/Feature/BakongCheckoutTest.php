@@ -255,7 +255,7 @@ class BakongCheckoutTest extends TestCase
             ->assertOk()
             ->assertSee($khqrPath, false)
             ->assertSee('Verify Payment Now')
-            ->assertSee('Upload Payment Slip')
+            ->assertDontSee('Upload Payment Slip')
             ->assertSee('retryQrImage', false);
 
         $codOrder = $this->makeKhqrOrder('Cash on Delivery (COD)');

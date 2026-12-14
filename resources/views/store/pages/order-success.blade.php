@@ -379,94 +379,6 @@
                         @endif
                     </div>
                 </div>
-
-                <!-- Proof of Payment / Receipt Upload Card -->
-                <div class="receipt-upload-card" id="receiptUploadCard">
-                    <div class="card-head-row">
-                        <span class="card-icon-svg" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                        </span>
-                        <h3 class="card-sec-title">{{ $locale === 'km' ? 'ផ្ញើបង្កាន់ដៃបង់ប្រាក់ (Payment Receipt)' : 'Upload Payment Slip' }}</h3>
-                    </div>
-
-                    @if(!empty($order->payment_proof))
-                        <div class="receipt-success-view">
-                            <div class="receipt-approved-alert">
-                                <span aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </span>
-                                <div>
-                                    <strong>{{ $locale === 'km' ? 'បានទទួលបង្កាន់ដៃបង់ប្រាក់រួចរាល់!' : 'Payment Receipt Submitted!' }}</strong>
-                                    <p>{{ $locale === 'km' ? 'ក្រុមការងារកំពុងត្រួតពិនិត្យ និងរៀបចំទំនិញដឹកជញ្ជូនជូនអ្នក។' : 'Our team is preparing your package for fast delivery.' }}</p>
-                                </div>
-                            </div>
-                            <div class="receipt-preview-wrap">
-                                <a href="{{ $order->payment_proof }}" target="_blank" title="ចុចដើម្បីមើលរូបធំ">
-                                    <img src="{{ $order->payment_proof }}" alt="Payment Receipt" class="receipt-slip-img">
-                                </a>
-                            </div>
-                            @if($order->transaction_ref)
-                                <div class="receipt-ref-display">
-                                    <span>លេខប្រតិបត្តិការ (Ref ID):</span>
-                                    <strong>#{{ $order->transaction_ref }}</strong>
-                                </div>
-                            @endif
-                        </div>
-                    @else
-                        <form id="receiptUploadForm" onsubmit="submitPaymentReceipt(event)" enctype="multipart/form-data">
-                            @csrf
-                            <p class="receipt-instructions">
-                                {{ $locale === 'km' ? 'បន្ទាប់ពីស្កេនទូទាត់តាម ABA ឬ Bakong រួចរាល់ សូមភ្ជាប់រូបភាពបង្កាន់ដៃ (Screenshot) នៅទីនេះ៖' : 'After completing payment via your banking app, please upload the transaction screenshot below:' }}
-                            </p>
-
-                            <div class="upload-dropzone" id="dropzoneBox" onclick="document.getElementById('receiptFileInput').click()">
-                                <input type="file" id="receiptFileInput" name="payment_proof" accept="image/*,.pdf" style="display:none;" onchange="handleReceiptFileSelect(this)" required>
-                                
-                                <div class="dropzone-inner" id="dropzonePrompt">
-                                    <div class="dropzone-icon-ring">
-                                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#245943" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                                    </div>
-                                    <span class="dropzone-text"><strong>{{ $locale === 'km' ? 'ចុចជ្រើសរើសរូបបង្កាន់ដៃ (ឬទម្លាក់រូបទីនេះ)' : 'Click to select screenshot or drag & drop' }}</strong></span>
-                                    <small>{{ $locale === 'km' ? 'គាំទ្រ JPG, PNG, WEBP (អតិបរមា 10MB)' : 'Supports JPG, PNG, WEBP (Max 10MB)' }}</small>
-                                </div>
-
-                                <div class="dropzone-preview" id="dropzonePreview" style="display:none;">
-                                    <img src="" id="slipPreviewImg" alt="Receipt preview">
-                                    <div class="preview-meta">
-                                        <span id="slipFileName"></span>
-                                        <button type="button" class="btn-remove-slip" onclick="removeSelectedSlip(event)">✕ {{ $locale === 'km' ? 'ប្តូររូបថ្មី' : 'Change' }}</button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="form-group" style="margin-top: 14px; margin-bottom: 14px;">
-                                <label for="trans_ref" style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 5px;">
-                                    <span>{{ $locale === 'km' ? 'លេខកូដប្រតិបត្តិការ (Transaction ID / Ref)' : 'Transaction ID / Ref Number' }}</span>
-                                    <span style="font-weight: normal; color: #94a3b8;">{{ $locale === 'km' ? 'មិនទាមទារ' : 'Optional' }}</span>
-                                </label>
-                                <input
-                                    type="text"
-                                    id="trans_ref"
-                                    name="transaction_ref"
-                                    class="checkout-input"
-                                    placeholder="{{ $locale === 'km' ? 'ឧ. 102938475 ឬ 0714504547' : 'e.g. 102938475' }}"
-                                    style="padding: 10px 14px; font-size: 13.5px; border-radius: 8px;"
-                                >
-                            </div>
-
-                            <button type="submit" id="btnSubmitReceipt" class="btn-submit-receipt">
-                                <span class="btn-text">
-                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:-2px; margin-right:6px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    {{ $locale === 'km' ? 'បញ្ជាក់ការបង់ប្រាក់ឥឡូវនេះ (Submit Receipt)' : 'Submit Proof of Payment' }}
-                                </span>
-                                <span class="btn-spinner" style="display:none;">
-                                    <svg class="spin-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path></svg>
-                                    {{ $locale === 'km' ? 'កំពុងផ្ញើ...' : 'Uploading...' }}
-                                </span>
-                            </button>
-                        </form>
-                    @endif
-                </div>
                 @else
                 <div class="success-card paid-summary-card">
                     <div class="paid-summary-icon" aria-hidden="true">
@@ -3378,8 +3290,16 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     @if(!$isPaid && $order->payment_method !== 'Cash on Delivery (COD)' && ($bakongConfigured ?? false))
-        // Start Bakong Open API auto-polling every 4 seconds
-        window._bakongPollTimer = setInterval(() => checkBakongPaymentNow(false), 4000);
+        // Poll every 15 seconds (max 15 minutes) to respect Bakong Open API's 100 req/day quota.
+        window._bakongPollCount = 0;
+        window._bakongPollTimer = setInterval(() => {
+            window._bakongPollCount += 1;
+            if (window._bakongPollCount > 60) {
+                clearInterval(window._bakongPollTimer);
+                return;
+            }
+            checkBakongPaymentNow(false);
+        }, 15000);
     @endif
 });
 
@@ -3420,6 +3340,13 @@ async function checkBakongPaymentNow(isManual = false) {
             return;
         }
 
+        if (data && (data.code === 17 || data.code === 6 || data.code === 10)) {
+            if (window._bakongPollTimer) clearInterval(window._bakongPollTimer);
+            if (pollText && data.message) {
+                pollText.textContent = data.message;
+            }
+        }
+
         if (isManual && typeof showCustomToast === 'function') {
             const fallback = '{{ $locale === "km" ? "មិនទាន់ឃើញការទូទាត់នៅឡើយទេ សូមស្កេន KHQR រួចព្យាយាមម្តងទៀត។" : "Payment not received yet. Please scan KHQR and try again." }}';
             const msg = (data && data.configured === false)
@@ -3428,6 +3355,13 @@ async function checkBakongPaymentNow(isManual = false) {
             showCustomToast(msg);
         }
     } catch (err) {
+        if (data && (data.code === 17 || data.code === 6 || data.code === 10)) {
+            if (window._bakongPollTimer) clearInterval(window._bakongPollTimer);
+            if (pollText && data.message) {
+                pollText.textContent = data.message;
+            }
+        }
+
         if (isManual && typeof showCustomToast === 'function') {
             showCustomToast('{{ $locale === "km" ? "មានបញ្ហាក្នុងការតភ្ជាប់ទៅ Bakong API។" : "Could not connect to Bakong API." }}');
         }
