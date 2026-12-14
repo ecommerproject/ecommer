@@ -574,8 +574,8 @@
     <div id="trackOrderModal" class="store-modal-backdrop" style="display: none;" onclick="if(event.target === this) closeTrackOrderModal()">
         <div class="store-modal-card">
             <div class="store-modal-header">
-                <h3>
-                    <span>📦</span>
+                <h3 style="display: inline-flex; align-items: center; gap: 8px;">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
                     <span>{{ $locale === 'km' ? 'តាមដានស្ថានភាពការកុម្ម៉ង់' : 'Track Your Order' }}</span>
                 </h3>
                 <button type="button" class="store-modal-close" onclick="closeTrackOrderModal()">✕</button>
@@ -591,7 +591,7 @@
                         <input id="track_phone" type="tel" placeholder="e.g. 071 450 4547" autocomplete="off">
                     </div>
                     <button type="submit" id="trackSubmitBtn" class="track-submit-btn">
-                        <span>🔍</span>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                         <span>{{ $locale === 'km' ? 'ពិនិត្យមើលស្ថានភាព' : 'Check Order Status' }}</span>
                     </button>
                 </form>
@@ -1304,12 +1304,20 @@
                 const status = (ord.status || 'pending').toLowerCase();
                 const isCancelled = (status === 'cancelled');
 
+                const statusIcons = {
+                    pending: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+                    processing: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>',
+                    shipped: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>',
+                    delivered: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+                    cancelled: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>'
+                };
+
                 const statusLabels = {
-                    'pending': { text: '⏳ រង់ចាំការបញ្ជាក់', sub: 'Pending Confirmation', class: 'status-tag-pending' },
-                    'processing': { text: '⚙️ កំពុងរៀបចំទំនិញ', sub: 'Processing & Packing', class: 'status-tag-processing' },
-                    'shipped': { text: '🚚 កំពុងដឹកជញ្ជូន', sub: 'Out for Delivery', class: 'status-tag-shipped' },
-                    'delivered': { text: '✓ ដឹកជញ្ជូនជោគជ័យ', sub: 'Delivered', class: 'status-tag-delivered' },
-                    'cancelled': { text: '✕ បានលុបចោល', sub: 'Cancelled', class: 'status-tag-cancelled' }
+                    'pending': { text: `${statusIcons.pending} <span>រង់ចាំការបញ្ជាក់</span>`, sub: 'Pending Confirmation', class: 'status-tag-pending' },
+                    'processing': { text: `${statusIcons.processing} <span>កំពុងរៀបចំទំនិញ</span>`, sub: 'Processing & Packing', class: 'status-tag-processing' },
+                    'shipped': { text: `${statusIcons.shipped} <span>កំពុងដឹកជញ្ជូន</span>`, sub: 'Out for Delivery', class: 'status-tag-shipped' },
+                    'delivered': { text: `${statusIcons.delivered} <span>ដឹកជញ្ជូនជោគជ័យ</span>`, sub: 'Delivered', class: 'status-tag-delivered' },
+                    'cancelled': { text: `${statusIcons.cancelled} <span>បានលុបចោល</span>`, sub: 'Cancelled', class: 'status-tag-cancelled' }
                 };
 
                 const currentStatusInfo = statusLabels[status] || statusLabels['pending'];
@@ -1372,7 +1380,10 @@
                     itemsHtml = `
                         <div class="track-items-box">
                             <div class="track-items-title">
-                                <span>📦 ទំនិញក្នុងកញ្ចប់ (${ord.items.length} មុខ)</span>
+                                <span style="display: inline-flex; align-items: center; gap: 6px;">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#245943" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                                    <span>ទំនិញក្នុងកញ្ចប់ (${ord.items.length} មុខ)</span>
+                                </span>
                                 <small style="color: #64748b;">${ord.date}</small>
                             </div>
                             <div class="track-items-list">
@@ -1405,12 +1416,17 @@
                         <div class="result-header">
                             <div>
                                 <span class="result-order-num">#${ord.order_number}</span>
-                                <small style="display:block; color:#64748b; font-size:11.5px; margin-top:2px;">
-                                    អតិថិជន: <strong>${ord.customer_name}</strong> · 📞 <strong>${ord.customer_phone || ''}</strong>
+                                <small style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; color:#64748b; font-size:11.5px; margin-top:2px;">
+                                    <span>អតិថិជន: <strong>${ord.customer_name}</strong></span>
+                                    <span>·</span>
+                                    <span style="display:inline-flex; align-items:center; gap:3px;">
+                                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                        <strong>${ord.customer_phone || ''}</strong>
+                                    </span>
                                 </small>
                             </div>
                             <div style="text-align: right;">
-                                <span class="result-status-tag ${currentStatusInfo.class}">${currentStatusInfo.text}</span>
+                                <span class="result-status-tag ${currentStatusInfo.class}" style="display:inline-flex; align-items:center; gap:5px;">${currentStatusInfo.text}</span>
                                 <small style="display:block; font-size:10px; color:#64748b; margin-top:3px;">${currentStatusInfo.sub}</small>
                             </div>
                         </div>
@@ -1419,7 +1435,9 @@
 
                         <!-- Status Description Note -->
                         <div class="track-status-note">
-                            <span class="note-icon">📢</span>
+                            <span class="note-icon" style="display:inline-flex; align-items:center; justify-content:center; color:#245943;">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                            </span>
                             <div class="note-body">
                                 <p class="note-km">${ord.status_note?.km || ''}</p>
                                 <p class="note-en">${ord.status_note?.en || ''}</p>
@@ -1431,15 +1449,21 @@
                         <!-- Delivery and Payment Summary -->
                         <div class="track-info-summary">
                             <div class="summary-col">
-                                <span class="summary-lbl">📍 អាសយដ្ឋានដឹកជញ្ជូន:</span>
+                                <span class="summary-lbl" style="display:inline-flex; align-items:center; gap:5px;">
+                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#245943" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                    <span>អាសយដ្ឋានដឹកជញ្ជូន:</span>
+                                </span>
                                 <span class="summary-val">${ord.shipping_address || 'រាជធានីភ្នំពេញ'}</span>
                             </div>
                             <div class="summary-col">
-                                <span class="summary-lbl">💳 ការទូទាត់ប្រាក់:</span>
+                                <span class="summary-lbl" style="display:inline-flex; align-items:center; gap:5px;">
+                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#245943" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                                    <span>ការទូទាត់ប្រាក់:</span>
+                                </span>
                                 <span class="summary-val">
                                     ${payMethodName} · 
-                                    <strong style="color: ${isPaid ? '#16a34a' : '#d97706'};">
-                                        ${isPaid ? '✓ បានទូទាត់ (Paid)' : '⏳ រង់ចាំទូទាត់ (Pending)'}
+                                    <strong style="color: ${isPaid ? '#16a34a' : '#d97706'}; display:inline-flex; align-items:center; gap:4px;">
+                                        ${isPaid ? `${statusIcons.delivered} <span>បានទូទាត់ (Paid)</span>` : `${statusIcons.pending} <span>រង់ចាំទូទាត់ (Pending)</span>`}
                                     </strong>
                                 </span>
                             </div>
@@ -1451,11 +1475,13 @@
 
                         <!-- Live Action Bar -->
                         <div class="track-action-bar">
-                            <button type="button" class="btn-track-refresh" onclick="handleTrackOrder(event)" title="ពិនិត្យស្ថានភាពចុងក្រោយ">
-                                🔄 ពិនិត្យឡើងវិញ (Refresh)
+                            <button type="button" class="btn-track-refresh" onclick="handleTrackOrder(event)" title="ពិនិត្យស្ថានភាពចុងក្រោយ" style="display:inline-flex; align-items:center; justify-content:center; gap:6px;">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                                <span>ពិនិត្យឡើងវិញ (Refresh)</span>
                             </button>
-                            <a href="tel:0714504547" class="btn-track-call">
-                                📞 Call Hotline: 071 450 4547
+                            <a href="tel:0714504547" class="btn-track-call" style="display:inline-flex; align-items:center; justify-content:center; gap:6px;">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                <span>Call Hotline: 071 450 4547</span>
                             </a>
                         </div>
                     </div>

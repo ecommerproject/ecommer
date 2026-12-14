@@ -112,23 +112,29 @@
                     @method('PATCH')
 
                     <label class="admin-field">
-                        <span>Fulfillment Status</span>
+                        <span style="display: inline-flex; align-items: center; gap: 6px;">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                            <span>Fulfillment Status</span>
+                        </span>
                         <select name="order_status" class="order-status-select status-{{ $order->order_status }}">
-                            <option value="pending" @selected($order->order_status === 'pending')>⏳ Pending</option>
-                            <option value="processing" @selected($order->order_status === 'processing')>⚙ Processing</option>
-                            <option value="shipped" @selected($order->order_status === 'shipped')>🚚 Shipped</option>
-                            <option value="delivered" @selected($order->order_status === 'delivered')>✓ Delivered</option>
-                            <option value="cancelled" @selected($order->order_status === 'cancelled')>✕ Cancelled</option>
+                            <option value="pending" @selected($order->order_status === 'pending')>Pending</option>
+                            <option value="processing" @selected($order->order_status === 'processing')>Processing</option>
+                            <option value="shipped" @selected($order->order_status === 'shipped')>Shipped</option>
+                            <option value="delivered" @selected($order->order_status === 'delivered')>Delivered</option>
+                            <option value="cancelled" @selected($order->order_status === 'cancelled')>Cancelled</option>
                         </select>
                     </label>
 
                     <label class="admin-field">
-                        <span>Payment Status</span>
+                        <span style="display: inline-flex; align-items: center; gap: 6px;">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                            <span>Payment Status</span>
+                        </span>
                         <select name="payment_status">
-                            <option value="paid" @selected($order->payment_status === 'paid')>✓ Paid</option>
-                            <option value="pending" @selected($order->payment_status === 'pending')>⏳ Pending</option>
-                            <option value="failed" @selected($order->payment_status === 'failed')>✕ Failed</option>
-                            <option value="refunded" @selected($order->payment_status === 'refunded')>↩ Refunded</option>
+                            <option value="paid" @selected($order->payment_status === 'paid')>Paid</option>
+                            <option value="pending" @selected($order->payment_status === 'pending')>Pending</option>
+                            <option value="failed" @selected($order->payment_status === 'failed')>Failed</option>
+                            <option value="refunded" @selected($order->payment_status === 'refunded')>Refunded</option>
                         </select>
                     </label>
 
