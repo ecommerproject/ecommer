@@ -24,6 +24,9 @@ class Order extends Model
         'notes',
         'payment_proof',
         'transaction_ref',
+        'khqr_payload',
+        'khqr_md5',
+        'khqr_generated_at',
     ];
 
     protected function casts(): array
@@ -31,7 +34,16 @@ class Order extends Model
         return [
             'total_amount' => 'decimal:2',
             'items' => 'array',
+            'khqr_generated_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Payment methods that are settled online via Bakong/KHQR.
+     */
+    public function isKhqrPayment(): bool
+    {
+        return str_contains(strtoupper((string) $this->payment_method), 'KHQR');
     }
 
     public function scopeProcessing(Builder $query): Builder

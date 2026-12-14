@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\BakongKhqrService;
 use App\Services\StoreSettingService;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -15,7 +17,7 @@ class AdminSettingController extends Controller
     {
         $tab = $request->query('tab', 'general');
         $validTabs = ['general', 'shipping', 'payments', 'announcements', 'storefront', 'profile'];
-        if (!in_array($tab, $validTabs, true)) {
+        if (! in_array($tab, $validTabs, true)) {
             $tab = 'general';
         }
 
@@ -24,16 +26,24 @@ class AdminSettingController extends Controller
 
         // Calculate overview stats for the settings page
         $activeGatewaysCount = 0;
-        if (!empty($settings['enable_aba'])) $activeGatewaysCount++;
-        if (!empty($settings['enable_wing'])) $activeGatewaysCount++;
-        if (!empty($settings['enable_acleda'])) $activeGatewaysCount++;
-        if (!empty($settings['enable_cod'])) $activeGatewaysCount++;
+        if (! empty($settings['enable_aba'])) {
+            $activeGatewaysCount++;
+        }
+        if (! empty($settings['enable_wing'])) {
+            $activeGatewaysCount++;
+        }
+        if (! empty($settings['enable_acleda'])) {
+            $activeGatewaysCount++;
+        }
+        if (! empty($settings['enable_cod'])) {
+            $activeGatewaysCount++;
+        }
 
         $stats = [
-            'store_name' => $settings['store_name_km'] . ' (' . $settings['store_name_en'] . ')',
-            'exchange_rate' => number_format((float)$settings['exchange_rate']) . ' KHR / $1',
-            'free_shipping' => '$' . number_format((float)$settings['free_shipping_threshold'], 2),
-            'active_gateways' => $activeGatewaysCount . ' / 4 Gateways Active',
+            'store_name' => $settings['store_name_km'].' ('.$settings['store_name_en'].')',
+            'exchange_rate' => number_format((float) $settings['exchange_rate']).' KHR / $1',
+            'free_shipping' => '$'.number_format((float) $settings['free_shipping_threshold'], 2),
+            'active_gateways' => $activeGatewaysCount.' / 4 Gateways Active',
         ];
 
         return view('admin.settings.index', [
@@ -86,7 +96,10 @@ class AdminSettingController extends Controller
         $payload = [
             'enable_aba' => $request->boolean('enable_aba'),
             'aba_merchant_id' => $request->input('aba_merchant_id', 'DARA_MARKET_KHQR'),
-            'bakong_account_id' => $request->input('bakong_account_id', 'dara_market@abaa'),
+            'bakong_account_id' => $request->input('bakong_account_id', config('services.bakong.account_id') ?: 'khqr@aclb'),
+            'bakong_account_information' => $request->input('bakong_account_information', config('services.bakong.account_information') ?: ''),
+            'bakong_acquiring_bank' => $request->input('bakong_acquiring_bank', config('services.bakong.acquiring_bank') ?: ''),
+            'bakong_merchant_name' => $request->input('bakong_merchant_name', config('services.bakong.merchant_name') ?: 'NY NET'),
             'aba_account_number' => $request->input('aba_account_number', '001 888 999'),
             'aba_account_name' => $request->input('aba_account_name', 'DARA MARKET CO., LTD'),
             'enable_wing' => $request->boolean('enable_wing'),
@@ -94,7 +107,7 @@ class AdminSettingController extends Controller
             'enable_acleda' => $request->boolean('enable_acleda'),
             'acleda_account_name' => $request->input('acleda_account_name', 'DARA MARKET CO., LTD'),
             'enable_cod' => $request->boolean('enable_cod'),
-            'cod_max_amount' => (float)$request->input('cod_max_amount', 500),
+            'cod_max_amount' => (float) $request->input('cod_max_amount', 500),
             'gateway_order' => $request->input('gateway_order', null),
         ];
 
@@ -110,7 +123,7 @@ class AdminSettingController extends Controller
 
         if ($request->hasFile('custom_khqr_image')) {
             $path = $request->file('custom_khqr_image')->store('khqr', 'public');
-            $payload['custom_khqr_image'] = '/storage/' . $path;
+            $payload['custom_khqr_image'] = '/storage/'.$path;
         } elseif ($request->filled('custom_khqr_image_url')) {
             $payload['custom_khqr_image'] = $request->input('custom_khqr_image_url');
         }
@@ -125,7 +138,7 @@ class AdminSettingController extends Controller
     {
         $payload = [
             'announcement_active' => $request->boolean('announcement_active'),
-            'announcement_promo' => strtoupper(trim((string)$request->input('announcement_promo', 'DARA2026'))),
+            'announcement_promo' => strtoupper(trim((string) $request->input('announcement_promo', 'DARA2026'))),
             'announcement_text_km' => $request->input('announcement_text_km', 'ដឹកជញ្ជូនឥតគិតថ្លៃ រាល់ការកម្ម៉ង់ចាប់ពី $35 ឡើងទៅ!'),
             'announcement_text_en' => $request->input('announcement_text_en', 'Free Shipping on all orders over $35!'),
         ];
@@ -143,20 +156,20 @@ class AdminSettingController extends Controller
             'deal_active' => $request->boolean('deal_active'),
             'deal_kicker_km' => $request->input('deal_kicker_km', 'ប្រូម៉ូសិនពិសេសថ្ងៃនេះ'),
             'deal_title_km' => $request->input('deal_title_km', 'កាសស្ដាប់ត្រចៀកឥតខ្សែ'),
-            'deal_price' => (float)$request->input('deal_price', 32.00),
-            'deal_old_price' => (float)$request->input('deal_old_price', 42.00),
+            'deal_price' => (float) $request->input('deal_price', 32.00),
+            'deal_old_price' => (float) $request->input('deal_old_price', 42.00),
             'deal_discount' => $request->input('deal_discount', '-24%'),
-            'deal_sold_percent' => (int)$request->input('deal_sold_percent', 78),
-            'deal_stock_left' => (int)$request->input('deal_stock_left', 5),
-            'deal_countdown_hours' => (int)$request->input('deal_countdown_hours', 6),
+            'deal_sold_percent' => (int) $request->input('deal_sold_percent', 78),
+            'deal_stock_left' => (int) $request->input('deal_stock_left', 5),
+            'deal_countdown_hours' => (int) $request->input('deal_countdown_hours', 6),
 
             // Voucher Coupon
             'voucher_active' => $request->boolean('voucher_active'),
             'voucher_badge_km' => $request->input('voucher_badge_km', 'ប័ណ្ណបញ្ចុះតម្លៃពិសេស'),
             'voucher_amount_text' => $request->input('voucher_amount_text', '$20.00 OFF'),
             'voucher_desc_km' => $request->input('voucher_desc_km', 'បញ្ចុះតម្លៃ $20 លើការទិញចាប់ពី $80 ឡើងទៅ'),
-            'voucher_code' => strtoupper(trim((string)$request->input('voucher_code', 'DARA20'))),
-            'voucher_min_spend' => (float)$request->input('voucher_min_spend', 80.00),
+            'voucher_code' => strtoupper(trim((string) $request->input('voucher_code', 'DARA20'))),
+            'voucher_min_spend' => (float) $request->input('voucher_min_spend', 80.00),
 
             // Spotlight Banner
             'spotlight_active' => $request->boolean('spotlight_active'),
@@ -185,21 +198,21 @@ class AdminSettingController extends Controller
         // Handle Image uploads or URL inputs
         if ($request->hasFile('deal_image_file')) {
             $path = $request->file('deal_image_file')->store('storefront', 'public');
-            $payload['deal_image'] = '/storage/' . $path;
+            $payload['deal_image'] = '/storage/'.$path;
         } elseif ($request->filled('deal_image')) {
             $payload['deal_image'] = $request->input('deal_image');
         }
 
         if ($request->hasFile('spotlight_image_file')) {
             $path = $request->file('spotlight_image_file')->store('storefront', 'public');
-            $payload['spotlight_image'] = '/storage/' . $path;
+            $payload['spotlight_image'] = '/storage/'.$path;
         } elseif ($request->filled('spotlight_image')) {
             $payload['spotlight_image'] = $request->input('spotlight_image');
         }
 
         if ($request->hasFile('side_feature_image_file')) {
             $path = $request->file('side_feature_image_file')->store('storefront', 'public');
-            $payload['side_feature_image'] = '/storage/' . $path;
+            $payload['side_feature_image'] = '/storage/'.$path;
         } elseif ($request->filled('side_feature_image')) {
             $payload['side_feature_image'] = $request->input('side_feature_image');
         }
@@ -217,14 +230,14 @@ class AdminSettingController extends Controller
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'email', 'max:100', 'unique:users,email,' . $user->id],
+            'email' => ['required', 'email', 'max:100', 'unique:users,email,'.$user->id],
             'password' => ['nullable', 'string', 'min:6', 'confirmed'],
         ]);
 
         $user->name = $validated['name'];
         $user->email = $validated['email'];
 
-        if (!empty($validated['password'])) {
+        if (! empty($validated['password'])) {
             $user->password = Hash::make($validated['password']);
         }
 
@@ -232,6 +245,23 @@ class AdminSettingController extends Controller
 
         return redirect()->route('admin.settings.index', ['tab' => 'profile'])
             ->with('status', 'គណនីគ្រប់គ្រងត្រូវបានកែប្រែដោយជោគជ័យ! (Admin credentials updated successfully)');
+    }
+
+    public function testBakongConnection(Request $request): JsonResponse
+    {
+        $settings = StoreSettingService::all();
+        $token = trim((string) $request->input('token', ''));
+        if ($token === '') {
+            $token = trim((string) ($settings['bakong_api_token'] ?? ''));
+        }
+
+        $result = BakongKhqrService::verifyToken($token !== '' ? $token : null);
+
+        return response()->json([
+            'valid' => $result['valid'],
+            'message' => $result['message'],
+            'token_source' => $token !== '' ? 'saved/settings' : 'env',
+        ]);
     }
 
     public function resetDefaults(): RedirectResponse

@@ -44,6 +44,11 @@ return [
     'bakong' => [
         'token' => env('BAKONG_API_TOKEN'),
         'account_id' => env('BAKONG_ACCOUNT_ID'),
+        'account_information' => env('BAKONG_ACCOUNT_INFORMATION'),
+        'acquiring_bank' => env('BAKONG_ACQUIRING_BANK'),
+        'merchant_name' => env('BAKONG_MERCHANT_NAME'),
+        'currency' => env('BAKONG_CURRENCY', 'USD'),
+        'static_khqr' => env('BAKONG_STATIC_KHQR'),
         'base_url' => env('BAKONG_API_URL', 'https://api-bakong.nbc.gov.kh/v1'),
     ],
 

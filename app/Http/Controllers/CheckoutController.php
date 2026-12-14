@@ -12,7 +12,9 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\Response;
 
 class CheckoutController extends Controller
 {
@@ -37,9 +39,13 @@ class CheckoutController extends Controller
             if ($product) {
                 $qty = max(1, (int) $request->input('qty', 1));
                 $optionDesc = [];
-                if ($request->filled('color')) $optionDesc[] = $request->input('color');
-                if ($request->filled('size')) $optionDesc[] = $request->input('size');
-                $name = $product->name . (!empty($optionDesc) ? ' (' . implode(', ', $optionDesc) . ')' : '');
+                if ($request->filled('color')) {
+                    $optionDesc[] = $request->input('color');
+                }
+                if ($request->filled('size')) {
+                    $optionDesc[] = $request->input('size');
+                }
+                $name = $product->name.(! empty($optionDesc) ? ' ('.implode(', ', $optionDesc).')' : '');
 
                 $directItem = [
                     'id' => (string) $product->id,
@@ -106,7 +112,7 @@ class CheckoutController extends Controller
             ];
 
             // If ID matches product, decrease stock
-            if (!empty($it['id'])) {
+            if (! empty($it['id'])) {
                 $product = Product::find($it['id']);
                 if ($product && $product->stock > 0) {
                     $product->decrement('stock', min($product->stock, $qty));
@@ -119,7 +125,7 @@ class CheckoutController extends Controller
         $totalAmount = round($subtotal + $shippingFee, 2);
 
         // Build full shipping address
-        $fullAddress = trim($validated['street_address'] . ', ' . $validated['province']);
+        $fullAddress = trim($validated['street_address'].', '.$validated['province']);
 
         // Determine payment method label & status
         $paymentMethodLabels = [
@@ -144,12 +150,12 @@ class CheckoutController extends Controller
                 'address' => $fullAddress ?: $currentUser->address,
             ]);
         } else {
-            $email = !empty($validated['customer_email']) ? trim($validated['customer_email']) : ('shopper.' . preg_replace('/[^0-9]/', '', $validated['customer_phone']) . '@daramarket.com');
+            $email = ! empty($validated['customer_email']) ? trim($validated['customer_email']) : ('shopper.'.preg_replace('/[^0-9]/', '', $validated['customer_phone']).'@daramarket.com');
             $customerUser = User::where('email', $email)
                 ->orWhere('phone', $validated['customer_phone'])
                 ->first();
 
-            if (!$customerUser) {
+            if (! $customerUser) {
                 $customerUser = User::create([
                     'name' => $validated['customer_name'],
                     'email' => $email,
@@ -170,7 +176,7 @@ class CheckoutController extends Controller
         }
 
         // Generate unique order number
-        $orderNumber = 'ORD-2026-' . str_pad((string) mt_rand(1050, 9999), 4, '0', STR_PAD_LEFT);
+        $orderNumber = 'ORD-2026-'.str_pad((string) mt_rand(1050, 9999), 4, '0', STR_PAD_LEFT);
 
         $order = Order::create([
             'order_number' => $orderNumber,
@@ -185,6 +191,12 @@ class CheckoutController extends Controller
             'items' => $orderItems,
             'notes' => $validated['notes'] ?? null,
         ]);
+
+        // Persist one canonical KHQR payload + MD5 per order. The QR shown to the
+        // customer and the MD5 sent to Bakong must always be the same string.
+        if ($order->isKhqrPayment()) {
+            $this->ensureKhqrForOrder($order);
+        }
 
         $redirectUrl = route('store.order.success', $order->id);
 
@@ -208,28 +220,15 @@ class CheckoutController extends Controller
         // */
         $locale = $this->resolveLocale($request);
         $settings = StoreSettingService::all();
-        $exchangeRate = (float)($settings['exchange_rate'] ?? 4100);
+        $exchangeRate = (float) ($settings['exchange_rate'] ?? 4100);
         $totalKhr = round((float) $order->total_amount * $exchangeRate);
 
-        // Generate genuine NBC KHQR EMV payload
-        $bakongId = config('services.bakong.account_id') ?: ($settings['bakong_account_id'] ?? 'dara_market@abaa');
-        $merchantName = $settings['store_name_en'] ?? 'COLLECTION TREND';
-
-        $khqrPayload = BakongKhqrService::generateKhqr(
-            bakongId: $bakongId,
-            merchantName: $merchantName,
-            merchantCity: 'Phnom Penh',
-            amount: (float) $order->total_amount,
-            currency: 'USD',
-            billNumber: $order->order_number,
-            mobileNumber: $order->customer_phone
-        );
-
-        $khqrMd5 = BakongKhqrService::generateMd5($khqrPayload);
-
-        $khqrImageUrl = !empty($settings['custom_khqr_image'])
-            ? $settings['custom_khqr_image']
-            : BakongKhqrService::getQrImageUrl($khqrPayload, 350);
+        // Reuse the canonical KHQR payload stored when the order was created so
+        // the displayed QR always matches the MD5 we later verify with Bakong.
+        $isKhqrOrder = $order->isKhqrPayment();
+        $khqrPayload = $isKhqrOrder ? $this->ensureKhqrForOrder($order) : '';
+        $khqrMd5 = $order->khqr_md5 ?: ($khqrPayload !== '' ? md5($khqrPayload) : '');
+        $khqrImageUrl = $isKhqrOrder ? route('store.order.qr', $order->id) : '';
 
         return view('store.pages.order-success', [
             'locale' => $locale,
@@ -238,7 +237,7 @@ class CheckoutController extends Controller
             'settings' => $settings,
             'khqrPayload' => $khqrPayload,
             'khqrMd5' => $khqrMd5,
-            'bakongConfigured' => !empty(config('services.bakong.token')) || !empty($settings['bakong_api_token']),
+            'bakongConfigured' => ! empty(config('services.bakong.token')) || ! empty($settings['bakong_api_token']),
             'khqrImageUrl' => $khqrImageUrl,
             'totalKhr' => $totalKhr,
         ]);
@@ -246,7 +245,20 @@ class CheckoutController extends Controller
 
     public function uploadReceipt(Request $request, Order $order): JsonResponse|RedirectResponse
     {
-        // */
+        // A receipt is proof for the admin to review, not a payment confirmation.
+        // The order stays pending until Bakong confirms it or an admin verifies it.
+        if ($order->payment_status === 'paid') {
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'already_paid' => true,
+                    'message' => 'ការទូទាត់នេះត្រូវបានផ្ទៀងផ្ទាត់រួចហើយ។',
+                ]);
+            }
+
+            return back()->with('success', 'This order is already paid.');
+        }
+
         $validated = $request->validate([
             'payment_proof' => ['required', 'file', 'mimes:jpeg,png,jpg,webp,pdf', 'max:10240'],
             'transaction_ref' => ['nullable', 'string', 'max:100'],
@@ -256,21 +268,24 @@ class CheckoutController extends Controller
         $path = $file->store('receipts', 'public');
 
         $order->update([
-            'payment_proof' => '/storage/' . $path,
+            'payment_proof' => '/storage/'.$path,
             'transaction_ref' => $validated['transaction_ref'] ?? $order->transaction_ref,
-            'payment_status' => 'paid',
+            'payment_status' => $order->payment_status === 'paid' ? 'paid' : 'pending',
         ]);
+
+        $message = 'បានផ្ញើបង្កាន់ដៃបង់ប្រាក់! ក្រុមការងារនឹងផ្ទៀងផ្ទាត់ និងបញ្ជាក់ការទូទាត់របស់អ្នក។ (Receipt received, awaiting verification)';
 
         if ($request->expectsJson() || $request->ajax()) {
             return response()->json([
                 'success' => true,
-                'message' => 'បានផ្ញើបង្កាន់ដៃបង់ប្រាក់ជោគជ័យ! ក្រុមការងារយើងនឹងរៀបចំទំនិញដឹកជញ្ជូន។',
-                'proof_url' => '/storage/' . $path,
+                'pending_verification' => true,
+                'message' => $message,
+                'proof_url' => '/storage/'.$path,
                 'transaction_ref' => $order->transaction_ref,
             ]);
         }
 
-        return back()->with('success', 'បានផ្ញើបង្កាន់ដៃបង់ប្រាក់ជោគជ័យ!');
+        return back()->with('success', $message);
     }
 
     public function checkBakongPayment(Request $request, Order $order): JsonResponse
@@ -281,34 +296,55 @@ class CheckoutController extends Controller
                 'paid' => true,
                 'already_paid' => true,
                 'transaction_ref' => $order->transaction_ref,
-                'redirect_url' => route('store.order.success', $order->id) . '?invoice=1',
+                'redirect_url' => route('store.order.success', $order->id).'?invoice=1',
             ]);
         }
 
+        if (! $order->isKhqrPayment()) {
+            return response()->json([
+                'ok' => false,
+                'paid' => false,
+                'message' => 'This order is not paid through Bakong KHQR.',
+            ], 422);
+        }
+
         $settings = StoreSettingService::all();
-        $bakongId = config('services.bakong.account_id') ?: ($settings['bakong_account_id'] ?? 'dara_market@abaa');
-        $merchantName = $settings['store_name_en'] ?? 'COLLECTION TREND';
+        $khqrPayload = $this->ensureKhqrForOrder($order);
 
-        $khqrPayload = BakongKhqrService::generateKhqr(
-            bakongId: $bakongId,
-            merchantName: $merchantName,
-            merchantCity: 'Phnom Penh',
-            amount: (float) $order->total_amount,
-            currency: 'USD',
-            billNumber: $order->order_number,
-            mobileNumber: $order->customer_phone
-        );
+        // Never trust a client-supplied MD5: it could point at someone else's
+        // transaction and would let an attacker mark this order as paid.
+        $md5 = (string) ($order->khqr_md5 ?: md5($khqrPayload));
+        if ($order->khqr_md5 !== $md5) {
+            $order->forceFill(['khqr_md5' => $md5])->save();
+        }
 
-        $md5 = $request->input('md5') ?: BakongKhqrService::generateMd5($khqrPayload);
         $settingsToken = trim((string) ($settings['bakong_api_token'] ?? ''));
-        $result = BakongKhqrService::checkTransactionByMd5((string) $md5, $settingsToken !== '' ? $settingsToken : null);
+        $result = BakongKhqrService::checkTransactionByMd5($md5, $settingsToken !== '' ? $settingsToken : null);
 
         if ($result['paid']) {
             $txData = $result['data'] ?? [];
+            $verification = $this->verifyBakongTransaction($txData, $order, $this->bakongAccountId($settings));
+
+            if (! $verification['ok']) {
+                Log::warning('Bakong payment mismatch for order', [
+                    'order_id' => $order->id,
+                    'order_number' => $order->order_number,
+                    'reason' => $verification['message'],
+                    'transaction' => $txData,
+                ]);
+
+                return response()->json([
+                    'ok' => false,
+                    'paid' => false,
+                    'configured' => true,
+                    'message' => $verification['message'],
+                ], 422);
+            }
+
             $txRef = $txData['hash']
                 ?? $txData['externalRef']
                 ?? $txData['transactionId']
-                ?? ('KHQR-' . strtoupper(substr((string) $md5, 0, 8)));
+                ?? ('KHQR-'.strtoupper(substr($md5, 0, 8)));
 
             $order->update([
                 'payment_status' => 'paid',
@@ -320,16 +356,152 @@ class CheckoutController extends Controller
                 'ok' => true,
                 'paid' => true,
                 'transaction_ref' => $order->transaction_ref,
-                'redirect_url' => route('store.order.success', $order->id) . '?invoice=1',
+                'redirect_url' => route('store.order.success', $order->id).'?invoice=1',
             ]);
         }
 
         return response()->json([
             'ok' => $result['ok'],
             'paid' => false,
-            'configured' => !empty(config('services.bakong.token')) || !empty($settings['bakong_api_token']),
+            'code' => $result['code'] ?? null,
+            'configured' => ! empty(config('services.bakong.token')) || ! empty($settings['bakong_api_token']),
             'message' => $result['message'],
         ]);
+    }
+
+    /**
+     * Serve the order's real KHQR as a PNG generated on our own server.
+     */
+    public function khqrImage(Order $order): Response
+    {
+        $payload = $this->ensureKhqrForOrder($order);
+        $png = BakongKhqrService::renderQrPng($payload, 420);
+
+        return response($png, 200, [
+            'Content-Type' => 'image/png',
+            'Content-Disposition' => 'inline; filename="KHQR-'.$order->order_number.'.png"',
+            'Cache-Control' => 'public, max-age=3600',
+        ]);
+    }
+
+    /**
+     * Return (and persist) the single canonical KHQR payload for an order.
+     */
+    private function ensureKhqrForOrder(Order $order): string
+    {
+        $settings = StoreSettingService::all();
+        $bakongId = $this->bakongAccountId($settings);
+        $accountTlv = '00'.str_pad((string) strlen($bakongId), 2, '0', STR_PAD_LEFT).$bakongId;
+
+        $stored = (string) ($order->khqr_payload ?? '');
+        if ($stored !== '' && str_contains($stored, $accountTlv)) {
+            if (! $order->khqr_md5) {
+                $order->forceFill(['khqr_md5' => md5($stored)])->save();
+            }
+
+            return $stored;
+        }
+
+        $merchantName = $this->bakongMerchantName($settings, $bakongId);
+
+        $payload = BakongKhqrService::generateKhqr(
+            bakongId: $bakongId,
+            merchantName: $merchantName,
+            merchantCity: 'Phnom Penh',
+            amount: (float) $order->total_amount,
+            currency: 'USD',
+            billNumber: (string) $order->order_number,
+            accountInformation: $this->bakongAccountInformation($settings),
+            acquiringBank: $this->bakongAcquiringBank($settings)
+        );
+
+        $order->forceFill([
+            'khqr_payload' => $payload,
+            'khqr_md5' => md5($payload),
+            'khqr_generated_at' => now(),
+        ])->save();
+
+        return $payload;
+    }
+
+    private function bakongAccountId(array $settings): string
+    {
+        $fromSettings = trim((string) ($settings['bakong_account_id'] ?? ''));
+        if ($fromSettings !== '') {
+            return $fromSettings;
+        }
+
+        return (string) (config('services.bakong.account_id') ?: 'khqr@aclb');
+    }
+
+    private function bakongAccountInformation(array $settings): ?string
+    {
+        $value = trim((string) ($settings['bakong_account_information'] ?? ''));
+        if ($value === '') {
+            $value = trim((string) config('services.bakong.account_information'));
+        }
+
+        return $value !== '' ? $value : null;
+    }
+
+    private function bakongAcquiringBank(array $settings): ?string
+    {
+        $value = trim((string) ($settings['bakong_acquiring_bank'] ?? ''));
+        if ($value === '') {
+            $value = trim((string) config('services.bakong.acquiring_bank'));
+        }
+
+        return $value !== '' ? $value : null;
+    }
+
+    private function bakongMerchantName(array $settings, string $bakongId): string
+    {
+        $configured = trim((string) ($settings['bakong_merchant_name'] ?? ''));
+        if ($configured !== '') {
+            return $configured;
+        }
+
+        return strtoupper(str_replace('_', ' ', strtok($bakongId, '@') ?: 'NY NET'));
+    }
+
+    /**
+     * Confirm that the Bakong transaction really belongs to this order.
+     *
+     * @param  array<string, mixed>  $txData
+     * @return array{ok: bool, message: string}
+     */
+    private function verifyBakongTransaction(array $txData, Order $order, string $bakongAccountId): array
+    {
+        $amount = $txData['amount'] ?? $txData['transactionAmount'] ?? $txData['transaction_amount'] ?? null;
+        if ($amount === null || ! is_numeric($amount)) {
+            return ['ok' => false, 'message' => 'Bakong did not return a transaction amount; refusing to mark the order paid.'];
+        }
+
+        $paidAmount = (float) $amount;
+        $expectedAmount = (float) $order->total_amount;
+        if (abs($paidAmount - $expectedAmount) > 0.01) {
+            return [
+                'ok' => false,
+                'message' => 'Paid amount '.number_format($paidAmount, 2).' does not match order total '.number_format($expectedAmount, 2).'.',
+            ];
+        }
+
+        $currency = strtoupper(trim((string) ($txData['currency'] ?? $txData['currencyCode'] ?? $txData['currency_code'] ?? '')));
+        if ($currency !== '' && ! in_array($currency, ['USD', '840'], true)) {
+            return ['ok' => false, 'message' => "Unexpected payment currency ({$currency}); this order is priced in USD."];
+        }
+
+        $toAccount = $txData['toAccountId'] ?? $txData['to_account_id'] ?? $txData['receiverAccountId'] ?? $txData['receiver_account_id'] ?? null;
+        if (is_string($toAccount) && trim($toAccount) !== '' && strcasecmp(trim($toAccount), trim($bakongAccountId)) !== 0) {
+            return ['ok' => false, 'message' => 'Payment was sent to a different Bakong account.'];
+        }
+
+        $status = strtoupper(trim((string) ($txData['paymentStatus'] ?? $txData['status'] ?? '')));
+        if ($status !== '' && ! in_array($status, ['SUCCESS', 'SUCCEEDED', 'COMPLETED', 'PAID'], true)) {
+            return ['ok' => false, 'message' => "Bakong transaction status is {$status}, not a completed payment."];
+        }
+
+        return ['ok' => true, 'message' => 'Transaction verified.'];
     }
 
     private function resolveLocale(Request $request): string

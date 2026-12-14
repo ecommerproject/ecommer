@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\File;
 class StoreSettingService
 {
     private const CACHE_KEY = 'dara_market_settings';
+
     private const STORAGE_FILE = 'settings.json';
 
     /**
@@ -39,7 +40,11 @@ class StoreSettingService
             // Payment Gateways & KHQR
             'enable_aba' => true,
             'aba_merchant_id' => 'COLLECTION_TREND_KHQR',
-            'bakong_account_id' => 'ny_net@aclb',
+            'bakong_account_id' => config('services.bakong.account_id') ?: 'khqr@aclb',
+            'bakong_account_information' => config('services.bakong.account_information') ?: '',
+            'bakong_acquiring_bank' => config('services.bakong.acquiring_bank') ?: '',
+            'bakong_api_token' => '',
+            'bakong_merchant_name' => config('services.bakong.merchant_name') ?: 'NY NET',
             'aba_account_number' => '071 450 4547',
             'aba_account_name' => 'NY NET',
             'custom_khqr_image' => '',
@@ -115,13 +120,14 @@ class StoreSettingService
     public static function all(): array
     {
         return Cache::rememberForever(self::CACHE_KEY, function () {
-            $path = storage_path('app/' . self::STORAGE_FILE);
+            $path = storage_path('app/'.self::STORAGE_FILE);
             if (File::exists($path)) {
                 $decoded = json_decode(File::get($path), true);
                 if (is_array($decoded)) {
                     return array_merge(self::defaults(), $decoded);
                 }
             }
+
             return self::defaults();
         });
     }
@@ -132,6 +138,7 @@ class StoreSettingService
     public static function get(string $key, mixed $default = null): mixed
     {
         $all = self::all();
+
         return $all[$key] ?? $default;
     }
 
@@ -145,13 +152,13 @@ class StoreSettingService
 
         // Ensure storage directory exists
         $storageDir = storage_path('app');
-        if (!File::isDirectory($storageDir)) {
+        if (! File::isDirectory($storageDir)) {
             File::makeDirectory($storageDir, 0755, true);
         }
 
         // Write to physical JSON file for durability
         File::put(
-            storage_path('app/' . self::STORAGE_FILE),
+            storage_path('app/'.self::STORAGE_FILE),
             json_encode($merged, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
         );
 
@@ -169,7 +176,7 @@ class StoreSettingService
     {
         $defaults = self::defaults();
         File::put(
-            storage_path('app/' . self::STORAGE_FILE),
+            storage_path('app/'.self::STORAGE_FILE),
             json_encode($defaults, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
         );
         Cache::forget(self::CACHE_KEY);

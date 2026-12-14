@@ -20,8 +20,6 @@ class AdminCustomerController extends Controller
 {
     public function index(Request $request): View
     {
-        $this->ensureSampleCustomersExist();
-
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
             'tab' => ['nullable', 'string', 'in:all,buyers,vip,verified,new'],
@@ -299,17 +297,4 @@ class AdminCustomerController extends Controller
             fclose($handle);
         }, 200, $headers);
     }
-
-    private function ensureSampleCustomersExist(): void
-    {
-        if (app()->runningUnitTests()) {
-            return;
-        }
-
-        if (User::where('is_admin', false)->count() === 0) {
-            require_once database_path('seeders/RealStoreSeeder.php');
-            (new \Database\Seeders\RealStoreSeeder())->run();
-        }
-    }
 }
-

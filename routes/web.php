@@ -13,9 +13,9 @@ use App\Http\Controllers\Admin\AdminReportController;
 use App\Http\Controllers\Admin\AdminReviewController;
 use App\Http\Controllers\Admin\AdminSettingController;
 use App\Http\Controllers\Admin\AdminSubscriberController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\NewsletterSubscriptionController;
 use App\Http\Controllers\StoreController;
-use App\Http\Controllers\CheckoutController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use Illuminate\Support\Facades\Route;
 
@@ -103,6 +103,7 @@ Route::prefix('admin')->name('admin.')->middleware([EnsureUserIsAdmin::class])->
     Route::put('/settings/announcements', [AdminSettingController::class, 'updateAnnouncements'])->name('settings.announcements');
     Route::put('/settings/storefront', [AdminSettingController::class, 'updateStorefront'])->name('settings.storefront');
     Route::put('/settings/profile', [AdminSettingController::class, 'updateProfile'])->name('settings.profile');
+    Route::post('/settings/test-bakong', [AdminSettingController::class, 'testBakongConnection'])->name('settings.test-bakong');
     Route::post('/settings/reset', [AdminSettingController::class, 'resetDefaults'])->name('settings.reset');
 });
 Route::group([], function (): void {
@@ -129,6 +130,7 @@ Route::post('/api/ai-assistant', [StoreController::class, 'aiAssistant'])
 Route::get('/checkout', [CheckoutController::class, 'checkout'])->name('store.checkout');
 Route::post('/checkout', [CheckoutController::class, 'placeOrder'])->name('store.checkout.place');
 Route::get('/order-success/{order}', [CheckoutController::class, 'orderSuccess'])->name('store.order.success');
+Route::get('/order/{order}/khqr.png', [CheckoutController::class, 'khqrImage'])->name('store.order.qr');
 Route::post('/order/{order}/upload-receipt', [CheckoutController::class, 'uploadReceipt'])
     ->middleware('throttle:20,1')
     ->name('store.order.upload-receipt');
@@ -138,4 +140,3 @@ Route::post('/order/{order}/check-bakong-payment', [CheckoutController::class, '
 Route::post('/newsletter/subscribe', [NewsletterSubscriptionController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('newsletter.subscribe');
-

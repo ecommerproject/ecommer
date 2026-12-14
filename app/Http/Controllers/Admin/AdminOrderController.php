@@ -4,21 +4,20 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
-use App\Models\Product;
+use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminOrderController extends Controller
 {
     public function index(Request $request): View
     {
-        $this->ensureTableAndSeedSampleOrders();
-
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
             'status' => ['nullable', 'string', Rule::in(['all', 'pending', 'processing', 'shipped', 'delivered', 'cancelled'])],
@@ -93,33 +92,33 @@ class AdminOrderController extends Controller
             'items' => ['nullable', 'array'],
         ]);
 
-        $orderNumber = 'ORD-2026-' . str_pad((string) mt_rand(1050, 9999), 4, '0', STR_PAD_LEFT);
-        $email = !empty($validated['customer_email']) ? trim($validated['customer_email']) : ('shopper.' . preg_replace('/[^0-9]/', '', $validated['customer_phone']) . '@daramarket.com');
+        $orderNumber = 'ORD-2026-'.str_pad((string) mt_rand(1050, 9999), 4, '0', STR_PAD_LEFT);
+        $email = ! empty($validated['customer_email']) ? trim($validated['customer_email']) : ('shopper.'.preg_replace('/[^0-9]/', '', $validated['customer_phone']).'@daramarket.com');
 
         // Auto-link/create customer in users
-        $customerUser = \App\Models\User::where('email', $email)
+        $customerUser = User::where('email', $email)
             ->orWhere('phone', $validated['customer_phone'])
             ->first();
 
-        if (!$customerUser) {
-            \App\Models\User::create([
+        if (! $customerUser) {
+            User::create([
                 'name' => $validated['customer_name'],
                 'email' => $email,
                 'phone' => $validated['customer_phone'],
                 'address' => $validated['shipping_address'],
-                'password' => \Illuminate\Support\Facades\Hash::make(\Illuminate\Support\Str::random(12)),
+                'password' => Hash::make(Str::random(12)),
                 'is_admin' => false,
                 'email_verified_at' => now(),
             ]);
         }
 
-        $items = !empty($validated['items']) ? $validated['items'] : [
+        $items = ! empty($validated['items']) ? $validated['items'] : [
             [
                 'name' => 'Custom Order Item',
                 'price' => (float) $validated['total_amount'],
                 'quantity' => 1,
                 'image' => 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=100&auto=format&fit=crop&q=80',
-            ]
+            ],
         ];
 
         $order = Order::create([
@@ -172,13 +171,13 @@ class AdminOrderController extends Controller
         if ($request->expectsJson() || $request->ajax()) {
             return response()->json([
                 'success' => true,
-                'message' => "Order #{$order->order_number} status updated to ".ucfirst($order->order_status).".",
+                'message' => "Order #{$order->order_number} status updated to ".ucfirst($order->order_status).'.',
                 'order' => $order,
                 'stats' => $stats,
             ]);
         }
 
-        return back()->with('status', "Order #{$order->order_number} status updated to ".ucfirst($order->order_status).".");
+        return back()->with('status', "Order #{$order->order_number} status updated to ".ucfirst($order->order_status).'.');
     }
 
     public function bulkAction(Request $request)
@@ -195,7 +194,7 @@ class AdminOrderController extends Controller
             $msg = "{$count} orders deleted.";
         } else {
             Order::whereIn('id', $validated['ids'])->update(['order_status' => $validated['action']]);
-            $msg = "{$count} orders updated to ".ucfirst($validated['action']).".";
+            $msg = "{$count} orders updated to ".ucfirst($validated['action']).'.';
         }
 
         $allOrders = Order::all();
@@ -220,7 +219,7 @@ class AdminOrderController extends Controller
         return back()->with('status', $msg);
     }
 
-    public function exportCsv(): \Symfony\Component\HttpFoundation\StreamedResponse
+    public function exportCsv(): StreamedResponse
     {
         $headers = [
             'Content-Type' => 'text/csv; charset=UTF-8',
@@ -259,31 +258,5 @@ class AdminOrderController extends Controller
         $order->delete();
 
         return redirect()->route('admin.orders.index')->with('status', "Order #{$orderNumber} deleted successfully.");
-    }
-
-    private function ensureTableAndSeedSampleOrders(): void
-    {
-        if (! Schema::hasTable('orders')) {
-            Schema::create('orders', function (Blueprint $table): void {
-                $table->id();
-                $table->string('order_number')->unique();
-                $table->string('customer_name');
-                $table->string('customer_email');
-                $table->string('customer_phone')->nullable();
-                $table->text('shipping_address')->nullable();
-                $table->decimal('total_amount', 10, 2);
-                $table->string('payment_method')->default('aba_pay');
-                $table->string('payment_status')->default('paid');
-                $table->string('order_status')->default('processing');
-                $table->json('items')->nullable();
-                $table->text('notes')->nullable();
-                $table->timestamps();
-            });
-        }
-
-        if (Order::count() === 0) {
-            require_once database_path('seeders/RealStoreSeeder.php');
-            (new \Database\Seeders\RealStoreSeeder())->run();
-        }
     }
 }

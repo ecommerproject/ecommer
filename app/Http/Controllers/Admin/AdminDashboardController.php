@@ -16,54 +16,6 @@ class AdminDashboardController extends Controller
 {
     public function index(): View
     {
-        if (app()->isLocal() && ! app()->runningUnitTests()) {
-            $admin = \App\Models\User::firstOrCreate(
-                ['email' => 'collection-trend123@gmail.com'],
-                [
-                    'name' => 'Collection Trend',
-                    'password' => bcrypt('collection-trend123'),
-                    'is_admin' => true,
-                    'email_verified_at' => now(),
-                ]
-            );
-            $admin->forceFill(['is_admin' => true, 'name' => 'Collection Trend'])->save();
-
-            if (! auth()->check() || ! auth()->user()->is_admin || auth()->user()->name === 'Ny Net') {
-                auth()->login($admin);
-            }
-        }
-        /*
-            }
-        }
-            if (auth()->check()) {
-                if (! auth()->user()->is_admin) {
-                    auth()->user()->forceFill(['is_admin' => true])->save();
-                }
-            } else {
-                $admin = \App\Models\User::where('is_admin', true)->first();
-                if (! $admin) {
-                    $admin = \App\Models\User::first();
-                    if ($admin) {
-                        $admin->forceFill(['is_admin' => true])->save();
-                    } else {
-                        $admin = \App\Models\User::create([
-                            'name' => 'Dara Admin',
-                            'email' => 'admin@daramarket.com',
-                            'password' => bcrypt('password'),
-                            'is_admin' => true,
-                        ]);
-                    }
-                }
-                if ($admin) {
-                    auth()->login($admin);
-            }
-        }
-        /*
-                }
-            }
-        }
-
-        // */
         $isAdmin = auth()->user()?->is_admin ?? false;
         $productQuery = Product::query();
         $visibleProductQuery = Product::active();
@@ -106,7 +58,7 @@ class AdminDashboardController extends Controller
 
         $realOrdersCount = Order::count();
         $realRevenue = (float) Order::where('payment_status', 'paid')->sum('total_amount');
-        
+
         $totalOrders = $realOrdersCount;
         $totalRevenue = $realRevenue;
         $avgOrderValue = $totalOrders > 0 ? round($totalRevenue / $totalOrders, 2) : 0.00;
@@ -219,8 +171,8 @@ class AdminDashboardController extends Controller
         $percent = (float) $validated['discount_percent'];
         $scope = $validated['scope'];
         $badgeText = trim($validated['badge_text']);
-        $badgeColor = !empty($validated['badge_color']) ? trim($validated['badge_color']) : null;
-        $badgeStyle = !empty($validated['badge_style']) ? trim($validated['badge_style']) : 'solid';
+        $badgeColor = ! empty($validated['badge_color']) ? trim($validated['badge_color']) : null;
+        $badgeStyle = ! empty($validated['badge_style']) ? trim($validated['badge_style']) : 'solid';
         $bannerTitle = trim($validated['banner_title'] ?: '⚡ ប្រូម៉ូសិនពិសេស');
 
         $productQuery = Product::query();
@@ -238,7 +190,7 @@ class AdminDashboardController extends Controller
         $snapshots = $existingCampaign['snapshots'] ?? [];
 
         foreach ($products as $prod) {
-            if (!isset($snapshots[$prod->id])) {
+            if (! isset($snapshots[$prod->id])) {
                 $snapshots[$prod->id] = [
                     'price' => (float) $prod->price,
                     'old_price' => $prod->old_price !== null ? (float) $prod->old_price : null,
@@ -251,7 +203,9 @@ class AdminDashboardController extends Controller
             // Base price is previous old_price (if already discounted) or original price
             $basePrice = $snapshots[$prod->id]['old_price'] ?? $snapshots[$prod->id]['price'];
             $newPrice = round($basePrice * (1 - ($percent / 100)), 2);
-            if ($newPrice <= 0) $newPrice = 0.50;
+            if ($newPrice <= 0) {
+                $newPrice = 0.50;
+            }
 
             $prod->price = $newPrice;
             $prod->old_price = $basePrice;
@@ -301,7 +255,7 @@ class AdminDashboardController extends Controller
         $snapshots = $campaign['snapshots'] ?? [];
         $restoredCount = 0;
 
-        if (!empty($snapshots)) {
+        if (! empty($snapshots)) {
             foreach ($snapshots as $id => $data) {
                 $prod = Product::find($id);
                 if ($prod) {

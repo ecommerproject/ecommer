@@ -260,12 +260,21 @@
                             <span>{{ $locale === 'km' ? 'មើលវិក្កយបត្រផ្លូវការ (Official Invoice)' : 'View Official Invoice' }}</span>
                         </button>
                     </div>
-                @else
+                @elseif ($order->isKhqrPayment())
                 <div class="khqr-interactive-card" id="khqrPaymentCard">
                     <div class="khqr-header-strip">
                         <div class="khqr-branding">
-                            <span class="khqr-tag">KHQR</span>
-                            <span class="khqr-tag-sub">Bakong Accepted</span>
+                            <span class="khqr-logo-mark" aria-hidden="true">
+                                <svg viewBox="0 0 40 40" width="26" height="26">
+                                    <circle cx="20" cy="20" r="19" fill="#ffffff"/>
+                                    <path d="M20 6 L34 20 L20 34 L6 20 Z" fill="none" stroke="#e11d48" stroke-width="2"/>
+                                    <path d="M20 12 L28 20 L20 28 L12 20 Z" fill="#e11d48"/>
+                                </svg>
+                            </span>
+                            <div class="khqr-brand-text">
+                                <span class="khqr-tag">KHQR</span>
+                                <span class="khqr-tag-sub">Bakong Accepted · National QR Standard</span>
+                            </div>
                         </div>
                         <button type="button" class="btn-close-qr" onclick="closeQrCard()" aria-label="Close">
                             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -277,7 +286,12 @@
 
                     <div class="khqr-premium-bar">
                         <span class="premium-store">{{ $settings['store_name_en'] ?? 'Collection Trend' }} · ${{ number_format($order->total_amount, 2) }}</span>
-                        <span class="premium-pay-icon">💳</span>
+                        <span class="premium-pay-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                <line x1="1" y1="10" x2="23" y2="10"></line>
+                            </svg>
+                        </span>
                     </div>
 
                     <div class="khqr-body">
@@ -287,7 +301,7 @@
                             <span class="timer-text">{{ $locale === 'km' ? 'សុពលភាព QR៖' : 'QR Valid:' }} <strong id="khqrCountdown">15:00</strong></span>
                         </div>
 
-                        <div class="merchant-name-title">Collection Trend</div>
+                        <div class="merchant-name-title">{{ $settings['bakong_merchant_name'] ?? ($settings['store_name_en'] ?? 'Collection Trend') }}</div>
                         <div class="khqr-amount-display">${{ number_format($order->total_amount, 2) }}</div>
                         <div class="khqr-amount-khr">≈ {{ number_format($totalKhr) }} KHR (៛)</div>
                         <small class="currency-tag">{{ $locale === 'km' ? 'ស្កេនទូទាត់បានទាំងប្រាក់ដុល្លារ ($) និងប្រាក់រៀល (៛)' : 'Accepts both USD ($) and KHR (៛)' }}</small>
@@ -296,17 +310,10 @@
                         <div class="qr-code-box" onclick="openQrLightbox()" title="{{ $locale === 'km' ? 'ចុចដើម្បីពង្រីក QR ឱ្យធំ' : 'Click to enlarge QR Code' }}">
                             <img
                                 src="{{ $khqrImageUrl }}"
-                                alt="ABA KHQR Code"
+                                alt="KHQR Code"
                                 id="khqrActualImage"
                                 class="actual-qr-image"
                             >
-                            <div class="qr-center-logo">
-                                <svg viewBox="0 0 24 24" width="32" height="32" fill="#ffffff">
-                                    <circle cx="12" cy="12" r="10" fill="#e11d48"/>
-                                    <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" fill="#ffffff"/>
-                                    <path d="M8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0Z" fill="#ffffff"/>
-                                </svg>
-                            </div>
                             <span class="qr-zoom-hint">
                                 <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                                 {{ $locale === 'km' ? 'ពង្រីក' : 'Enlarge' }}
@@ -323,17 +330,17 @@
                             <div class="bank-row">
                                 <span class="bank-lbl">Bakong Account</span>
                                 <strong class="bank-val" id="bankAccNumberText">{{ $bakongAccountDisplay }}</strong>
-                                <button type="button" class="btn-copy-acc" onclick="copyBankAccountNumber()" title="{{ $locale === 'km' ? '?????' : 'Copy' }}">
+                                <button type="button" class="btn-copy-acc" onclick="copyBankAccountNumber()" title="{{ $locale === 'km' ? 'ចម្លង' : 'Copy' }}">
                                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    <span id="copyAccLabel">{{ $locale === 'km' ? '?????' : 'Copy' }}</span>
+                                    <span id="copyAccLabel">{{ $locale === 'km' ? 'ចម្លង' : 'Copy' }}</span>
                                 </button>
                             </div>
                             <div class="bank-row">
-                                <span class="bank-lbl">{{ $locale === 'km' ? '?????????? (Name):' : 'Name:' }}</span>
+                                <span class="bank-lbl">{{ $locale === 'km' ? 'ឈ្មោះគណនី (Name):' : 'Name:' }}</span>
                                 <span class="bank-val font-semibold">{{ $accountNameDisplay }}</span>
                             </div>
                             <div class="bank-row">
-                                <span class="bank-lbl">{{ $locale === 'km' ? '???/Ref:' : 'Phone/Ref:' }}</span>
+                                <span class="bank-lbl">{{ $locale === 'km' ? 'លេខទូរស័ព្ទ (Phone/Ref):' : 'Phone/Ref:' }}</span>
                                 <span class="bank-val">{{ $accountNumberDisplay }}</span>
                             </div>
                         </div>
@@ -352,9 +359,14 @@
 
                         <div class="payment-status-pill {{ $order->payment_status === 'paid' ? 'is-paid' : 'is-pending' }}" id="paymentStatusBadge">
                             @if($order->payment_status === 'paid')
-                                <span class="chk">✓</span> {{ $locale === 'km' ? 'ការទូទាត់ត្រូវបានបញ្ជាក់ជោគជ័យ' : 'Payment Confirmed' }}
+                                <svg class="chk-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:3px;"><polyline points="20 6 9 17 4 12"></polyline></svg> {{ $locale === 'km' ? 'ការទូទាត់ត្រូវបានបញ្ជាក់ជោគជ័យ' : 'Payment Confirmed' }}
                             @else
-                                <span class="wait">⏳</span> <span id="bakongPollText">{{ $locale === 'km' ? 'កំពុងរង់ចាំការស្កេន KHQR (ផ្ទៀងផ្ទាត់ស្វ័យប្រវត្តិ...)' : 'Waiting for KHQR scan (Auto-verifying...)' }}</span>
+                                <span class="wait" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                </span> <span id="bakongPollText">{{ $locale === 'km' ? 'កំពុងរង់ចាំការស្កេន KHQR (ផ្ទៀងផ្ទាត់ស្វ័យប្រវត្តិ...)' : 'Waiting for KHQR scan (Auto-verifying...)' }}</span>
                             @endif
                         </div>
 
@@ -378,7 +390,9 @@
                     @if(!empty($order->payment_proof))
                         <div class="receipt-success-view">
                             <div class="receipt-approved-alert">
-                                <span>✓</span>
+                                <span aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                </span>
                                 <div>
                                     <strong>{{ $locale === 'km' ? 'បានទទួលបង្កាន់ដៃបង់ប្រាក់រួចរាល់!' : 'Payment Receipt Submitted!' }}</strong>
                                     <p>{{ $locale === 'km' ? 'ក្រុមការងារកំពុងត្រួតពិនិត្យ និងរៀបចំទំនិញដឹកជញ្ជូនជូនអ្នក។' : 'Our team is preparing your package for fast delivery.' }}</p>
@@ -451,6 +465,29 @@
                         </form>
                     @endif
                 </div>
+                @else
+                <div class="success-card paid-summary-card">
+                    <div class="paid-summary-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#f59e0b" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <h3>{{ $locale === 'km' ? 'ការបង់ប្រាក់ពេលទទួលទំនិញ (COD)' : 'Cash on Delivery' }}</h3>
+                    <p>{{ $locale === 'km' ? 'អ្នកនឹងបង់ប្រាក់ដល់អ្នកដឹកជញ្ជូននៅពេលទទួលបានទំនិញ។ មិនចាំបាច់ផ្ទេរប្រាក់ឥឡូវទេ។' : 'You will pay the courier when your order arrives. No online transfer is needed right now.' }}</p>
+
+                    <div class="paid-summary-details">
+                        <div class="detail-row">
+                            <span class="detail-label">{{ $locale === 'km' ? 'ទឹកប្រាក់ត្រូវបង់៖' : 'Amount Due:' }}</span>
+                            <strong class="detail-val">${{ number_format($order->total_amount, 2) }}</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">{{ $locale === 'km' ? 'វិធីសាស្ត្រទូទាត់៖' : 'Method:' }}</span>
+                            <span class="detail-val">{{ $order->payment_method }}</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-primary-action" style="margin-top: 16px;" onclick="openInvoicePreviewModal()">
+                        <span>{{ $locale === 'km' ? 'មើលវិក្កយបត្រផ្លូវការ (Official Invoice)' : 'View Official Invoice' }}</span>
+                    </button>
+                </div>
                 @endif
             </div>
         </div>
@@ -460,30 +497,29 @@
 <!-- ========================================================
      QR LIGHTBOX MODAL (ENLARGED QR CODE)
      ======================================================== -->
+@if($order->isKhqrPayment() && !$isPaid)
 <div id="qrLightboxModal" class="qr-lightbox-backdrop" onclick="closeQrLightbox(event)">
     <div class="qr-lightbox-box">
         <div class="qr-lightbox-header">
             <div class="lightbox-title-wrap">
-                <span class="lightbox-khqr-tag">KHQR</span>
-                <span class="lightbox-bank-pill">ACLEDA</span>
+                <span class="lightbox-khqr-logo" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" width="18" height="18">
+                        <circle cx="20" cy="20" r="19" fill="#ffffff"/>
+                        <path d="M20 6 L34 20 L20 34 L6 20 Z" fill="none" stroke="#e11d48" stroke-width="2"/>
+                        <path d="M20 12 L28 20 L20 28 L12 20 Z" fill="#e11d48"/>
+                    </svg>
+                </span>
                 <strong>{{ $settings['store_name_en'] ?? 'Collection Trend' }} · ${{ number_format($order->total_amount, 2) }}</strong>
             </div>
             <button type="button" class="lightbox-close-btn" onclick="closeQrLightbox()">✕</button>
         </div>
         <div class="qr-lightbox-body">
             <div class="lightbox-account-info">
-                <div class="lightbox-acc-name">{{ $settings['store_name_en'] ?? 'Collection Trend' }}</div>
-                <div class="lightbox-acc-number">071 450 4547</div>
+                <div class="lightbox-acc-name">{{ $settings['bakong_merchant_name'] ?? ($settings['store_name_en'] ?? 'Collection Trend') }}</div>
+                <div class="lightbox-acc-number">{{ $settings['bakong_account_id'] ?? (config('services.bakong.account_id') ?: 'ny_net@aclb') }}</div>
             </div>
             <div class="qr-lightbox-zoom-wrap">
                 <img src="{{ $khqrImageUrl }}" alt="KHQR Large" class="qr-lightbox-img">
-                <div class="qr-lightbox-center-badge">
-                    <svg viewBox="0 0 24 24" width="26" height="26" fill="#ffffff">
-                        <circle cx="12" cy="12" r="10" fill="#e11d48"/>
-                        <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" fill="#ffffff"/>
-                        <path d="M8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0Z" fill="#ffffff"/>
-                    </svg>
-                </div>
             </div>
             <div class="qr-lightbox-amount-row">
                 <span class="lightbox-usd">${{ number_format($order->total_amount, 2) }}</span>
@@ -491,12 +527,25 @@
             </div>
             <div class="lightbox-phone-row">
                 <span class="lightbox-phone-item">
-                    <span class="lightbox-phone-icon">🇰🇭</span>
+                    <span class="lightbox-phone-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <line x1="6" y1="9" x2="6" y2="9.01"></line>
+                            <line x1="18" y1="15" x2="18" y2="15.01"></line>
+                        </svg>
+                    </span>
                     <span class="lightbox-phone-label">៛</span>
                     <span class="lightbox-phone-number">071 **** 547</span>
                 </span>
                 <span class="lightbox-phone-item">
-                    <span class="lightbox-phone-icon">💵</span>
+                    <span class="lightbox-phone-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                            <circle cx="12" cy="12" r="2.5"></circle>
+                            <path d="M6 12h.01M18 12h.01"></path>
+                        </svg>
+                    </span>
                     <span class="lightbox-phone-label">$</span>
                     <span class="lightbox-phone-number">071 **** 547</span>
                 </span>
@@ -506,12 +555,18 @@
             </p>
             <div class="lightbox-actions">
                 <a href="{{ $khqrImageUrl }}" download="KHQR_{{ $order->order_number }}.png" class="btn-lightbox-download">
-                    📥 {{ $locale === 'km' ? 'ទាញយករូបភាព QR' : 'Save QR Image' }}
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:5px;">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    {{ $locale === 'km' ? 'ទាញយករូបភាព QR' : 'Save QR Image' }}
                 </a>
             </div>
         </div>
     </div>
 </div>
+@endif
 
 <!-- ==========================================================
      INVOICE PREVIEW MODAL (ON SCREEN INTERACTION)
@@ -520,7 +575,14 @@
     <div class="invoice-preview-dialog">
         <div class="invoice-preview-topbar">
             <div class="preview-topbar-title">
-                <span class="preview-doc-icon">📄</span>
+                <span class="preview-doc-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                </span>
                 <div class="preview-title-wrap">
                     <strong>{{ $locale === 'km' ? 'គំរូវិក្កយបត្រផ្លូវការ' : 'Official Commercial Invoice' }}</strong>
                     <span class="preview-ord-tag">#{{ $order->order_number }}</span>
@@ -561,7 +623,9 @@
 
 <!-- Interactive Toast Element -->
 <div id="successToast" class="success-interactive-toast" style="display:none;">
-    <span class="toast-icon">✓</span>
+    <span class="toast-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </span>
     <span class="toast-message" id="toastMessage">បានចម្លងជោគជ័យ!</span>
 </div>
 
@@ -1232,8 +1296,19 @@
 }
 .khqr-branding {
     display: flex;
-    align-items: baseline;
-    gap: 8px;
+    align-items: center;
+    gap: 9px;
+}
+.khqr-logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.15));
+}
+.khqr-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
 }
 .khqr-tag {
     font-size: 20px;
@@ -1241,9 +1316,10 @@
     letter-spacing: 0.08em;
 }
 .khqr-tag-sub {
-    font-size: 11.5px;
+    font-size: 10.5px;
     opacity: 0.95;
     font-weight: 500;
+    margin-top: 2px;
 }
 .aba-pill-logo {
     background: #ffffff;
@@ -1907,14 +1983,26 @@
     align-items: center;
     justify-content: space-between;
 }
-.lightbox-khqr-tag {
-    background: #ffffff;
-    color: #e11d48;
-    font-weight: 900;
-    font-size: 12px;
-    padding: 2px 7px;
-    border-radius: 4px;
-    margin-right: 8px;
+.lightbox-title-wrap {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 0;
+}
+.lightbox-title-wrap strong {
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.lightbox-khqr-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 9px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.15));
 }
 .lightbox-close-btn {
     background: rgba(255, 255, 255, 0.2);
@@ -3116,15 +3204,19 @@ async function submitPaymentReceipt(e) {
             if (uploadCard) {
                 uploadCard.innerHTML = `
                     <div class="card-head-row">
-                        <span class="card-icon">🧾</span>
+                        <span class="card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                        </span>
                         <h3 class="card-sec-title">{{ $locale === 'km' ? 'បង្កាន់ដៃបង់ប្រាក់ (Payment Receipt)' : 'Payment Receipt' }}</h3>
                     </div>
                     <div class="receipt-success-view">
                         <div class="receipt-approved-alert">
-                            <span>✓</span>
+                            <span aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
                             <div>
-                                <strong>{{ $locale === 'km' ? 'បានទទួលបង្កាន់ដៃបង់ប្រាក់រួចរាល់!' : 'Payment Receipt Submitted!' }}</strong>
-                                <p>{{ $locale === 'km' ? 'ក្រុមការងារកំពុងត្រួតពិនិត្យ និងរៀបចំទំនិញដឹកជញ្ជូនជូនអ្នក។' : 'Our team is preparing your package for fast delivery.' }}</p>
+                                <strong>{{ $locale === 'km' ? 'បានទទួលបង្កាន់ដៃបង់ប្រាក់រួចរាល់!' : 'Receipt Submitted!' }}</strong>
+                                <p>{{ $locale === 'km' ? 'ក្រុមការងារកំពុងផ្ទៀងផ្ទាត់ការទូទាត់របស់អ្នក។ ស្ថានភាពនឹងប្តូរទៅជា “បានបង់” បន្ទាប់ពីការផ្ទៀងផ្ទាត់។' : 'Our team is verifying your payment. The status will change to Paid once confirmed.' }}</p>
                             </div>
                         </div>
                         <div class="receipt-preview-wrap">
@@ -3141,22 +3233,18 @@ async function submitPaymentReceipt(e) {
             const khqrCard = document.getElementById('khqrPaymentCard');
             if (khqrCard) khqrCard.style.display = 'none';
 
-            // Update badge in KHQR card
+            // Keep the payment badge in a pending state until it is verified.
             const badge = document.getElementById('paymentStatusBadge');
             if (badge) {
-                badge.className = 'payment-status-pill is-paid';
-                badge.innerHTML = `<span class="chk">✓</span> {{ $locale === 'km' ? 'ការទូទាត់ត្រូវបានបញ្ជាក់ជោគជ័យ' : 'Payment Confirmed' }}`;
+                badge.className = 'payment-status-pill is-pending';
+                badge.innerHTML = `{{ $locale === 'km' ? 'រង់ចាំផ្ទៀងផ្ទាត់ការទូទាត់' : 'Awaiting Payment Verification' }}`;
             }
 
-            // Update Stepper
+            // Keep the stepper on "Payment" until verification completes.
             const stepPayment = document.getElementById('stepperPaymentStatus');
-            if (stepPayment) stepPayment.textContent = "{{ $locale === 'km' ? 'រួចរាល់' : 'Paid' }}";
+            if (stepPayment) stepPayment.textContent = "{{ $locale === 'km' ? 'រង់ចាំផ្ទៀងផ្ទាត់' : 'Verifying' }}";
 
-            showCustomToast('បង្កាន់ដៃបង់ប្រាក់ត្រូវបានបញ្ជូនដោយជោគជ័យ!');
-
-            setTimeout(() => {
-                window.location.href = window.location.pathname + '?invoice=1';
-            }, 600);
+            showCustomToast(data.message || 'បង្កាន់ដៃបង់ប្រាក់ត្រូវបានបញ្ជូនដោយជោគជ័យ!');
         } else {
             alert(data.message || 'មានបញ្ហាក្នុងការផ្ញើបង្កាន់ដៃ សូមព្យាយាមម្តងទៀត។');
             btn.disabled = false;
@@ -3310,7 +3398,7 @@ async function checkBakongPaymentNow(isManual = false) {
                 'Accept': 'application/json',
                 'X-CSRF-TOKEN': '{{ csrf_token() }}'
             },
-            body: JSON.stringify({ md5: '{{ $khqrMd5 ?? "" }}' })
+            body: JSON.stringify({})
         });
         const data = await res.json();
 

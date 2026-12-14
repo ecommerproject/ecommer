@@ -563,8 +563,23 @@
                             <div class="gateway-subconfig-box" style="margin-top: -10px; margin-bottom: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
                                 <div class="admin-form-group">
                                     <label class="admin-form-label" for="bakong_account_id">Bakong Account ID / Phone</label>
-                                    <input type="text" id="bakong_account_id" name="bakong_account_id" class="admin-form-input modern-input" value="{{ old('bakong_account_id', $settings['bakong_account_id'] ?? 'dara_market@abaa') }}" placeholder="e.g. 0714504547@abaa ឬ username@abaa">
-                                    <span class="field-hint">Bakong Account សម្រាប់បង្កើត EMV KHQR Code ស្កេនបង់លុយពិតប្រាកដ។</span>
+                                    <input type="text" id="bakong_account_id" name="bakong_account_id" class="admin-form-input modern-input" value="{{ old('bakong_account_id', $settings['bakong_account_id'] ?? (config('services.bakong.account_id') ?: 'khqr@aclb')) }}" placeholder="e.g. khqr@aclb ឬ 0714504547@aclb">
+                                    <span class="field-hint">Bakong Account ID ពិតរបស់ហាង (username@bankcode)។</span>
+                                </div>
+                                <div class="admin-form-group">
+                                    <label class="admin-form-label" for="bakong_merchant_name">Bakong Merchant Name (ឈ្មោះគណនី)</label>
+                                    <input type="text" id="bakong_merchant_name" name="bakong_merchant_name" class="admin-form-input modern-input" value="{{ old('bakong_merchant_name', $settings['bakong_merchant_name'] ?? (config('services.bakong.merchant_name') ?: 'NY NET')) }}" placeholder="NY NET">
+                                    <span class="field-hint">ត្រូវដូចឈ្មោះគណនី Bakong (ត្រូវតែត្រូវគ្នាទើប Bakong ទទួលស្គាល់)។</span>
+                                </div>
+                                <div class="admin-form-group">
+                                    <label class="admin-form-label" for="bakong_account_information">Account Information (លេខទូរស័ព្ទ/គណនីបន្ថែម)</label>
+                                    <input type="text" id="bakong_account_information" name="bakong_account_information" class="admin-form-input modern-input" value="{{ old('bakong_account_information', $settings['bakong_account_information'] ?? (config('services.bakong.account_information') ?: '')) }}" placeholder="e.g. 0714504547">
+                                    <span class="field-hint">Tag 29-01។ បញ្ចូលលេខទូរស័ព្ទ ឬ Account Information ដែលភ្ជាប់នឹង Bakong Account។</span>
+                                </div>
+                                <div class="admin-form-group">
+                                    <label class="admin-form-label" for="bakong_acquiring_bank">Acquiring Bank (ឈ្មោះធនាគារ)</label>
+                                    <input type="text" id="bakong_acquiring_bank" name="bakong_acquiring_bank" class="admin-form-input modern-input" value="{{ old('bakong_acquiring_bank', $settings['bakong_acquiring_bank'] ?? (config('services.bakong.acquiring_bank') ?: '')) }}" placeholder="e.g. ACLEDA">
+                                    <span class="field-hint">Tag 29-02។ ទុកទទេក៏បាន ប៉ុន្តែបើ Bakong Account ភ្ជាប់ជាមួយធនាគារ សូមបញ្ចូលឈ្មោះធនាគារ។</span>
                                 </div>
                                 <div class="admin-form-group" style="grid-column: 1 / -1;">
                                     <label class="admin-form-label" for="bakong_api_token">Bakong API Token (NBC Open API)</label>
@@ -573,6 +588,11 @@
                                         <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('bakong_api_token', this)" title="បង្ហាញ/លាក់">👁️</button>
                                     </div>
                                     <span class="field-hint">ប្រើសម្រាប់កំណត់ប្រើ Bakong Open API ក្នុងការពិនិត្យស្នីក្រោយ KHQR។ ប្រើក្រោយពី .env បើមិនមាន។</span>
+                                    <button type="button" class="admin-secondary-button" style="margin-top: 8px;" onclick="testBakongConnection()">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                        <span id="testBakongBtnText">Test Bakong Connection</span>
+                                    </button>
+                                    <div id="testBakongResult" style="margin-top: 8px; font-size: 12px; display: none;"></div>
                                 </div>
                                 <div class="admin-form-group">
                                     <label class="admin-form-label" for="aba_merchant_id">Merchant / Shop Display Name</label>
@@ -590,15 +610,15 @@
                                     <span class="field-hint">ឈ្មោះម្ចាស់គណនីធនាគារ (Account Holder)។</span>
                                 </div>
                                 <div class="admin-form-group" style="grid-column: 1 / -1;">
-                                    <label class="admin-form-label" for="custom_khqr_image">Custom Official Standee QR Image (រូប QR ផ្លូវការរបស់ហាង បើមាន)</label>
+                                    <label class="admin-form-label" for="custom_khqr_image">Custom Official Standee QR Image (រូប QR តាំងបង្ហាញបន្ថែម)</label>
                                     <input type="file" id="custom_khqr_image" name="custom_khqr_image" class="admin-form-input modern-input" accept="image/*">
                                     @if(!empty($settings['custom_khqr_image']))
                                         <div style="margin-top: 6px; display: flex; align-items: center; gap: 10px;">
                                             <img src="{{ $settings['custom_khqr_image'] }}" alt="Current QR" style="width: 50px; height: 50px; object-fit: contain; border: 1px solid #cbd5e1; border-radius: 6px;">
-                                            <span style="font-size: 12px; color: #16a34a; font-weight: 600;">✓ រូប QR ផ្លូវការត្រូវបានរក្សាទុក</span>
+                                            <span style="font-size: 12px; color: #16a34a; font-weight: 600;">✓ រូប QR ត្រូវបានរក្សាទុក</span>
                                         </div>
                                     @endif
-                                    <span class="field-hint">អ្នកអាច Upload រូប KHQR ផ្លូវការរបស់ហាងដែលទាញយកពី ABA ឬធនាគារផ្ទាល់បាន។</span>
+                                    <span class="field-hint">សម្រាប់បង្ហាញបន្ថែមប៉ុណ្ណោះ។ ប្រព័ន្ធបង្កើត KHQR ថ្មីតាមចំនួនទឹកប្រាក់ និងលេខកុម្ម៉ង់ជារៀងរាល់ការទូទាត់ ដើម្បីផ្ទៀងផ្ទាត់ជាមួយ Bakong។</span>
                                 </div>
                             </div>
 
@@ -1368,6 +1388,39 @@ function togglePasswordVisibility(fieldId, btn) {
     } else {
         field.type = 'password';
         btn.textContent = '👁️';
+    }
+}
+
+async function testBakongConnection() {
+    const btn = document.getElementById('testBakongBtnText');
+    const result = document.getElementById('testBakongResult');
+    const tokenField = document.getElementById('bakong_api_token');
+
+    if (!result) return;
+    if (btn) btn.textContent = 'Testing...';
+    result.style.display = 'block';
+    result.style.color = '#64748b';
+    result.textContent = 'កំពុងភ្ជាប់ទៅ Bakong API...';
+
+    try {
+        const response = await fetch('{{ route("admin.settings.test-bakong") }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Accept': 'application/json',
+            },
+            body: JSON.stringify({ token: tokenField ? tokenField.value : '' }),
+        });
+        const data = await response.json();
+        result.style.color = data.valid ? '#16a34a' : '#dc2626';
+        result.innerHTML = (data.valid ? '✅ ' : '❌ ') + (data.message || 'Unknown result')
+            + (data.token_source ? ' <small style="color:#94a3b8">(' + data.token_source + ')</small>' : '');
+    } catch (e) {
+        result.style.color = '#dc2626';
+        result.textContent = '❌ Connection failed: ' + e.message;
+    } finally {
+        if (btn) btn.textContent = 'Test Bakong Connection';
     }
 }
 
