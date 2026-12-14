@@ -189,8 +189,12 @@ class BakongKhqrService
         $dimension = $targetModules * $scale;
 
         // Pre-fill every row with white, then paint dark modules.
+        // Each scanline is one filter byte (0 = None) followed by RGB triples.
         $whiteRow = "\x00".str_repeat("\xFF\xFF\xFF", $dimension);
         $rows = array_fill(0, $dimension, $whiteRow);
+
+        // Horizontal run of $scale black pixels: 3 bytes per pixel.
+        $blackRun = str_repeat("\x00\x00\x00", $scale);
 
         for ($moduleY = 0; $moduleY < $moduleCount; $moduleY++) {
             for ($moduleX = 0; $moduleX < $moduleCount; $moduleX++) {
@@ -200,12 +204,10 @@ class BakongKhqrService
 
                 $pixelX = ($moduleX + $margin) * $scale;
                 $pixelY = ($moduleY + $margin) * $scale;
-                $blackRun = str_repeat("\x00\x00\x00", $scale);
-                $run = str_repeat($blackRun, $scale);
 
                 for ($offset = 0; $offset < $scale; $offset++) {
                     $rowIndex = $pixelY + $offset;
-                    $rows[$rowIndex] = substr_replace($rows[$rowIndex], $run, 1 + ($pixelX * 3), $scale * 3);
+                    $rows[$rowIndex] = substr_replace($rows[$rowIndex], $blackRun, 1 + ($pixelX * 3), $scale * 3);
                 }
             }
         }

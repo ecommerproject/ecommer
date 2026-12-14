@@ -82,4 +82,47 @@ class BakongKhqrTest extends TestCase
         $this->assertStringContainsString('IDAT', $png);
         $this->assertGreaterThan(500, strlen($png));
     }
+
+    /**
+     * Regression: an earlier renderer replaced a module's run with too many
+     * bytes, so every following scanline shifted and the PNG became undecodable
+     * (scanners saw a blurred/corrupt code). Every scanline must be exactly one
+     * filter byte plus width * 3 RGB bytes.
+     */
+    public function test_rendered_png_has_intact_scanlines(): void
+    {
+        $png = BakongKhqrService::renderQrPng(self::OFFICIAL_PAYLOAD, 420);
+
+        $offset = 8;
+        $width = $height = 0;
+        $idat = '';
+
+        while ($offset < strlen($png)) {
+            $length = unpack('N', substr($png, $offset, 4))[1];
+            $type = substr($png, $offset + 4, 4);
+            $data = substr($png, $offset + 8, $length);
+            $offset += 12 + $length;
+
+            if ($type === 'IHDR') {
+                $width = unpack('N', substr($data, 0, 4))[1];
+                $height = unpack('N', substr($data, 4, 4))[1];
+            } elseif ($type === 'IDAT') {
+                $idat .= $data;
+            } elseif ($type === 'IEND') {
+                break;
+            }
+        }
+
+        $this->assertGreaterThan(0, $width);
+        $this->assertGreaterThan(0, $height);
+
+        $raw = gzuncompress($idat);
+        $rowBytes = 1 + ($width * 3);
+
+        $this->assertSame($height * $rowBytes, strlen($raw), 'PNG scanline data is the wrong size.');
+
+        for ($row = 0; $row < $height; $row++) {
+            $this->assertSame("\x00", $raw[$row * $rowBytes], "Row {$row} has an unexpected filter byte.");
+        }
+    }
 }

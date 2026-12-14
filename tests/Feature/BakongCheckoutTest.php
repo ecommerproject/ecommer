@@ -54,6 +54,13 @@ class BakongCheckoutTest extends TestCase
         $response->assertOk();
         $this->assertSame('image/png', $response->headers->get('content-type'));
         $this->assertStringStartsWith("\x89PNG\r\n\x1a\n", $response->getContent());
+
+        // The served PNG must be structurally decodable, not just a valid header.
+        [$width, $height, $idat] = $this->readPngChunks($response->getContent());
+        $raw = gzuncompress($idat);
+
+        $this->assertGreaterThan(100, $width);
+        $this->assertSame($height * (1 + $width * 3), strlen($raw));
     }
 
     public function test_payment_check_always_uses_the_server_stored_md5(): void
@@ -202,6 +209,34 @@ class BakongCheckoutTest extends TestCase
             ->assertDontSee(route('store.order.qr', $codOrder), false)
             ->assertDontSee('Upload Payment Slip')
             ->assertSee('Cash on Delivery');
+    }
+
+    /**
+     * @return array{0: int, 1: int, 2: string}
+     */
+    private function readPngChunks(string $png): array
+    {
+        $offset = 8;
+        $width = $height = 0;
+        $idat = '';
+
+        while ($offset < strlen($png)) {
+            $length = unpack('N', substr($png, $offset, 4))[1];
+            $type = substr($png, $offset + 4, 4);
+            $data = substr($png, $offset + 8, $length);
+            $offset += 12 + $length;
+
+            if ($type === 'IHDR') {
+                $width = unpack('N', substr($data, 0, 4))[1];
+                $height = unpack('N', substr($data, 4, 4))[1];
+            } elseif ($type === 'IDAT') {
+                $idat .= $data;
+            } elseif ($type === 'IEND') {
+                break;
+            }
+        }
+
+        return [$width, $height, $idat];
     }
 
     private function makeKhqrOrder(string $paymentMethod = 'Bakong KHQR'): Order

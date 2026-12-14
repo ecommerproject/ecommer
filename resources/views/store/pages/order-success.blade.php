@@ -314,10 +314,6 @@
                                 id="khqrActualImage"
                                 class="actual-qr-image"
                             >
-                            <span class="qr-zoom-hint">
-                                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                                {{ $locale === 'km' ? 'ពង្រីក' : 'Enlarge' }}
-                            </span>
                         </div>
 
                         <!-- Bank & Account Detail Strip -->
@@ -1388,8 +1384,8 @@
 /* QR Code Box */
 .qr-code-box {
     position: relative;
-    width: 210px;
-    height: 210px;
+    width: 240px;
+    height: 240px;
     margin: 0 auto 16px auto;
     border: 2.5px solid #10291f;
     border-radius: 16px;
@@ -1428,25 +1424,6 @@
     justify-content: center;
     border: 2.5px solid #ffffff;
     box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-}
-.qr-zoom-hint {
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    background: rgba(16, 41, 31, 0.85);
-    color: #ffffff;
-    font-size: 10.5px;
-    padding: 2px 6px;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    opacity: 0.85;
-    pointer-events: none;
-}
-.qr-code-box:hover .qr-zoom-hint {
-    opacity: 1;
-    background: #10291f;
 }
 
 /* Merchant Bank Box */
