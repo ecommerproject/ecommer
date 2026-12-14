@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -74,6 +75,75 @@ class AdminOrderController extends Controller
     {
         return view('admin.orders.show', [
             'order' => $order,
+        ]);
+    }
+
+    /**
+     * Return JSON details for the clicked order and all previous orders by the same customer.
+     */
+    public function customerHistory(Order $order): JsonResponse
+    {
+        $normalizedPhone = preg_replace('/\D+/', '', (string) ($order->customer_phone ?? ''));
+        $email = strtolower(trim((string) ($order->customer_email ?? '')));
+        $name = trim((string) ($order->customer_name ?? ''));
+
+        $candidates = Order::query()
+            ->orderByDesc('id')
+            ->get()
+            ->filter(function (Order $candidate) use ($order, $normalizedPhone, $email, $name): bool {
+                if ($candidate->id === $order->id) {
+                    return true;
+                }
+
+                $candPhone = preg_replace('/\D+/', '', (string) ($candidate->customer_phone ?? ''));
+                if ($normalizedPhone !== '' && $candPhone !== '' && $normalizedPhone === $candPhone) {
+                    return true;
+                }
+
+                $candEmail = strtolower(trim((string) ($candidate->customer_email ?? '')));
+                if ($email !== '' && $candEmail !== '' && $email === $candEmail) {
+                    return true;
+                }
+
+                return $normalizedPhone === '' && $email === '' && $name !== '' && strcasecmp(trim((string) $candidate->customer_name), $name) === 0;
+            })
+            ->values();
+
+        $serializeOrder = static fn (Order $o): array => [
+            'id' => $o->id,
+            'order_number' => $o->order_number,
+            'date' => $o->created_at?->format('d M Y, h:i A') ?? '',
+            'total_amount' => round((float) $o->total_amount, 2),
+            'payment_method' => $o->payment_method,
+            'payment_status' => $o->payment_status,
+            'order_status' => $o->order_status,
+            'shipping_address' => $o->shipping_address,
+            'items' => is_array($o->items) ? array_values($o->items) : [],
+            'view_url' => route('admin.orders.show', $o->id),
+        ];
+
+        $previousOrders = $candidates
+            ->reject(static fn (Order $o): bool => $o->id === $order->id)
+            ->map($serializeOrder)
+            ->values();
+
+        $paidOrders = $candidates->where('payment_status', 'paid');
+
+        return response()->json([
+            'customer' => [
+                'name' => $order->customer_name,
+                'phone' => $order->customer_phone,
+                'email' => $order->customer_email,
+                'address' => $order->shipping_address,
+            ],
+            'summary' => [
+                'total_orders' => $candidates->count(),
+                'paid_orders' => $paidOrders->count(),
+                'total_spent' => round((float) $paidOrders->sum('total_amount'), 2),
+                'all_orders_sum' => round((float) $candidates->sum('total_amount'), 2),
+            ],
+            'current_order' => $serializeOrder($order),
+            'previous_orders' => $previousOrders,
         ]);
     }
 

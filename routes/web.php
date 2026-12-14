@@ -72,6 +72,7 @@ Route::prefix('admin')->name('admin.')->middleware([EnsureUserIsAdmin::class])->
     Route::get('/orders-export', [AdminOrderController::class, 'exportCsv'])->name('orders.export');
     Route::post('/orders/bulk-action', [AdminOrderController::class, 'bulkAction'])->name('orders.bulk');
     Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
+    Route::get('/orders/{order}/customer-history', [AdminOrderController::class, 'customerHistory'])->name('orders.customer-history');
     Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
     Route::delete('/orders/{order}', [AdminOrderController::class, 'destroy'])->name('orders.destroy');
     Route::get('/subscribers', [AdminSubscriberController::class, 'index'])->name('subscribers.index');

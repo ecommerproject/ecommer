@@ -173,15 +173,18 @@
                                 </a>
                             </td>
                             <td>
-                                <div class="customer-cell">
+                                <button type="button" class="customer-cell customer-cell-btn" onclick="openCustomerHistoryModal({{ $order->id }})" title="ចុចដើម្បីមើលប្រវត្តិទិញទំនិញរបស់ {{ $order->customer_name }}">
                                     <span class="customer-avatar" style="background: {{ ['#245943', '#1e3a8a', '#d97706', '#9333ea', '#059669'][$order->id % 5] }};">
                                         {{ strtoupper(substr($order->customer_name, 0, 1)) }}
                                     </span>
                                     <div class="customer-text">
-                                        <strong class="cust-name">{{ $order->customer_name }}</strong>
+                                        <strong class="cust-name">
+                                            {{ $order->customer_name }}
+                                            <span class="cust-history-hint" aria-hidden="true">↗</span>
+                                        </strong>
                                         <small class="cust-contact">{{ $order->customer_phone ?? $order->customer_email }}</small>
                                     </div>
-                                </div>
+                                </button>
                             </td>
                             <td>
                                 <div class="order-items-preview">
@@ -722,7 +725,169 @@ async function submitAdminCreateOrder(e) {
         btn.textContent = 'Create Order';
     }
 }
+
+// 8. Customer Purchase History Drawer
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, function (ch) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+    });
+}
+
+function renderHistoryItems(items) {
+    if (!Array.isArray(items) || items.length === 0) {
+        return '<div class="ch-empty-items">No item details recorded</div>';
+    }
+    const fallbackSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'><rect width='36' height='36' rx='8' fill='%23edf5ed'/><text x='18' y='23' font-size='15' text-anchor='middle'>🛍️</text></svg>";
+    return items.map(it => {
+        const qty = Number(it.quantity || 1);
+        const price = Number(it.price || 0);
+        const lineTotal = price * qty;
+        const imgSrc = it.image ? escapeHtml(it.image) : fallbackSvg;
+        return `
+            <div class="ch-item-row">
+                <img src="${imgSrc}" alt="" class="ch-item-thumb" onerror="this.onerror=null;this.src='${fallbackSvg}';">
+                <div class="ch-item-info">
+                    <div class="ch-item-name">${escapeHtml(it.name || 'Product')}</div>
+                    <div class="ch-item-meta">$${price.toFixed(2)} × ${qty}</div>
+                </div>
+                <div class="ch-item-total">$${lineTotal.toFixed(2)}</div>
+            </div>
+        `;
+    }).join('');
+}
+
+function renderStatusPill(status) {
+    const s = String(status || 'pending').toLowerCase();
+    const cls = s === 'paid' || s === 'delivered' ? 'is-green' : (s === 'cancelled' || s === 'failed' ? 'is-red' : 'is-amber');
+    return `<span class="ch-badge ${cls}">${escapeHtml(s.toUpperCase())}</span>`;
+}
+
+async function openCustomerHistoryModal(orderId) {
+    const modal = document.getElementById('customerHistoryModal');
+    const body = document.getElementById('chDrawerBody');
+    if (!modal || !body) return;
+
+    document.getElementById('chCustomerName').textContent = 'Loading...';
+    document.getElementById('chCustomerContact').textContent = '';
+    document.getElementById('chAvatar').textContent = '…';
+    body.innerHTML = '<div class="ch-loading">កំពុងទាញយកប្រវត្តិការទិញទំនិញ...</div>';
+    modal.style.display = 'flex';
+
+    try {
+        const url = `{{ url('/admin/orders') }}/${orderId}/customer-history`;
+        const res = await fetch(url, { headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' } });
+        if (!res.ok) throw new Error('Failed to load');
+        const data = await res.json();
+
+        const cust = data.customer || {};
+        const summary = data.summary || {};
+        const current = data.current_order || {};
+        const prev = Array.isArray(data.previous_orders) ? data.previous_orders : [];
+
+        const initial = (cust.name || 'C').trim().charAt(0).toUpperCase();
+        document.getElementById('chAvatar').textContent = initial;
+        document.getElementById('chCustomerName').textContent = cust.name || 'Customer';
+        const contacts = [cust.phone, cust.email].filter(Boolean).join(' • ');
+        document.getElementById('chCustomerContact').textContent = contacts || 'No contact info';
+
+        const prevHtml = prev.length === 0
+            ? '<div class="ch-empty-prev">មិនទាន់មានប្រវត្តិទិញពីមុនទេ (First-time order)</div>'
+            : prev.map(ord => `
+                <div class="ch-order-card is-prev">
+                    <div class="ch-order-head">
+                        <div>
+                            <a href="${escapeHtml(ord.view_url)}" class="ch-order-num">#${escapeHtml(ord.order_number)}</a>
+                            <div class="ch-order-date">${escapeHtml(ord.date)}</div>
+                        </div>
+                        <div class="ch-order-right">
+                            <strong>$${Number(ord.total_amount || 0).toFixed(2)}</strong>
+                            <div class="ch-badges-row">
+                                ${renderStatusPill(ord.payment_status)}
+                                ${renderStatusPill(ord.order_status)}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ch-items-list">${renderHistoryItems(ord.items)}</div>
+                </div>
+            `).join('');
+
+        body.innerHTML = `
+            <div class="ch-kpi-grid">
+                <div class="ch-kpi-box">
+                    <span class="ch-kpi-lbl">ការកុម្ម៉ង់សរុប (Orders)</span>
+                    <strong class="ch-kpi-val">${Number(summary.total_orders || 0)}</strong>
+                </div>
+                <div class="ch-kpi-box">
+                    <span class="ch-kpi-lbl">បានបង់រួច (Paid)</span>
+                    <strong class="ch-kpi-val is-green">${Number(summary.paid_orders || 0)}</strong>
+                </div>
+                <div class="ch-kpi-box">
+                    <span class="ch-kpi-lbl">ចំណាយសរុប (Paid Spent)</span>
+                    <strong class="ch-kpi-val">$${Number(summary.total_spent || 0).toFixed(2)}</strong>
+                </div>
+            </div>
+
+            <div class="ch-section-title">
+                <span>ទំនិញដែលទិញលើកនេះ (Current Order)</span>
+                <a href="${escapeHtml(current.view_url || '#')}" class="ch-full-link">មើលវិក្កយបត្រពេញ →</a>
+            </div>
+            <div class="ch-order-card is-current">
+                <div class="ch-order-head">
+                    <div>
+                        <span class="ch-order-num">#${escapeHtml(current.order_number || '')}</span>
+                        <div class="ch-order-date">${escapeHtml(current.date || '')} • ${escapeHtml(current.payment_method || '')}</div>
+                    </div>
+                    <div class="ch-order-right">
+                        <strong>$${Number(current.total_amount || 0).toFixed(2)}</strong>
+                        <div class="ch-badges-row">
+                            ${renderStatusPill(current.payment_status)}
+                            ${renderStatusPill(current.order_status)}
+                        </div>
+                    </div>
+                </div>
+                ${current.shipping_address ? `<div class="ch-address-line">📍 ${escapeHtml(current.shipping_address)}</div>` : ''}
+                <div class="ch-items-list">${renderHistoryItems(current.items)}</div>
+            </div>
+
+            <div class="ch-section-title" style="margin-top: 20px;">
+                <span>ប្រវត្តិទិញពីមុន (Previous Orders: ${prev.length})</span>
+            </div>
+            <div class="ch-prev-list">${prevHtml}</div>
+        `;
+    } catch (err) {
+        console.error(err);
+        body.innerHTML = '<div class="ch-empty-prev">មិនអាចទាញយកទិន្នន័យបានទេ សូមព្យាយាមម្ដងទៀត។</div>';
+    }
+}
+
+function closeCustomerHistoryModal() {
+    const modal = document.getElementById('customerHistoryModal');
+    if (modal) modal.style.display = 'none';
+}
+
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+        closeCustomerHistoryModal();
+    }
+});
 </script>
+
+<!-- Customer Purchase History Drawer -->
+<div id="customerHistoryModal" class="ch-modal-backdrop" style="display: none;" onclick="if (event.target === this) closeCustomerHistoryModal()">
+    <div class="ch-drawer" role="dialog" aria-modal="true" aria-labelledby="chCustomerName">
+        <div class="ch-drawer-header">
+            <div class="ch-cust-head">
+                <span class="ch-avatar" id="chAvatar">C</span>
+                <div>
+                    <h3 id="chCustomerName">Customer</h3>
+                    <div id="chCustomerContact" class="ch-cust-sub"></div>
+                </div>
+            </div>
+            <button type="button" class="ch-close-btn" onclick="closeCustomerHistoryModal()" aria-label="Close">✕</button>
+        </div>
+        <div class="ch-drawer-body" id="chDrawerBody"></div>
+    </div>
+</div>
 
 <!-- Create Order Modal -->
 <div id="createOrderModal" class="modal-backdrop" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
@@ -853,6 +1018,295 @@ async function submitAdminCreateOrder(e) {
 }
 #ordersTable tbody tr:hover {
     background: #fafcfb !important;
+}
+.customer-cell-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 6px 10px 6px 6px;
+    margin: -6px -10px -6px -6px;
+    width: calc(100% + 16px);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+.customer-cell-btn:hover {
+    background: #f0f7f3;
+    border-color: #cfe3d7;
+}
+.customer-cell-btn .cust-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #0f172a;
+}
+.customer-cell-btn:hover .cust-name {
+    color: #173e2c;
+}
+.cust-history-hint {
+    font-size: 11px;
+    color: #245943;
+    opacity: 0;
+    transform: translateX(-2px);
+    transition: all 0.15s ease;
+}
+.customer-cell-btn:hover .cust-history-hint {
+    opacity: 1;
+    transform: translateX(0);
+}
+.ch-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+    z-index: 10000;
+    justify-content: flex-end;
+}
+.ch-drawer {
+    width: 520px;
+    max-width: 100%;
+    height: 100%;
+    background: #f8faf9;
+    box-shadow: -12px 0 40px rgba(15, 23, 42, 0.18);
+    display: flex;
+    flex-direction: column;
+    animation: chSlideIn 0.2s ease-out;
+}
+@keyframes chSlideIn {
+    from { transform: translateX(28px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+.ch-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 22px;
+    background: linear-gradient(135deg, #10291f 0%, #1d4a37 100%);
+    color: #ffffff;
+}
+.ch-cust-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.ch-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    color: #ffffff;
+}
+.ch-drawer-header h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+}
+.ch-cust-sub {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 2px;
+}
+.ch-close-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border: none;
+    color: #ffffff;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.ch-close-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+.ch-drawer-body {
+    padding: 20px 22px;
+    overflow-y: auto;
+    flex: 1;
+}
+.ch-loading,
+.ch-empty-prev {
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+}
+.ch-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+}
+.ch-kpi-box {
+    background: #ffffff;
+    border: 1px solid #e2ebe4;
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+.ch-kpi-lbl {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+.ch-kpi-val {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+}
+.ch-kpi-val.is-green {
+    color: #15803d;
+}
+.ch-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #334155;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+}
+.ch-full-link {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1d4a37;
+    text-decoration: none;
+    text-transform: none;
+    letter-spacing: 0;
+}
+.ch-full-link:hover {
+    text-decoration: underline;
+}
+.ch-order-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+.ch-order-card.is-current {
+    border-color: #245943;
+    box-shadow: 0 6px 18px rgba(36, 89, 67, 0.09);
+}
+.ch-prev-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.ch-order-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+}
+.ch-order-num {
+    font-family: ui-monospace, monospace;
+    font-weight: 800;
+    font-size: 13.5px;
+    color: #173e2c;
+    text-decoration: none;
+}
+.ch-order-date {
+    font-size: 11.5px;
+    color: #64748b;
+    margin-top: 2px;
+}
+.ch-order-right {
+    text-align: right;
+}
+.ch-order-right strong {
+    font-size: 15px;
+    color: #0f172a;
+}
+.ch-badges-row {
+    display: flex;
+    gap: 5px;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+.ch-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+.ch-badge.is-green {
+    background: #dcfce7;
+    color: #166534;
+}
+.ch-badge.is-amber {
+    background: #fef3c7;
+    color: #92400e;
+}
+.ch-badge.is-red {
+    background: #fee2e2;
+    color: #991b1b;
+}
+.ch-address-line {
+    font-size: 12px;
+    color: #475569;
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin-top: 10px;
+}
+.ch-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+.ch-item-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    background: #f8faf9;
+}
+.ch-item-thumb {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+.ch-item-info {
+    flex: 1;
+    min-width: 0;
+}
+.ch-item-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.ch-item-meta {
+    font-size: 11.5px;
+    color: #64748b;
+}
+.ch-item-total {
+    font-size: 13px;
+    font-weight: 800;
+    color: #173e2c;
 }
 </style>
 @endsection
