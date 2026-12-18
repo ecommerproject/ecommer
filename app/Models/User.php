@@ -23,7 +23,6 @@ class User extends Authenticatable
         'email',
         'phone',
         'address',
-        'google_id',
         'avatar',
         'password',
         'is_admin',

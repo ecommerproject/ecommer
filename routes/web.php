@@ -25,12 +25,6 @@ Route::middleware('guest')->group(function (): void {
     Route::post('/login', [AccountController::class, 'login'])->middleware('throttle:5,1')->name('login.store');
     Route::get('/register', [AccountController::class, 'registerForm'])->name('register');
     Route::post('/register', [AccountController::class, 'register'])->middleware('throttle:5,1')->name('register.store');
-    Route::get('/auth/google/redirect', [AccountController::class, 'redirectToGoogle'])
-        ->middleware('throttle:10,1')
-        ->name('google.redirect');
-    Route::get('/auth/google/callback', [AccountController::class, 'handleGoogleCallback'])
-        ->middleware('throttle:10,1')
-        ->name('google.callback');
     Route::post('/demo-login', [AccountController::class, 'demoLogin'])
         ->middleware('throttle:10,1')
         ->name('demo.login');

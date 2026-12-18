@@ -3310,9 +3310,10 @@ async function checkBakongPaymentNow(isManual = false) {
 
     const btn = document.getElementById('btnCheckBakongNow');
     const pollText = document.getElementById('bakongPollText');
+    let data = null;
     if (isManual && btn) {
         btn.disabled = true;
-        btn.textContent = '{{ $locale === "km" ? "កំពុងពិនិត្យ..." : "Checking..." }}';
+        btn.textContent = '{{ $locale === "km" ? "????????????..." : "Checking..." }}';
     }
 
     try {
@@ -3325,14 +3326,14 @@ async function checkBakongPaymentNow(isManual = false) {
             },
             body: JSON.stringify({})
         });
-        const data = await res.json();
+        try { data = await res.json(); } catch (_) { data = {}; }
 
-        if (data.paid) {
+        if (data && data.paid) {
             if (window._bakongPollTimer) clearInterval(window._bakongPollTimer);
             if (typeof triggerConfetti === 'function') triggerConfetti();
-            if (pollText) pollText.textContent = '{{ $locale === "km" ? "ការទូទាត់ត្រូវបានបញ្ជាក់ជោគជ័យ!" : "Payment Confirmed!" }}';
+            if (pollText) pollText.textContent = '{{ $locale === "km" ? "??????????????????????????????!" : "Payment Confirmed!" }}';
             if (typeof showCustomToast === 'function') {
-                showCustomToast('{{ $locale === "km" ? "ការទូទាត់តាម Bakong KHQR បានជោគជ័យ!" : "Bakong KHQR Payment Confirmed!" }}');
+                showCustomToast('{{ $locale === "km" ? "???????????? Bakong KHQR ?????????!" : "Bakong KHQR Payment Confirmed!" }}');
             }
             setTimeout(() => {
                 window.location.href = data.redirect_url || (window.location.pathname + '?invoice=1');
@@ -3348,28 +3349,21 @@ async function checkBakongPaymentNow(isManual = false) {
         }
 
         if (isManual && typeof showCustomToast === 'function') {
-            const fallback = '{{ $locale === "km" ? "មិនទាន់ឃើញការទូទាត់នៅឡើយទេ សូមស្កេន KHQR រួចព្យាយាមម្តងទៀត។" : "Payment not received yet. Please scan KHQR and try again." }}';
+            const fallback = '{{ $locale === "km" ? "?????????????????????????? ???????? KHQR ??????????????????" : "Payment not received yet. Please scan KHQR and try again." }}';
             const msg = (data && data.configured === false)
-                ? '{{ $locale === "km" ? "សូមកំណត់ BAKONG_API_TOKEN ក្នុង .env ជាមុនសិន!" : "Please set BAKONG_API_TOKEN in .env first." }}'
+                ? '{{ $locale === "km" ? "???????? BAKONG_API_TOKEN ????? .env ? Admin Settings ????????!" : "Please set BAKONG_API_TOKEN in .env/Admin Settings first." }}'
                 : ((data && data.message) ? data.message : fallback);
             showCustomToast(msg);
         }
     } catch (err) {
-        if (data && (data.code === 17 || data.code === 6 || data.code === 10)) {
-            if (window._bakongPollTimer) clearInterval(window._bakongPollTimer);
-            if (pollText && data.message) {
-                pollText.textContent = data.message;
-            }
-        }
-
         if (isManual && typeof showCustomToast === 'function') {
-            showCustomToast('{{ $locale === "km" ? "មានបញ្ហាក្នុងការតភ្ជាប់ទៅ Bakong API។" : "Could not connect to Bakong API." }}');
+            showCustomToast('{{ $locale === "km" ? "????????????????????????? Bakong API?" : "Could not connect to Bakong API." }}');
         }
     } finally {
         _bakongChecking = false;
         if (isManual && btn) {
             btn.disabled = false;
-            btn.innerHTML = '<span>{{ $locale === "km" ? "ពិនិត្យការទូទាត់ឥឡូវនេះ (Verify KHQR)" : "Verify Payment Now" }}</span>';
+            btn.innerHTML = '<span>{{ $locale === "km" ? "??????????????????????? (Verify KHQR)" : "Verify Payment Now" }}</span>';
         }
     }
 }

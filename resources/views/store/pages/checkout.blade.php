@@ -1194,7 +1194,7 @@ async function submitCheckoutOrder(e) {
     e.preventDefault();
 
     if (!currentCartItems || currentCartItems.length === 0) {
-        alert('សូមជ្រើសរើសទំនិញចូលកន្ត្រកជាមុនសិន! (Please add items to cart first)');
+        alert('????????????????????????????????????! (Please add items to cart first)');
         return;
     }
 
@@ -1214,9 +1214,15 @@ async function submitCheckoutOrder(e) {
         delivery_method: currentDeliveryMethod,
         province: form.province ? form.province.value : '',
         street_address: form.street_address ? form.street_address.value.trim() : '',
-        payment_method: form.payment_method.value,
-        notes: form.notes.value.trim(),
+        payment_method: form.payment_method ? form.payment_method.value : 'aba_pay',
+        notes: form.notes ? form.notes.value.trim() : '',
         items: currentCartItems,
+    };
+
+    const resetBtn = () => {
+        submitBtn.disabled = false;
+        btnText.style.display = 'inline-flex';
+        btnSpinner.style.display = 'none';
     };
 
     try {
@@ -1231,7 +1237,22 @@ async function submitCheckoutOrder(e) {
             body: JSON.stringify(formData)
         });
 
-        const data = await response.json();
+        let data = {};
+        try {
+            data = await response.json();
+        } catch (_) {
+            data = {};
+        }
+
+        if (response.status === 401 && data.redirect) {
+            window.location.href = data.redirect;
+            return;
+        }
+        if (response.status === 419) {
+            alert('Session expired. Please refresh the page and try again.');
+            window.location.reload();
+            return;
+        }
 
         if (response.ok && data.success) {
             // Clear shopping cart
@@ -1246,18 +1267,20 @@ async function submitCheckoutOrder(e) {
                 ? data.redirect_url + (data.redirect_url.includes('?') ? '&' : '?') + 'invoice=1'
                 : data.redirect_url;
             window.location.href = targetUrl;
-        } else {
-            alert(data.message || 'មានបញ្ហាក្នុងការកុម្ម៉ង់ សូមព្យាយាមម្តងទៀត។ (Failed to place order)');
-            submitBtn.disabled = false;
-            btnText.style.display = 'inline-flex';
-            btnSpinner.style.display = 'none';
+            return;
         }
+
+        let message = data.message || '???????????????????????? ????????????????? (Failed to place order)';
+        if (data.errors && typeof data.errors === 'object') {
+            const first = Object.values(data.errors).flat().find(Boolean);
+            if (first) message = first;
+        }
+        alert(message);
+        resetBtn();
     } catch (err) {
         console.error('Order submission error:', err);
-        alert('មានបញ្ហាបច្ចេកទេស សូមព្យាយាមម្តងទៀត! (Network error, please try again)');
-        submitBtn.disabled = false;
-        btnText.style.display = 'inline-flex';
-        btnSpinner.style.display = 'none';
+        alert('?????????????? ?????????????????! (Network error, please try again)');
+        resetBtn();
     }
 }
 </script>

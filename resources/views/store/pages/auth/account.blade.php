@@ -46,6 +46,7 @@
                     <div class="hero-user-details">
                         <div class="hero-title-row">
                             <h1 class="hero-user-name">{{ $user->name }}</h1>
+                            <p class="hero-welcome-text">{{ $translations['account']['welcome'] ?? ($locale === 'km' ? 'សូមស្វាគមន៍មកកាន់គណនីរបស់អ្នក' : 'Welcome to your account') }}</p>
                             @if($user->is_admin)
                                 <span class="hero-role-pill role-admin" style="display: inline-flex; align-items: center; gap: 5px;">
                                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
@@ -694,6 +695,14 @@
     color: #10291f;
     letter-spacing: -0.3px;
     line-height: 1.25;
+}
+
+.hero-welcome-text {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #5d7366;
+    line-height: 1.4;
 }
 
 .hero-role-pill {

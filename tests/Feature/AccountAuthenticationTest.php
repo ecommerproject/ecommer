@@ -5,8 +5,6 @@ namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
-use Laravel\Socialite\Facades\Socialite;
-use Laravel\Socialite\Two\User as SocialiteUser;
 use Tests\TestCase;
 
 class AccountAuthenticationTest extends TestCase
@@ -22,12 +20,12 @@ class AccountAuthenticationTest extends TestCase
         $this->get(route('login'))
             ->assertOk()
             ->assertSee('ចូលគណនីរបស់អ្នក')
-            ->assertSee('បន្តជាមួយ Google');
+            ->assertDontSee('បន្តជាមួយ Google');
 
         $this->get(route('register'))
             ->assertOk()
             ->assertSee('បង្កើតគណនីរបស់អ្នក')
-            ->assertSee('បន្តជាមួយ Google');
+            ->assertDontSee('បន្តជាមួយ Google');
     }
 
     public function test_signed_in_user_account_link_opens_their_account(): void
@@ -106,74 +104,5 @@ class AccountAuthenticationTest extends TestCase
 
         $this->get(route('account.show'))
             ->assertRedirect(route('login'));
-    }
-
-    public function test_google_redirect_requires_oauth_configuration(): void
-    {
-        config([
-            'services.google.client_id' => null,
-            'services.google.client_secret' => null,
-        ]);
-
-        $this->get(route('google.redirect'))
-            ->assertRedirect(route('login'));
-
-        $this->get(route('login'))
-            ->assertOk()
-            ->assertSee('មិនទាន់បានកំណត់ Google Sign-In ទេ។');
-    }
-
-    public function test_verified_google_user_can_register_and_sign_in(): void
-    {
-        config([
-            'services.google.client_id' => 'test-client',
-            'services.google.client_secret' => 'test-secret',
-            'services.google.redirect' => route('google.callback'),
-        ]);
-
-        $googleUser = new SocialiteUser;
-        $googleUser->id = 'google-user-123';
-        $googleUser->name = 'Google Shopper';
-        $googleUser->email = 'google@example.com';
-        $googleUser->setRaw(['verified_email' => true]);
-
-        $provider = \Mockery::mock();
-        $provider->shouldReceive('user')->once()->andReturn($googleUser);
-        Socialite::shouldReceive('driver')->once()->with('google')->andReturn($provider);
-
-        $this->get(route('google.callback', ['code' => 'oauth-code', 'state' => 'oauth-state']))
-            ->assertRedirect(route('account.show'));
-
-        $this->assertAuthenticated();
-        $this->assertDatabaseHas('users', [
-            'google_id' => 'google-user-123',
-            'email' => 'google@example.com',
-        ]);
-        $this->assertNotNull(User::where('email', 'google@example.com')->value('email_verified_at'));
-    }
-
-    public function test_google_sign_in_rejects_unverified_email(): void
-    {
-        config([
-            'services.google.client_id' => 'test-client',
-            'services.google.client_secret' => 'test-secret',
-            'services.google.redirect' => route('google.callback'),
-        ]);
-
-        $googleUser = new SocialiteUser;
-        $googleUser->id = 'google-user-unverified';
-        $googleUser->name = 'Unverified Shopper';
-        $googleUser->email = 'unverified@example.com';
-        $googleUser->setRaw(['verified_email' => false]);
-
-        $provider = \Mockery::mock();
-        $provider->shouldReceive('user')->once()->andReturn($googleUser);
-        Socialite::shouldReceive('driver')->once()->with('google')->andReturn($provider);
-
-        $this->get(route('google.callback', ['code' => 'oauth-code', 'state' => 'oauth-state']))
-            ->assertRedirect(route('login'));
-
-        $this->assertGuest();
-        $this->assertDatabaseMissing('users', ['email' => 'unverified@example.com']);
     }
 }
