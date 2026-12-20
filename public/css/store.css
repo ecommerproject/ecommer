@@ -3169,7 +3169,7 @@ button { color: inherit; }
     top: 0;
     right: 0;
     bottom: 0;
-    width: 58%;
+    width: 56%;
     overflow: hidden;
 }
 
@@ -3178,8 +3178,8 @@ button { color: inherit; }
     height: 100%;
     object-fit: cover;
     object-position: center 25%;
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 12%, black 36%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 12%, black 36%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 20%, black 46%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 20%, black 46%);
     transition: transform 6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -3187,18 +3187,18 @@ button { color: inherit; }
     transform: scale(1.04);
 }
 
-/* Slide 2: Smart Tech / Audio - Sized down gracefully with breathing space */
+/* Slide 2: Smart Tech / Audio - Calm Sage Canvas matching App Palette */
 .hero-slide[data-slide="1"] {
-    background: linear-gradient(90deg, transparent 0%, rgba(254, 203, 0, 0.08) 25%, rgba(254, 203, 0, 0.45) 50%, #fecb00 78%);
+    background: linear-gradient(125deg, #F7F8F5 0%, #EDF5ED 100%);
 }
 
 .hero-slide[data-slide="1"] .hero-main-img {
     object-position: 80% center;
     transform: scale(0.74);
     transform-origin: 78% 46%;
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 15%, black 35%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 15%, black 35%);
-    filter: drop-shadow(-10px 14px 22px rgba(184, 134, 11, 0.28));
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 18%, black 42%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 18%, black 42%);
+    filter: drop-shadow(-10px 14px 22px rgba(16, 41, 31, 0.16));
 }
 
 .hero-slide[data-slide="1"].active .hero-main-img {
@@ -3244,16 +3244,11 @@ button { color: inherit; }
     flex-shrink: 0;
 }
 
-.badge-icon-box.gold {
-    background: linear-gradient(135deg, #fef5e0 0%, #fae4b2 100%);
-    color: #b8862d;
-    border: 1px solid rgba(216, 169, 98, 0.4);
-}
-
+.badge-icon-box.gold,
 .badge-icon-box.blue {
-    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-    color: #0284c7;
-    border: 1px solid rgba(56, 189, 248, 0.4);
+    background: #EDF5ED;
+    color: #173E2C;
+    border: 1px solid #D2E3D5;
 }
 
 .badge-text-box strong {
@@ -12411,6 +12406,169 @@ body { font-size: 15px; }
 
 .admin-pill-badge {
     display: none !important;
+}
+
+/* ========================================================
+   SHOP BY CATEGORY SIDEBAR POLISH
+   ======================================================== */
+.category-sidebar {
+    padding: 18px 16px !important;
+    border-radius: 18px !important;
+    border: 1px solid #e4ebe6 !important;
+    box-shadow: 0 6px 24px -10px rgba(16, 41, 31, 0.06) !important;
+}
+.category-sidebar .sidebar-header-row {
+    margin-bottom: 12px !important;
+}
+.category-links-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+}
+.category-links-list .category-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    padding: 10px 14px !important;
+    border-radius: 11px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: #2c3f35 !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    transition: all 0.18s ease !important;
+}
+.cat-chevron {
+    color: #9ca69e;
+    opacity: 0.45;
+    flex-shrink: 0;
+    transition: all 0.18s ease;
+}
+.category-links-list .category-link:hover {
+    background: #edf5ed !important;
+    color: #10291f !important;
+    transform: translateX(2px);
+}
+.category-links-list .category-link:hover .cat-chevron {
+    opacity: 1;
+    color: #173e2c;
+    transform: translateX(2px);
+}
+.category-links-list .category-link.selected {
+    background: linear-gradient(135deg, #173e2c 0%, #245943 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px -4px rgba(23, 62, 44, 0.35) !important;
+    transform: none;
+}
+.category-links-list .category-link.selected .cat-chevron {
+    opacity: 0.9;
+    color: #ffffff;
+}
+
+/* ========================================================
+   HEADER SEARCH BAR & CUSTOM CATEGORY DROPDOWN POLISH
+   ======================================================== */
+.search-box {
+    overflow: visible !important;
+    border-radius: 999px !important;
+    border: 1.5px solid #dce5de !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(16, 41, 31, 0.04) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+.search-box:focus-within {
+    border-color: #245943 !important;
+    box-shadow: 0 0 0 3.5px rgba(36, 89, 67, 0.12) !important;
+}
+.search-category-select {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    border-radius: 999px 0 0 999px !important;
+    background: #f4f7f5 !important;
+    border-right: 1px solid #e2ebe4 !important;
+}
+.search-cat-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    padding: 0 14px 0 18px;
+    border: none;
+    border-radius: 999px 0 0 999px;
+    background: transparent;
+    color: #10291f;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+}
+.search-cat-trigger:hover {
+    background: #edf5ed;
+}
+.search-cat-trigger .search-cat-chevron {
+    position: static !important;
+    transform: none !important;
+    color: #64748b;
+    transition: transform 0.18s ease;
+}
+.search-cat-trigger.is-open .search-cat-chevron {
+    transform: rotate(180deg) !important;
+    color: #173e2c;
+}
+.search-cat-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 210px;
+    background: #ffffff;
+    border: 1px solid #e2ebe4;
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 16px 38px -8px rgba(16, 41, 31, 0.18);
+    z-index: 999;
+}
+.search-cat-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #2c3f35;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.search-cat-option:hover {
+    background: #edf5ed;
+    color: #10291f;
+}
+.search-cat-option .opt-check {
+    opacity: 0;
+    color: #173e2c;
+}
+.search-cat-option.is-active {
+    background: #edf5ed;
+    color: #173e2c;
+    font-weight: 700;
+}
+.search-cat-option.is-active .opt-check {
+    opacity: 1;
+}
+.search-submit-btn {
+    border-radius: 0 999px 999px 0 !important;
+    background: #173e2c !important;
+}
+.search-submit-btn:hover {
+    background: #245943 !important;
 }
 
 

@@ -45,7 +45,10 @@ class CheckoutController extends Controller
                 if ($request->filled('size')) {
                     $optionDesc[] = $request->input('size');
                 }
-                $name = $product->name.(! empty($optionDesc) ? ' ('.implode(', ', $optionDesc).')' : '');
+                $baseName = $locale === 'km'
+                    ? ($product->name_km ?: $product->name_en ?: $product->name ?? 'Product')
+                    : ($product->name_en ?: $product->name_km ?: $product->name ?? 'Product');
+                $name = $baseName.(! empty($optionDesc) ? ' ('.implode(', ', $optionDesc).')' : '');
 
                 $directItem = [
                     'id' => (string) $product->id,
@@ -85,7 +88,7 @@ class CheckoutController extends Controller
             'customer_email' => ['nullable', 'email', 'max:100'],
             'delivery_method' => ['nullable', 'string', 'in:delivery,pickup'],
             'province' => ['required_unless:delivery_method,pickup', 'nullable', 'string', 'max:100'],
-            'street_address' => ['required_unless:delivery_method,pickup', 'nullable', 'string', 'min:3', 'max:255'],
+            'street_address' => ['required_unless:delivery_method,pickup', 'nullable', 'string', 'min:3', 'max:500'],
             'payment_method' => ['required', 'string', 'in:aba_pay,bakong,cod'],
             'notes' => ['nullable', 'string', 'max:500'],
             'items' => ['required', 'array', 'min:1'],
@@ -129,9 +132,14 @@ class CheckoutController extends Controller
             $storeAddress = trim((string) ($settings['store_address'] ?? 'Phnom Penh, Cambodia'));
             $fullAddress = 'មកយកផ្ទាល់នៅហាង (Store Pickup) — '.$storeAddress;
         } else {
-            $province = (string) ($validated['province'] ?? '');
-            $streetAddress = (string) ($validated['street_address'] ?? '');
-            $fullAddress = trim($streetAddress.', '.$province);
+            $province = trim((string) ($validated['province'] ?? ''));
+            $streetAddress = trim((string) ($validated['street_address'] ?? ''));
+            // Avoid repeatedly appending the province if street_address already includes it (e.g. from saved user->address).
+            if ($province !== '' && str_contains(mb_strtolower($streetAddress), mb_strtolower($province))) {
+                $fullAddress = $streetAddress;
+            } else {
+                $fullAddress = trim($streetAddress.($province !== '' ? ', '.$province : ''), ', ');
+            }
         }
 
         $totalAmount = round($subtotal, 2);

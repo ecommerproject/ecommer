@@ -1262,10 +1262,11 @@ async function submitCheckoutOrder(e) {
                 updateCart({ count: 0, total: 0, items: [] });
             }
 
-            // Redirect to success page (open invoice directly for COD)
+            // Redirect to success page (open invoice for COD, centered KHQR modal for KHQR)
+            const sep = data.redirect_url.includes('?') ? '&' : '?';
             const targetUrl = formData.payment_method === 'cod'
-                ? data.redirect_url + (data.redirect_url.includes('?') ? '&' : '?') + 'invoice=1'
-                : data.redirect_url;
+                ? data.redirect_url + sep + 'invoice=1'
+                : data.redirect_url + sep + 'qr=1';
             window.location.href = targetUrl;
             return;
         }

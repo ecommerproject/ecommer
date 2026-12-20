@@ -10,47 +10,18 @@
                 <div class="sidebar-header-row">
                     <div class="sidebar-title-clean">
                         <span class="sidebar-heading-text">{{ $translations['sidebar']['categories'] }}</span>
-
                     </div>
-                </div>
-
-                <!-- Clean Minimal Search Bar -->
-                <div class="cat-search-bar">
-                    <svg class="cat-search-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <input type="text" class="cat-search-input" id="catSidebarSearch" placeholder="{{ $locale === 'km' ? 'ស្វែងរកប្រភេទ...' : 'Search categories...' }}" aria-label="Search categories">
                 </div>
 
                 <div class="category-links-list">
                     <button class="category-link selected" type="button" data-filter="all" data-category="all" data-category-name="{{ $translations['categories']['all'] }} all ទាំងអស់">
-
-
-
-
-                            <span class="cat-name">{{ $translations['categories']['all'] }}</span>
-
-
+                        <span class="cat-name">{{ $translations['categories']['all'] }}</span>
+                        <svg class="cat-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                     </button>
                     @foreach ($categories as $category)
                         <button class="category-link" type="button" data-filter="{{ $category }}" data-category="{{ $category }}" data-category-name="{{ $translations['categories'][$category] }} {{ $category }}">
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-                                <span class="cat-name">{{ $translations['categories'][$category] }}</span>
-
-
+                            <span class="cat-name">{{ $translations['categories'][$category] }}</span>
+                            <svg class="cat-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </button>
                     @endforeach
                 </div>
@@ -199,8 +170,8 @@
                     <div class="hero-slide" data-slide="1">
                         <div class="hero-copy">
                             <span class="eyebrow">
-                                <span class="eyebrow-dot" style="background:#eab308; box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.22);"></span>
-                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#eab308" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                                <span class="eyebrow-dot" style="background:#245943; box-shadow: 0 0 0 4px rgba(36, 89, 67, 0.16);"></span>
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#245943" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                                 {{ $locale === 'km' ? 'បច្ចេកវិទ្យា & ឧបករណ៍ទំនើប' : 'SMART TECH & AUDIO' }}
                             </span>
     

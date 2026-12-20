@@ -1,23 +1,26 @@
+@php
+    $isCod = $order->payment_method === 'Cash on Delivery (COD)';
+    $rawAddr = trim((string) ($order->shipping_address ?? ''));
+    // Deduplicate repeated province segments in legacy addresses.
+    $addrParts = array_values(array_unique(array_filter(array_map('trim', explode(',', $rawAddr)))));
+    $cleanAddr = implode(', ', $addrParts);
+@endphp
 <div class="inv-container-inner">
     <!-- Invoice Top Header -->
     <div class="inv-head-row">
         <div class="inv-head-brand">
             <div class="inv-brand-logo-wrap">
-                <img src="{{ asset('images/logo-icon.svg') }}" alt="Collection Trend" width="46" height="46" class="inv-brand-logo-img">
+                <img src="{{ asset('images/logo-icon.svg') }}" alt="Collection Trend" width="42" height="42" class="inv-brand-logo-img">
                 <div class="inv-brand-names">
-                    <h2 class="inv-brand-title">{{ $settings['store_name_en'] ?? 'COLLECTION TREND' }}</h2>
-                    <span class="inv-brand-kh">{{ $settings['store_name_km'] ?? 'Collection Trend • Modern Lifestyle Store' }}</span>
+                    <h2 class="inv-brand-title">{{ $settings['store_name_en'] ?? 'Collection Trend' }}</h2>
                 </div>
             </div>
             <div class="inv-store-info">
                 <div class="inv-info-item">
-                    <span><strong>អាសយដ្ឋាន៖</strong> រាជធានីភ្នំពេញ, ព្រះរាជាណាចក្រកម្ពុជា</span>
+                    <span>រាជធានីភ្នំពេញ, កម្ពុជា • <span class="inv-phone-highlight">{{ $settings['contact_phone'] ?? '071 450 4547' }}</span></span>
                 </div>
                 <div class="inv-info-item">
-                    <span><strong>ទូរស័ព្ទ៖</strong> <span class="inv-phone-highlight">{{ $settings['contact_phone'] ?? '071 450 4547' }}</span></span>
-                </div>
-                <div class="inv-info-item">
-                    <span><strong>អ៊ីមែល៖</strong> {{ $settings['contact_email'] ?? 'contact@collectiontrend.com' }} | <strong>វេបសាយ៖</strong> {{ request()->getHost() }}</span>
+                    <span>{{ $settings['contact_email'] ?? 'contact@collectiontrend.com' }}</span>
                 </div>
             </div>
         </div>
@@ -34,7 +37,7 @@
                 </div>
                 <div class="meta-card-line">
                     <span class="m-lbl">កាលបរិច្ឆេទ:</span>
-                    <span class="m-val">{{ $order->created_at ? $order->created_at->format('d/m/Y - h:i A') : date('d/m/Y - h:i A') }}</span>
+                    <span class="m-val">{{ $order->created_at ? $order->created_at->format('d/m/Y · h:i A') : date('d/m/Y · h:i A') }}</span>
                 </div>
                 <div class="meta-card-line">
                     <span class="m-lbl">វិធីទូទាត់:</span>
@@ -43,9 +46,11 @@
                 <div class="meta-card-line">
                     <span class="m-lbl">ស្ថានភាព:</span>
                     @if($order->payment_status === 'paid')
-                        <span class="m-status-pill is-paid">✓ PAID (បានទូទាត់)</span>
+                        <span class="m-status-pill is-paid">PAID (បានទូទាត់)</span>
+                    @elseif($isCod)
+                        <span class="m-status-pill is-unpaid">COD (ទូទាត់ពេលដឹក)</span>
                     @else
-                        <span class="m-status-pill is-unpaid">⏳ COD (ទូទាត់ពេលដឹក)</span>
+                        <span class="m-status-pill is-unpaid">Pending (រង់ចាំទូទាត់)</span>
                     @endif
                 </div>
             </div>
@@ -55,81 +60,49 @@
     <!-- Divider Strip -->
     <div class="inv-decor-divider"></div>
 
-    <!-- Customer & Delivery Two-Column Box -->
-    <div class="inv-parties-grid">
-        <!-- Customer Details -->
-        <div class="inv-box-card">
-            <div class="inv-box-header">
-                <strong>ព័ត៌មានអតិថិជន (BILL / SHIP TO)</strong>
-            </div>
-            <div class="inv-box-body">
-                <div class="box-row">
-                    <span class="box-lbl">ឈ្មោះអតិថិជន៖</span>
-                    <strong class="box-val">{{ $order->customer_name }}</strong>
-                </div>
-                <div class="box-row">
-                    <span class="box-lbl">លេខទូរស័ព្ទ៖</span>
-                    <strong class="box-val text-phone">{{ $order->customer_phone }}</strong>
-                </div>
-                <div class="box-row">
-                    <span class="box-lbl">អាសយដ្ឋានដឹក៖</span>
-                    <span class="box-val">{{ $order->shipping_address }}</span>
-                </div>
-                @if($order->notes)
-                    <div class="box-row">
-                        <span class="box-lbl">ចំណាំបន្ថែម៖</span>
-                        <span class="box-val italic">"{{ $order->notes }}"</span>
-                    </div>
-                @endif
-            </div>
+    <!-- Compact Customer Info -->
+    <div class="inv-box-card" style="margin-bottom: 16px;">
+        <div class="inv-box-header" style="display: flex; justify-content: space-between; align-items: center;">
+            <strong>ព័ត៌មានអតិថិជន (CUSTOMER)</strong>
+            <span class="badge-order-st">{{ ucfirst($order->order_status) }}</span>
         </div>
-
-        <!-- Dispatch & Shipping Details -->
-        <div class="inv-box-card">
-            <div class="inv-box-header">
-                <strong>ព័ត៌មានដឹកជញ្ជូន (DISPATCH &amp; ORDER)</strong>
+        <div class="inv-box-body" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px;">
+            <div class="box-row">
+                <span class="box-lbl">ឈ្មោះ៖</span>
+                <strong class="box-val">{{ $order->customer_name }}</strong>
             </div>
-            <div class="inv-box-body">
-                <div class="box-row">
-                    <span class="box-lbl">លេខកូដកុម្ម៉ង់៖</span>
-                    <strong class="box-val">#{{ $order->order_number }}</strong>
-                </div>
-                <div class="box-row">
-                    <span class="box-lbl">ភ្នាក់ងារដឹក៖</span>
-                    <span class="box-val">Dara Express Fast Delivery</span>
-                </div>
-                <div class="box-row">
-                    <span class="box-lbl">រយៈពេលដឹក៖</span>
-                    <span class="box-val">២ - ៤ ម៉ោង (ភ្នំពេញ) / ១-២ ថ្ងៃ (ខេត្ត)</span>
-                </div>
-                <div class="box-row">
-                    <span class="box-lbl">ស្ថានភាពបញ្ជាទិញ៖</span>
-                    <span class="box-val badge-order-st">{{ ucfirst($order->order_status) }}</span>
-                </div>
+            <div class="box-row">
+                <span class="box-lbl">ទូរស័ព្ទ៖</span>
+                <strong class="box-val text-phone">{{ $order->customer_phone }}</strong>
             </div>
+            <div class="box-row" style="grid-column: 1 / -1;">
+                <span class="box-lbl">អាសយដ្ឋាន៖</span>
+                <span class="box-val">{{ $cleanAddr ?: 'Phnom Penh, Cambodia' }}</span>
+            </div>
+            @if($order->notes)
+                <div class="box-row" style="grid-column: 1 / -1;">
+                    <span class="box-lbl">ចំណាំ៖</span>
+                    <span class="box-val italic">"{{ $order->notes }}"</span>
+                </div>
+            @endif
         </div>
     </div>
 
     <!-- Items Table -->
-    <div class="inv-table-swipe-indicator">
-        <span>↔️ {{ $locale === 'km' ? 'អូសតារាងដើម្បីមើលតម្លៃ និងចំនួនទំនិញពេញលេញ' : 'Swipe table horizontally for full prices & qty' }}</span>
-    </div>
     <div class="inv-table-frame">
         <table class="inv-official-table">
             <thead>
                 <tr>
-                    <th class="col-num">ល.រ</th>
-                    <th class="col-desc">ការពិពណ៌នាទំនិញ (Description & Item Name)</th>
-                    <th class="col-qty">ចំនួន (Qty)</th>
-                    <th class="col-price">តម្លៃរាយ (Unit Price)</th>
-                    <th class="col-tot">សរុប (Amount)</th>
+                    <th class="col-num">#</th>
+                    <th class="col-desc">ទំនិញ (Item)</th>
+                    <th class="col-qty">ចំនួន</th>
+                    <th class="col-price">តម្លៃរាយ</th>
+                    <th class="col-tot">សរុប</th>
                 </tr>
             </thead>
             <tbody>
-                @php $totalItemsQty = 0; @endphp
                 @if(is_array($order->items) && count($order->items) > 0)
                     @foreach ($order->items as $idx => $item)
-                        @php $totalItemsQty += ($item['quantity'] ?? 1); @endphp
                         <tr>
                             <td class="col-num">{{ $idx + 1 }}</td>
                             <td class="col-desc">
@@ -137,9 +110,9 @@
                                     <span class="item-name-txt">{!! html_entity_decode($item['name']) !!}</span>
                                 </div>
                             </td>
-                            <td class="col-qty"><strong>{{ $item['quantity'] }}</strong></td>
-                            <td class="col-price">${{ number_format($item['price'], 2) }}</td>
-                            <td class="col-tot"><strong>${{ number_format($item['price'] * $item['quantity'], 2) }}</strong></td>
+                            <td class="col-qty"><strong>{{ $item['quantity'] ?? 1 }}</strong></td>
+                            <td class="col-price">${{ number_format((float) ($item['price'] ?? 0), 2) }}</td>
+                            <td class="col-tot"><strong>${{ number_format(((float) ($item['price'] ?? 0)) * ((int) ($item['quantity'] ?? 1)), 2) }}</strong></td>
                         </tr>
                     @endforeach
                 @else
@@ -153,22 +126,12 @@
         </table>
     </div>
 
-    <!-- Calculation & Payment Row -->
-    <div class="inv-calc-section">
-        <!-- Left Memo -->
+    <!-- Compact Calculation Row -->
+    <div class="inv-calc-section" style="align-items: center;">
         <div class="inv-calc-memo">
-            <div class="inv-bank-box">
-                <div class="bank-head-title">គណនីទូទាត់ប្រាក់ផ្លូវការ (Official Bank Account)</div>
-                <div class="bank-grid">
-                    <div>ធនាគារ៖ <strong>ABA Bank (KHQR)</strong></div>
-                    <div>លេខគណនី៖ <strong class="acc-num-txt">{{ $settings['aba_account_number'] ?? '001 888 999' }}</strong></div>
-                    <div>ឈ្មោះគណនី៖ <strong>{{ $settings['aba_account_name'] ?? 'COLLECTION TREND CO., LTD' }}</strong></div>
-                </div>
-            </div>
-
-            <div class="inv-policy-alert">
+            <div class="inv-policy-alert" style="margin: 0;">
                 <div class="policy-txt">
-                    <strong>ការធានា និងប្តូរទំនិញ៖</strong> រាល់ទំនិញអាចប្តូរបានក្នុងរយៈពេល <strong>៧ ថ្ងៃ</strong> គិតចាប់ពីថ្ងៃទទួល ប្រសិនបើមានបញ្ហាបច្ចេកទេស ឬខុសទំហំ (សូមរក្សាទុកវិក្កយបត្រនេះ)។
+                    <strong>ចំណាំ៖</strong> សូមរក្សាទុកវិក្កយបត្រនេះសម្រាប់ប្តូរទំនិញក្នុងរយៈពេល <strong>៧ ថ្ងៃ</strong> (ករណីមានបញ្ហាបច្ចេកទេស)។
                 </div>
             </div>
         </div>
@@ -179,24 +142,20 @@
                 <span class="calc-lbl">សរុបរង (Subtotal):</span>
                 <strong class="calc-val">${{ number_format($order->total_amount, 2) }}</strong>
             </div>
-            <div class="calc-line">
-                <span class="calc-lbl">ថ្លៃដឹកជញ្ជូន (Shipping):</span>
-                <span class="calc-val text-free">ឥតគិតថ្លៃ (Free)</span>
-            </div>
             <div class="calc-divider"></div>
             <div class="calc-line grand-total-usd">
-                <span class="calc-lbl">សរុបរួម (Grand Total):</span>
+                <span class="calc-lbl">សរុបរួម (Total):</span>
                 <strong class="calc-val text-primary-sum">${{ number_format($order->total_amount, 2) }}</strong>
             </div>
             <div class="calc-line grand-total-khr">
-                <span class="calc-lbl">សរុបជាប្រាក់រៀល (KHR):</span>
-                <strong class="calc-val text-khr-sum">≈ {{ number_format($totalKhr) }} ៛ KHR</strong>
+                <span class="calc-lbl">គិតជាប្រាក់រៀល (KHR):</span>
+                <strong class="calc-val text-khr-sum">≈ {{ number_format($totalKhr) }} ៛</strong>
             </div>
 
             @if($order->payment_status === 'paid')
                 <div class="inv-paid-seal-stamp">
                     <div class="seal-inner">
-                        <span class="seal-mark">✓ PAID</span>
+                        <span class="seal-mark">PAID</span>
                         <span class="seal-khmer">បានទូទាត់រួចរាល់</span>
                         <span class="seal-date">{{ $order->created_at ? $order->created_at->format('d M Y') : date('d M Y') }}</span>
                     </div>
@@ -205,33 +164,9 @@
         </div>
     </div>
 
-    <!-- Signatures Block -->
-    <div class="inv-signatures-strip">
-        <div class="sig-col">
-            <div class="sig-header">អ្នករៀបចំទំនិញ (Prepared By)</div>
-            <div class="sig-blank-space"></div>
-            <div class="sig-dotted">....................................................</div>
-            <div class="sig-role">ផ្នែកឃ្លាំង / Store Staff</div>
-        </div>
-
-        <div class="sig-col">
-            <div class="sig-header">អ្នកដឹកជញ្ជូន (Delivered By)</div>
-            <div class="sig-blank-space"></div>
-            <div class="sig-dotted">....................................................</div>
-            <div class="sig-role">ភ្នាក់ងារដឹក / Delivery Rider</div>
-        </div>
-
-        <div class="sig-col">
-            <div class="sig-header">ហត្ថលេខាអ្នកទទួល (Customer)</div>
-            <div class="sig-blank-space"></div>
-            <div class="sig-dotted">....................................................</div>
-            <div class="sig-role">{{ $order->customer_name }}</div>
-        </div>
-    </div>
-
-    <!-- Footer Strip -->
+    <!-- Compact Footer Strip -->
     <div class="inv-bottom-note">
-        <div class="thank-msg">✨ សូមអរគុណយ៉ាងជ្រាលជ្រៅចំពោះការគាំទ្រ DARA MARKET! ✨</div>
-        <div class="contact-msg">ផ្នែកបម្រើអតិថិជន ២៤/៧៖ <strong>071 450 4547</strong> | Telegram: <strong>@daramarket</strong> | គេហទំព័រ៖ {{ request()->getHost() }}</div>
+        <div class="thank-msg">សូមអរគុណសម្រាប់ការទិញទំនិញពី {{ $settings['store_name_en'] ?? 'Collection Trend' }}</div>
+        <div class="contact-msg">ទំនាក់ទំនង៖ <strong>{{ $settings['contact_phone'] ?? '071 450 4547' }}</strong> · {{ $settings['contact_email'] ?? 'contact@collectiontrend.com' }}</div>
     </div>
 </div>

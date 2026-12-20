@@ -173,10 +173,12 @@
                                     {{ $locale === 'km' ? 'ជម្រើស' : 'Option' }}
                                 @endif
                             </span>
-                            <button type="button" class="pdp-size-guide-btn" id="pdp-size-guide-trigger">
-                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-                                <span>{{ $locale === 'km' ? 'តារាងទំហំ Size Guide' : 'Size Guide' }}</span>
-                            </button>
+                            @if(in_array($product['size_type'] ?? '', ['shoes', 'clothing'], true))
+                                <button type="button" class="pdp-size-guide-btn" id="pdp-size-guide-trigger">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                                    <span>{{ $locale === 'km' ? 'តារាងទំហំ Size Guide' : 'Size Guide' }}</span>
+                                </button>
+                            @endif
                         </div>
 
                         <div class="pdp-sizes-grid" id="pdp-sizes-grid" role="radiogroup" aria-label="Available sizes">
@@ -251,8 +253,9 @@
                             data-product-image="{{ $product['main_image'] }}"
                             onclick="handleDirectBuyNow(this)"
                         >
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14"></path>
+                                <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
                             <span>{{ $locale === 'km' ? 'ទិញឥឡូវនេះ (បង់ប្រាក់)' : 'Buy Now (Direct Checkout)' }}</span>
                         </button>
@@ -271,8 +274,8 @@
                             </svg>
                         </div>
                         <div class="pdp-guarantee-text">
-                            <strong>{{ $locale === 'km' ? 'ដឹកជញ្ជូនឥតគិតថ្លៃសម្រាប់ការកុម្ម៉ង់លើសពី $30.00' : 'Free delivery on order over $30.00' }}</strong>
-                            <span>{{ $locale === 'km' ? 'បញ្ជូនទូទាំងប្រទេសរហ័សទាន់ចិត្តក្នុង 24-48 ម៉ោង' : 'Standard delivery 2-4 business days nationwide' }}</span>
+                            <strong>{{ $locale === 'km' ? 'ដឹកជញ្ជូនឥតគិតថ្លៃ ឬមកយកផ្ទាល់នៅហាង' : 'Free Delivery & Store Pickup' }}</strong>
+                            <span>{{ $locale === 'km' ? 'ដឹកជញ្ជូនទូទាំងប្រទេស ឬមកយកផ្ទាល់ដោយមិនគិតថ្លៃសេវា' : 'Free nationwide delivery or instant store pickup' }}</span>
                         </div>
                     </div>
                     <div class="pdp-guarantee-item">
@@ -440,7 +443,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const colorName = this.getAttribute('data-color-name');
             const colorImg = this.getAttribute('data-color-img');
-            selectedColor = colorName;
+            window.selectedColor = colorName;
 
             if (colorNameLabel) {
                 colorNameLabel.textContent = colorName;
@@ -467,7 +470,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             this.classList.add('selected');
             this.setAttribute('aria-checked', 'true');
-            selectedSize = this.getAttribute('data-size');
+            window.selectedSize = this.getAttribute('data-size');
         });
     });
 
@@ -605,17 +608,12 @@ document.addEventListener('DOMContentLoaded', function () {
             localStorage.setItem('dara_store_cart_items', JSON.stringify(cart.items));
         }
 
-        if (window.toggleCartModal) {
+        if (typeof window.openCartDrawer === 'function') {
+            window.openCartDrawer();
+        } else if (typeof window.toggleCartModal === 'function') {
             window.toggleCartModal(true);
         }
     };
-
-    if (buyNowBtn) {
-        buyNowBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            window.handleDirectBuyNow(this);
-        });
-    }
 });
 </script>
 
@@ -694,6 +692,41 @@ document.addEventListener('DOMContentLoaded', function () {
     background: #f9fbf9 !important;
     border: 1px solid #e3ece5 !important;
     padding: 14px 16px !important;
+}
+.pdp-color-card {
+    border-radius: 12px !important;
+    border: 1.5px solid #dce5de !important;
+    transition: all 0.18s ease !important;
+}
+.pdp-color-card.selected {
+    border-color: #173e2c !important;
+    box-shadow: 0 0 0 2px rgba(23, 62, 44, 0.2) !important;
+}
+.pdp-size-pill {
+    border-radius: 11px !important;
+    border: 1.5px solid #dce5de !important;
+    background: #ffffff !important;
+    color: #10291f !important;
+    transition: all 0.18s ease !important;
+}
+.pdp-size-pill:hover {
+    background: #edf5ed !important;
+    border-color: #245943 !important;
+}
+.pdp-size-pill.selected {
+    background: #173e2c !important;
+    border-color: #173e2c !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(23, 62, 44, 0.22) !important;
+}
+.pdp-btn-add-cart {
+    background: #edf5ed !important;
+    border: 1.5px solid #245943 !important;
+    color: #173e2c !important;
+}
+.pdp-btn-add-cart:hover {
+    background: #245943 !important;
+    color: #ffffff !important;
 }
 </style>
 @endsection
