@@ -12466,4 +12466,100 @@ body { font-size: 15px; }
     color: #ffffff;
 }
 
+/* ========================================================
+   HEADER SEARCH BAR & CUSTOM CATEGORY DROPDOWN POLISH
+   ======================================================== */
+.search-box {
+    overflow: visible !important;
+    border-radius: 999px !important;
+    border: 1.5px solid #dce5de !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(16, 41, 31, 0.04) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+.search-box:focus-within {
+    border-color: #245943 !important;
+    box-shadow: 0 0 0 3.5px rgba(36, 89, 67, 0.12) !important;
+}
+.search-category-select {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+}
+.search-cat-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    padding: 0 14px 0 18px;
+    border: none;
+    background: transparent;
+    color: #10291f;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.search-cat-trigger .search-cat-chevron {
+    position: static !important;
+    transform: none !important;
+    color: #64748b;
+    transition: transform 0.18s ease;
+}
+.search-cat-trigger.is-open .search-cat-chevron {
+    transform: rotate(180deg) !important;
+    color: #173e2c;
+}
+.search-cat-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 210px;
+    background: #ffffff;
+    border: 1px solid #e2ebe4;
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 16px 38px -8px rgba(16, 41, 31, 0.18);
+    z-index: 999;
+}
+.search-cat-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #2c3f35;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.search-cat-option:hover {
+    background: #edf5ed;
+    color: #10291f;
+}
+.search-cat-option .opt-check {
+    opacity: 0;
+    color: #173e2c;
+}
+.search-cat-option.is-active {
+    background: #edf5ed;
+    color: #173e2c;
+    font-weight: 700;
+}
+.search-cat-option.is-active .opt-check {
+    opacity: 1;
+}
+.search-submit-btn {
+    border-radius: 0 999px 999px 0 !important;
+    background: #173e2c !important;
+}
+.search-submit-btn:hover {
+    background: #245943 !important;
+}
+
 

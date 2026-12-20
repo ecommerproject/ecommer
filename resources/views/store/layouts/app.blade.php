@@ -97,15 +97,31 @@
 
             <!-- Search Bar Wrapper -->
             <div class="search-box-wrapper">
+                @php
+                    $selectedCat = request('category', 'all');
+                    $selectedCatLabel = $selectedCat !== 'all'
+                        ? ($translations['categories'][$selectedCat] ?? ucfirst($selectedCat))
+                        : ($translations['categories']['all'] ?? 'All Categories');
+                @endphp
                 <form class="search-box" action="{{ route('store.products') }}" method="GET" role="search" id="headerSearchForm">
-                    <div class="search-category-select">
-                        <select name="category" aria-label="Filter by category" id="searchCategorySelect">
-                            <option value="all">{{ $translations['categories']['all'] ?? 'All Categories' }}</option>
+                    <div class="search-category-select" id="headerCatDropdown">
+                        <input type="hidden" name="category" id="searchCategoryInput" value="{{ $selectedCat }}">
+                        <button type="button" class="search-cat-trigger" id="searchCatBtn" onclick="toggleHeaderCatMenu(event)" aria-haspopup="listbox" aria-expanded="false">
+                            <span id="searchCatLabel">{{ $selectedCatLabel }}</span>
+                            <svg class="search-cat-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="search-cat-menu" id="searchCatMenu" role="listbox" style="display: none;">
+                            <button type="button" class="search-cat-option {{ $selectedCat === 'all' ? 'is-active' : '' }}" data-value="all" onclick="selectHeaderCategory('all', this)">
+                                <span>{{ $translations['categories']['all'] ?? 'All Categories' }}</span>
+                                <svg class="opt-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </button>
                             @foreach(config('store.categories') as $cat)
-                                <option value="{{ $cat }}" @selected(request('category') === $cat)>{{ $translations['categories'][$cat] ?? ucfirst($cat) }}</option>
+                                <button type="button" class="search-cat-option {{ $selectedCat === $cat ? 'is-active' : '' }}" data-value="{{ $cat }}" onclick="selectHeaderCategory('{{ $cat }}', this)">
+                                    <span>{{ $translations['categories'][$cat] ?? ucfirst($cat) }}</span>
+                                    <svg class="opt-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                </button>
                             @endforeach
-                        </select>
-                        <svg class="search-cat-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
                     </div>
                     <input type="search" name="q" id="store-search" value="{{ request('q') }}" placeholder="{{ $translations['search']['placeholder'] }}" aria-label="{{ $translations['search']['label'] }}" autocomplete="off">
                     <button type="submit" class="search-submit-btn" aria-label="{{ $translations['search']['button'] }}">
@@ -3962,6 +3978,49 @@
             typingEl.querySelector('.ai-msg-bubble').textContent = '{{ $locale === "km" ? "មានបញ្ហាក្នុងការតភ្ជាប់ សូមព្យាយាមម្តងទៀត។" : "Connection error, please try again." }}';
         }
     };
+        window.toggleHeaderCatMenu = function (e) {
+            if (e) e.stopPropagation();
+            const menu = document.getElementById('searchCatMenu');
+            const btn = document.getElementById('searchCatBtn');
+            if (!menu || !btn) return;
+            const isOpen = menu.style.display === 'block';
+            menu.style.display = isOpen ? 'none' : 'block';
+            btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+            btn.classList.toggle('is-open', !isOpen);
+        };
+
+        window.selectHeaderCategory = function (value, optBtn) {
+            const input = document.getElementById('searchCategoryInput');
+            const label = document.getElementById('searchCatLabel');
+            const menu = document.getElementById('searchCatMenu');
+            const btn = document.getElementById('searchCatBtn');
+            if (input) input.value = value;
+            if (label && optBtn) {
+                const span = optBtn.querySelector('span');
+                if (span) label.textContent = span.textContent;
+            }
+            document.querySelectorAll('#searchCatMenu .search-cat-option').forEach(el => {
+                el.classList.toggle('is-active', el === optBtn);
+            });
+            if (menu) menu.style.display = 'none';
+            if (btn) {
+                btn.setAttribute('aria-expanded', 'false');
+                btn.classList.remove('is-open');
+            }
+        };
+
+        document.addEventListener('click', function (e) {
+            const wrap = document.getElementById('headerCatDropdown');
+            const menu = document.getElementById('searchCatMenu');
+            const btn = document.getElementById('searchCatBtn');
+            if (wrap && menu && !wrap.contains(e.target)) {
+                menu.style.display = 'none';
+                if (btn) {
+                    btn.setAttribute('aria-expanded', 'false');
+                    btn.classList.remove('is-open');
+                }
+            }
+        });
     </script>
 </body>
 </html>
