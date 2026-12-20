@@ -3288,6 +3288,11 @@ document.addEventListener('DOMContentLoaded', function() {
     if (params.get('invoice') === '1') {
         openInvoicePreviewModal();
     }
+    @if(!$isPaid && $order->payment_method !== 'Cash on Delivery (COD)')
+        else if (params.get('qr') === '1' && typeof openQrLightbox === 'function') {
+            openQrLightbox();
+        }
+    @endif
 
     @if(!$isPaid && $order->payment_method !== 'Cash on Delivery (COD)' && ($bakongConfigured ?? false))
         // Poll every 15 seconds (max 15 minutes) to respect Bakong Open API's 100 req/day quota.
