@@ -3169,7 +3169,7 @@ button { color: inherit; }
     top: 0;
     right: 0;
     bottom: 0;
-    width: 58%;
+    width: 56%;
     overflow: hidden;
 }
 
@@ -3178,8 +3178,8 @@ button { color: inherit; }
     height: 100%;
     object-fit: cover;
     object-position: center 25%;
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 12%, black 36%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 12%, black 36%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 20%, black 46%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 20%, black 46%);
     transition: transform 6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -3187,18 +3187,18 @@ button { color: inherit; }
     transform: scale(1.04);
 }
 
-/* Slide 2: Smart Tech / Audio - Sized down gracefully with breathing space */
+/* Slide 2: Smart Tech / Audio - Calm Sage Canvas matching App Palette */
 .hero-slide[data-slide="1"] {
-    background: linear-gradient(90deg, transparent 0%, rgba(254, 203, 0, 0.08) 25%, rgba(254, 203, 0, 0.45) 50%, #fecb00 78%);
+    background: linear-gradient(125deg, #F7F8F5 0%, #EDF5ED 100%);
 }
 
 .hero-slide[data-slide="1"] .hero-main-img {
     object-position: 80% center;
     transform: scale(0.74);
     transform-origin: 78% 46%;
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 15%, black 35%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 15%, black 35%);
-    filter: drop-shadow(-10px 14px 22px rgba(184, 134, 11, 0.28));
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 18%, black 42%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 18%, black 42%);
+    filter: drop-shadow(-10px 14px 22px rgba(16, 41, 31, 0.16));
 }
 
 .hero-slide[data-slide="1"].active .hero-main-img {
@@ -3244,16 +3244,11 @@ button { color: inherit; }
     flex-shrink: 0;
 }
 
-.badge-icon-box.gold {
-    background: linear-gradient(135deg, #fef5e0 0%, #fae4b2 100%);
-    color: #b8862d;
-    border: 1px solid rgba(216, 169, 98, 0.4);
-}
-
+.badge-icon-box.gold,
 .badge-icon-box.blue {
-    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-    color: #0284c7;
-    border: 1px solid rgba(56, 189, 248, 0.4);
+    background: #EDF5ED;
+    color: #173E2C;
+    border: 1px solid #D2E3D5;
 }
 
 .badge-text-box strong {
