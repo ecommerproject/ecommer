@@ -439,33 +439,8 @@
                 <span class="lightbox-usd">${{ number_format($order->total_amount, 2) }}</span>
                 <span class="lightbox-khr">≈ {{ number_format($totalKhr) }} ៛</span>
             </div>
-            <div class="lightbox-phone-row">
-                <span class="lightbox-phone-item">
-                    <span class="lightbox-phone-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
-                            <circle cx="12" cy="12" r="3"></circle>
-                            <line x1="6" y1="9" x2="6" y2="9.01"></line>
-                            <line x1="18" y1="15" x2="18" y2="15.01"></line>
-                        </svg>
-                    </span>
-                    <span class="lightbox-phone-label">៛</span>
-                    <span class="lightbox-phone-number">071 **** 547</span>
-                </span>
-                <span class="lightbox-phone-item">
-                    <span class="lightbox-phone-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
-                            <circle cx="12" cy="12" r="2.5"></circle>
-                            <path d="M6 12h.01M18 12h.01"></path>
-                        </svg>
-                    </span>
-                    <span class="lightbox-phone-label">$</span>
-                    <span class="lightbox-phone-number">071 **** 547</span>
-                </span>
-            </div>
             <p class="qr-lightbox-instructions">
-                {{ $locale === 'km' ? 'ស្កេនដោយផ្ទាល់ជាមួយកម្មវិធី ABA, Bakong, Wing, ACLEDA ឬកម្មវិធីធនាគារផ្សេងៗក្នុងប្រទេសកម្ពុងា' : 'Scan directly with any Cambodian Mobile Banking application' }}
+                {{ $locale === 'km' ? 'ស្កេនដោយផ្ទាល់ជាមួយកម្មវិធី ABA, Bakong, Wing, ACLEDA ឬកម្មវិធីធនាគារផ្សេងៗក្នុងប្រទេសកម្ពុជា' : 'Scan directly with any Cambodian Mobile Banking application' }}
             </p>
             <div class="lightbox-actions">
                 <a href="{{ $khqrImageUrl }}" download="KHQR_{{ $order->order_number }}.png" class="btn-lightbox-download">
@@ -476,10 +451,99 @@
                     </svg>
                     {{ $locale === 'km' ? 'ទាញយករូបភាព QR' : 'Save QR Image' }}
                 </a>
+                <button type="button" class="btn-lightbox-done" onclick="closeQrLightbox()">
+                    {{ $locale === 'km' ? 'បិទ' : 'Close' }}
+                </button>
             </div>
         </div>
     </div>
 </div>
+<style>
+.qr-lightbox-card {
+    border-radius: 22px !important;
+    overflow: hidden !important;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35) !important;
+}
+.qr-lightbox-body {
+    padding: 22px 24px 24px !important;
+}
+.lightbox-acc-name {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+}
+.lightbox-acc-number {
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    color: #245943 !important;
+    background: #edf5ed;
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-top: 4px;
+}
+.qr-lightbox-zoom-wrap {
+    margin: 14px auto !important;
+    padding: 10px !important;
+    border-radius: 16px !important;
+    border: 1.5px solid #e2ebe4 !important;
+    background: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(16, 41, 31, 0.06) !important;
+}
+.qr-lightbox-amount-row {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    margin: 6px 0 8px !important;
+}
+.lightbox-usd {
+    font-size: 26px !important;
+    font-weight: 800 !important;
+    color: #10291f !important;
+}
+.lightbox-khr {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #16a34a !important;
+}
+.qr-lightbox-instructions {
+    font-size: 12px !important;
+    color: #64748b !important;
+    margin: 4px 0 16px !important;
+}
+.lightbox-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+}
+.btn-lightbox-download {
+    border-radius: 11px !important;
+    padding: 10px 18px !important;
+    background: #173e2c !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    text-decoration: none !important;
+}
+.btn-lightbox-download:hover {
+    background: #245943 !important;
+}
+.btn-lightbox-done {
+    border-radius: 11px;
+    padding: 10px 16px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+}
+.btn-lightbox-done:hover {
+    background: #e2e8f0;
+}
+</style>
 @endif
 
 <!-- ==========================================================
