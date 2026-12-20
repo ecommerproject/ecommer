@@ -16,26 +16,27 @@
 
     <style>
         /* ========================================================
-           SELLZY-INSPIRED DEEP TEAL ADMIN THEME
+           COLLECTION TREND FOREST GREEN & GOLD ADMIN THEME
            ======================================================== */
         :root {
-            --food-primary: #0D7A6F;
-            --food-primary-hover: #0A635A;
-            --food-primary-soft: #E6F7F2;
-            --food-primary-border: #BCE8DD;
-            --food-canvas: #F4F7F6;
-            --food-border: #E6ECEA;
+            --food-primary: #245943;
+            --food-primary-hover: #173E2C;
+            --food-primary-soft: #EDF5ED;
+            --food-primary-border: #D2E3D5;
+            --food-accent: #D8A962;
+            --food-canvas: #F7F8F5;
+            --food-border: #E8ECE8;
         }
 
         body.food-admin-body {
-            background: #F4F7F6 !important;
+            background: #F7F8F5 !important;
         }
 
         .food-sidebar {
             width: 256px !important;
-            background: linear-gradient(180deg, #0B4D46 0%, #073934 100%) !important;
+            background: linear-gradient(180deg, #173E2C 0%, #10291F 100%) !important;
             border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
-            box-shadow: 4px 0 24px rgba(7, 57, 52, 0.14) !important;
+            box-shadow: 4px 0 24px rgba(16, 41, 31, 0.16) !important;
             padding: 18px 14px 20px !important;
             display: flex !important;
             flex-direction: column !important;
@@ -45,7 +46,7 @@
         .food-main-wrapper {
             margin-left: 256px !important;
             max-width: calc(100vw - 256px) !important;
-            background: #F4F7F6 !important;
+            background: #F7F8F5 !important;
         }
 
         /* Brand Header */
@@ -95,7 +96,7 @@
         }
 
         .brand-orange {
-            color: #7CE8CE !important;
+            color: #D8A962 !important;
         }
 
         .food-brand-sub {
@@ -108,7 +109,7 @@
             font-weight: 700;
             letter-spacing: 0.7px;
             text-transform: uppercase;
-            color: rgba(210, 240, 234, 0.55);
+            color: rgba(213, 224, 216, 0.55);
             padding: 14px 12px 6px;
         }
 
@@ -127,7 +128,7 @@
             gap: 10px !important;
             padding: 9px 12px !important;
             border-radius: 10px !important;
-            color: #DCEFEB !important;
+            color: #E2EBE5 !important;
             font-size: 13.5px !important;
             font-weight: 500 !important;
             text-decoration: none !important;
@@ -148,7 +149,7 @@
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
-            color: rgba(220, 239, 235, 0.9) !important;
+            color: rgba(226, 235, 229, 0.9) !important;
             transition: all 0.18s ease !important;
             flex-shrink: 0 !important;
         }
@@ -162,28 +163,28 @@
         }
 
         .food-nav a.nav-item-link:hover {
-            background: rgba(255, 255, 255, 0.09) !important;
+            background: rgba(255, 255, 255, 0.08) !important;
             color: #ffffff !important;
             transform: none !important;
         }
 
         .food-nav a.nav-item-link:hover .nav-icon {
-            background: rgba(124, 232, 206, 0.16) !important;
-            color: #7CE8CE !important;
+            background: rgba(216, 169, 98, 0.18) !important;
+            color: #E2C482 !important;
             transform: none !important;
         }
 
-        /* Active Highlight: Bright Mint Pill */
+        /* Active Highlight: Soft Sage Pill matching Storefront */
         .food-nav a.nav-item-link.active {
-            background: #DDF7F0 !important;
-            color: #083D37 !important;
+            background: #EDF5ED !important;
+            color: #10291F !important;
             font-weight: 700 !important;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
         }
 
         .food-nav a.nav-item-link.active .nav-icon {
-            background: rgba(8, 61, 55, 0.1) !important;
-            color: #083D37 !important;
+            background: rgba(36, 89, 67, 0.12) !important;
+            color: #173E2C !important;
         }
 
         .nav-chevron {
@@ -191,12 +192,12 @@
             flex-shrink: 0;
         }
 
-        /* Submenu tree with vertical line + dot */
+        /* Submenu tree with vertical line + gold dot */
         .sidebar-submenu {
             position: relative;
             margin: 4px 0 6px 21px;
             padding-left: 16px;
-            border-left: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-left: 1.5px solid rgba(255, 255, 255, 0.18);
             display: flex;
             flex-direction: column;
             gap: 2px;
@@ -209,7 +210,7 @@
             border-radius: 7px;
             font-size: 13px;
             font-weight: 500;
-            color: rgba(226, 243, 240, 0.85);
+            color: rgba(226, 235, 229, 0.85);
             text-decoration: none;
             transition: all 0.15s ease;
         }
@@ -220,7 +221,7 @@
         }
 
         .sidebar-submenu a.is-sub-active {
-            color: #7CE8CE;
+            color: #E2C482;
             font-weight: 700;
         }
 
@@ -233,8 +234,8 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: #7CE8CE;
-            box-shadow: 0 0 0 3px rgba(124, 232, 206, 0.2);
+            background: #D8A962;
+            box-shadow: 0 0 0 3px rgba(216, 169, 98, 0.25);
         }
 
         .sidebar-clean-footer {
@@ -255,7 +256,7 @@
             border-radius: 9px;
             border: none;
             background: transparent;
-            color: rgba(220, 239, 235, 0.85);
+            color: rgba(226, 235, 229, 0.85);
             font-size: 13px;
             font-weight: 500;
             text-decoration: none;
@@ -274,24 +275,24 @@
             color: #FECACA;
         }
 
-        /* Topbar & Controls Sellzy Polish */
+        /* Topbar & Controls Storefront-Matched Polish */
         .food-topbar {
             background: #ffffff !important;
-            border-bottom: 1px solid #EAEFEF !important;
+            border-bottom: 1px solid #E8ECE8 !important;
         }
         .food-search-box {
             border-radius: 999px !important;
-            background: #F7F9F8 !important;
-            border: 1px solid #E5ECEA !important;
+            background: #F7F8F5 !important;
+            border: 1px solid #E8ECE8 !important;
         }
         .admin-primary-button {
-            background: #0D7A6F !important;
-            border-color: #0D7A6F !important;
+            background: #245943 !important;
+            border-color: #245943 !important;
             border-radius: 10px !important;
-            box-shadow: 0 4px 12px rgba(13, 122, 111, 0.22) !important;
+            box-shadow: 0 4px 12px rgba(36, 89, 67, 0.22) !important;
         }
         .admin-primary-button:hover {
-            background: #0A635A !important;
+            background: #173E2C !important;
         }
         .pro-dropdown-menu {
             border-radius: 14px !important;
@@ -315,8 +316,8 @@
             color: #334155 !important;
         }
         .pro-dropdown-link:hover {
-            background: #E6F7F2 !important;
-            color: #083D37 !important;
+            background: #EDF5ED !important;
+            color: #10291F !important;
         }
         .pro-dropdown-link.danger {
             color: #dc2626 !important;
