@@ -12485,6 +12485,10 @@ body { font-size: 15px; }
     position: relative !important;
     display: flex !important;
     align-items: center !important;
+    height: 100% !important;
+    border-radius: 999px 0 0 999px !important;
+    background: #f4f7f5 !important;
+    border-right: 1px solid #e2ebe4 !important;
 }
 .search-cat-trigger {
     display: inline-flex;
@@ -12493,12 +12497,17 @@ body { font-size: 15px; }
     height: 100%;
     padding: 0 14px 0 18px;
     border: none;
+    border-radius: 999px 0 0 999px;
     background: transparent;
     color: #10291f;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
+    transition: background 0.15s ease;
+}
+.search-cat-trigger:hover {
+    background: #edf5ed;
 }
 .search-cat-trigger .search-cat-chevron {
     position: static !important;
