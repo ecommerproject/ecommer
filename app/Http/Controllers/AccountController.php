@@ -61,6 +61,108 @@ class AccountController extends Controller
         ]);
     }
 
+    public function redirectToGoogle(Request $request): RedirectResponse
+    {
+        $this->setLocale($request);
+
+        if (! $this->googleConfigured()) {
+            return back()->withErrors([
+                'google' => __('store.account.google_not_configured'),
+            ]);
+        }
+
+        $redirectUri = $this->resolveGoogleRedirectUri($request);
+
+        return Socialite::driver('google')
+            ->redirectUrl($redirectUri)
+            ->with(['prompt' => 'select_account'])
+            ->redirect();
+    }
+
+    public function handleGoogleCallback(Request $request): RedirectResponse
+    {
+        $this->setLocale($request);
+
+        if ($request->filled('error') || ! $request->filled('code')) {
+            return redirect()->route('login')->withErrors([
+                'google' => __('store.account.google_cancelled'),
+            ]);
+        }
+
+        $redirectUri = $this->resolveGoogleRedirectUri($request);
+
+        try {
+            try {
+                $googleUser = Socialite::driver('google')->redirectUrl($redirectUri)->user();
+            } catch (InvalidStateException $e) {
+                $googleUser = Socialite::driver('google')->redirectUrl($redirectUri)->stateless()->user();
+            }
+        } catch (\Throwable $e) {
+            return redirect()->route('login')->withErrors([
+                'google' => __('store.account.google_cancelled'),
+            ]);
+        }
+
+        $rawUser = $googleUser->getRaw();
+        $googleId = $googleUser->getId();
+        $email = $googleUser->getEmail();
+        $isVerified = (bool) ($rawUser['email_verified'] ?? $rawUser['verified_email'] ?? false);
+
+        if (
+            ! is_string($googleId)
+            || $googleId === ''
+            || ! is_string($email)
+            || filter_var($email, FILTER_VALIDATE_EMAIL) === false
+            || ! $isVerified
+        ) {
+            return redirect()->route('login')->withErrors([
+                'google' => __('store.account.google_unverified'),
+            ]);
+        }
+
+        $user = User::query()->where('google_id', $googleId)->first()
+            ?? User::query()->where('email', $email)->first();
+
+        if ($user !== null && $user->google_id !== null && $user->google_id !== $googleId) {
+            return redirect()->route('login')->withErrors([
+                'google' => __('store.account.google_link_conflict'),
+            ]);
+        }
+
+        $avatar = $googleUser->getAvatar();
+
+        if ($user === null) {
+            $name = $googleUser->getName();
+            $user = new User([
+                'name' => is_string($name) && trim($name) !== ''
+                    ? $name
+                    : Str::before($email, '@'),
+                'email' => $email,
+                'google_id' => $googleId,
+                'avatar' => $avatar,
+                'password' => Str::random(64),
+            ]);
+            $user->forceFill(['email_verified_at' => now()])->save();
+        } else {
+            $user->forceFill([
+                'google_id' => $googleId,
+                'avatar' => $avatar ?: $user->avatar,
+                'email_verified_at' => $user->email_verified_at ?? now(),
+            ])->save();
+        }
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        if (auth()->user()->is_admin) {
+            $request->session()->forget('url.intended');
+
+            return redirect()->route('admin.dashboard')->with('success', __('store.account.login_success'));
+        }
+
+        return redirect()->intended(route('store.home'))->with('success', __('store.account.login_success'));
+    }
+
     public function register(Request $request): RedirectResponse
     {
         $this->setLocale($request);
@@ -190,4 +292,20 @@ class AccountController extends Controller
         app()->setLocale($locale);
     }
 
+    private function resolveGoogleRedirectUri(Request $request): string
+    {
+        $explicit = trim((string) env('GOOGLE_REDIRECT_URI', ''));
+        if ($explicit !== '') {
+            return $explicit;
+        }
+
+        return rtrim($request->getSchemeAndHttpHost(), '/').'/auth/google/callback';
+    }
+
+    private function googleConfigured(): bool
+    {
+        return filled(config('services.google.client_id'))
+            && filled(config('services.google.client_secret'))
+            && filled(config('services.google.redirect'));
+    }
 }

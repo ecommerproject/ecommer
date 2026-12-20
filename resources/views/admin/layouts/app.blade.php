@@ -16,59 +16,67 @@
 
     <style>
         /* ========================================================
-           MODERN ULTRA-PREMIUM ADMIN SIDEBAR OVERHAUL (EXPANDED & CRISP)
+           COLLECTION TREND FOREST GREEN & GOLD ADMIN THEME
            ======================================================== */
+        :root {
+            --food-primary: #245943;
+            --food-primary-hover: #173E2C;
+            --food-primary-soft: #EDF5ED;
+            --food-primary-border: #D2E3D5;
+            --food-accent: #D8A962;
+            --food-canvas: #F7F8F5;
+            --food-border: #E8ECE8;
+        }
+
+        body.food-admin-body {
+            background: #F7F8F5 !important;
+        }
+
         .food-sidebar {
-            width: 264px !important;
-            background: #ffffff !important;
-            border-right: 1px solid #e2e8f0 !important;
-            box-shadow: 4px 0 24px rgba(16, 41, 31, 0.04) !important;
-            padding: 18px 14px 24px !important;
+            width: 256px !important;
+            background: linear-gradient(180deg, #173E2C 0%, #10291F 100%) !important;
+            border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+            box-shadow: 4px 0 24px rgba(16, 41, 31, 0.16) !important;
+            padding: 18px 14px 20px !important;
             display: flex !important;
             flex-direction: column !important;
             z-index: 50 !important;
         }
 
         .food-main-wrapper {
-            margin-left: 264px !important;
-            max-width: calc(100vw - 264px) !important;
+            margin-left: 256px !important;
+            max-width: calc(100vw - 256px) !important;
+            background: #F7F8F5 !important;
         }
 
         /* Brand Header */
         .food-brand {
             display: flex !important;
             align-items: center !important;
-            gap: 12px !important;
-            padding: 2px 6px 14px !important;
-            border-bottom: 1px solid #f1f5f9 !important;
-            margin-bottom: 12px !important;
+            gap: 11px !important;
+            padding: 4px 6px 16px !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            margin-bottom: 14px !important;
             text-decoration: none !important;
-            transition: transform 0.2s ease !important;
-        }
-        .food-brand:hover {
-            transform: translateY(-1px) !important;
         }
 
         .food-brand-logo-wrap {
-            width: 46px !important;
-            height: 44px !important;
+            width: 38px !important;
+            height: 38px !important;
+            border-radius: 11px !important;
+            background: #ffffff !important;
+            border: 1px solid rgba(216, 169, 98, 0.45) !important;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2) !important;
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
             flex-shrink: 0 !important;
         }
 
         .food-brand-logo-wrap img {
-            width: 100% !important;
-            height: 100% !important;
+            width: 26px !important;
+            height: 26px !important;
             object-fit: contain !important;
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12)) !important;
         }
 
         .food-brand-text {
@@ -78,44 +86,49 @@
         }
 
         .food-brand-title {
-            font-size: 19px !important;
+            font-size: 18.5px !important;
             font-weight: 800 !important;
             letter-spacing: -0.4px !important;
             font-family: 'DM Sans', 'Plus Jakarta Sans', sans-serif !important;
+            color: #ffffff !important;
         }
 
         .brand-dark {
-            color: #0f291e !important;
+            color: #ffffff !important;
         }
 
         .brand-orange {
-            color: #d97706 !important;
+            color: #D8A962 !important;
         }
 
         .food-brand-sub {
-            font-size: 11px !important;
-            font-weight: 700 !important;
-            color: #047857 !important;
-            background: #ecfdf5 !important;
-            border: 1px solid #a7f3d0 !important;
-            padding: 2px 8px !important;
-            border-radius: 6px !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            gap: 5px !important;
-            margin-top: 4px !important;
-            width: fit-content !important;
+            display: block !important;
+            font-size: 10px !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.6px !important;
+            text-transform: uppercase !important;
+            color: rgba(216, 169, 98, 0.85) !important;
+            margin-top: 2px !important;
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
         }
 
         .brand-sub-dot {
-            width: 5px !important;
-            height: 5px !important;
-            border-radius: 50% !important;
-            background: #10b981 !important;
-            display: inline-block !important;
+            display: none !important;
         }
 
-        /* Nav Menu Items - Slightly Larger & Super Clean */
+        /* Section Group Labels */
+        .sidebar-group-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: rgba(213, 224, 216, 0.55);
+            padding: 14px 12px 6px;
+        }
+
+        /* Nav Menu Items */
         .food-nav {
             display: flex !important;
             flex-direction: column !important;
@@ -123,267 +136,127 @@
             margin-bottom: auto !important;
         }
 
-        .food-nav a {
-            display: flex !important;
-            align-items: center !important;
-            gap: 12px !important;
-            padding: 9px 14px !important;
-            border-radius: 11px !important;
-            color: #475569 !important;
-            font-size: 14px !important;
-            font-weight: 600 !important;
-            text-decoration: none !important;
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
-        }
-
-        .food-nav a .nav-icon {
-            width: 22px !important;
-            height: 22px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            color: #64748b !important;
-            transition: all 0.2s ease !important;
-            flex-shrink: 0 !important;
-        }
-
-        .food-nav a .nav-icon svg {
-            width: 19px !important;
-            height: 19px !important;
-            stroke-width: 2.2 !important;
-        }
-
-        .food-nav a:hover {
-            background: #f0fdf4 !important;
-            color: #166534 !important;
-            transform: translateX(4px) !important;
-        }
-
-        .food-nav a:hover .nav-icon {
-            color: #16a34a !important;
-            transform: scale(1.08) !important;
-        }
-
-        /* Active Highlight (Like Settings in screenshot) */
-        .food-nav a.active {
-            background: linear-gradient(135deg, #0d281c 0%, #173e2c 50%, #225741 100%) !important;
-            color: #ffffff !important;
-            font-weight: 700 !important;
-            box-shadow: 0 4px 16px rgba(23, 62, 44, 0.32) !important;
-            transform: translateX(0) !important;
-        }
-
-        .food-nav a.active .nav-icon {
-            color: #ffffff !important;
-        }
-
-        .food-nav a.active:hover {
-            transform: translateX(0) !important;
-            filter: brightness(1.04) !important;
-        }
-
-        /* Sidebar Live Hub Widget Overhaul */
-        .sidebar-live-hub {
-            margin-top: 14px !important;
-            background: radial-gradient(circle at 100% 0%, rgba(216, 169, 98, 0.2) 0%, transparent 60%),
-                        linear-gradient(155deg, #092017 0%, #10291f 45%, #184431 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.16) !important;
-            border-radius: 16px !important;
-            padding: 13px 12px !important;
-            color: #ffffff !important;
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 9px !important;
-            box-shadow: 0 10px 25px -4px rgba(16, 41, 31, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
-            position: relative !important;
-            overflow: hidden !important;
-            flex-shrink: 0 !important;
-        }
-
-        .live-hub-header {
+        .food-nav a.nav-item-link {
             display: flex !important;
             align-items: center !important;
             justify-content: space-between !important;
-        }
-
-        .live-hub-status {
-            display: flex !important;
-            align-items: center !important;
-            gap: 6px !important;
-        }
-
-        .hub-status-text {
-            font-size: 11px !important;
-            font-weight: 800 !important;
-            color: #6ee7b7 !important;
-            letter-spacing: 0.5px !important;
-            text-transform: uppercase !important;
-        }
-
-        .hub-pulse-dot {
-            width: 7px !important;
-            height: 7px !important;
-            border-radius: 50% !important;
-            background: #10b981 !important;
-            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7) !important;
-            animation: hubPulse 2s infinite !important;
-        }
-
-        .live-hub-clock {
-            font-size: 11px !important;
-            font-weight: 700 !important;
-            color: #fef08a !important;
-            font-family: 'DM Sans', monospace !important;
-            background: rgba(0, 0, 0, 0.35) !important;
-            padding: 2.5px 7px !important;
-            border-radius: 6px !important;
-            border: 1px solid rgba(255, 255, 255, 0.1) !important;
-        }
-
-        .live-hub-identity {
-            display: flex !important;
-            align-items: center !important;
-            gap: 9px !important;
-            padding: 0 !important;
-        }
-
-        .hub-avatar {
-            width: 34px !important;
-            height: 34px !important;
+            gap: 10px !important;
+            padding: 9px 12px !important;
             border-radius: 10px !important;
-            background: #ffffff !important;
-            border: 1px solid rgba(255, 255, 255, 0.5) !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            flex-shrink: 0 !important;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25) !important;
-        }
-
-        .hub-avatar img {
-            width: 24px !important;
-            height: 24px !important;
-            object-fit: contain !important;
-        }
-
-        .hub-text {
-            display: flex !important;
-            flex-direction: column !important;
-            overflow: hidden !important;
-            line-height: 1.2 !important;
-        }
-
-        .hub-name {
+            color: #E2EBE5 !important;
             font-size: 13.5px !important;
-            font-weight: 800 !important;
-            color: #ffffff !important;
-            white-space: nowrap !important;
-            overflow: hidden !important;
-            text-overflow: ellipsis !important;
-        }
-
-        .hub-sub {
-            font-size: 11px !important;
-            color: #a7f3d0 !important;
-            white-space: nowrap !important;
-            overflow: hidden !important;
-            text-overflow: ellipsis !important;
-            margin-top: 2px !important;
-        }
-
-        .live-hub-metrics {
-            display: grid !important;
-            grid-template-columns: repeat(3, 1fr) !important;
-            gap: 5px !important;
-            background: rgba(0, 0, 0, 0.3) !important;
-            padding: 6px 4px !important;
-            border-radius: 10px !important;
-            border: 1px solid rgba(255, 255, 255, 0.08) !important;
-            text-align: center !important;
-        }
-
-        .hub-metric-chip {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 2px !important;
-        }
-
-        .hub-metric-chip .chip-label {
-            font-size: 9.5px !important;
-            color: #94a3b8 !important;
-            font-weight: 700 !important;
-            text-transform: uppercase !important;
-            letter-spacing: 0.3px !important;
-        }
-
-        .hub-metric-chip .chip-val {
-            font-size: 13px !important;
-            font-weight: 800 !important;
-            color: #ffffff !important;
-        }
-
-        .hub-primary-btn {
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 6px !important;
-            width: 100% !important;
-            height: 38px !important;
-            padding: 0 12px !important;
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-            color: #ffffff !important;
-            border-radius: 10px !important;
-            font-weight: 800 !important;
-            font-size: 13px !important;
+            font-weight: 500 !important;
             text-decoration: none !important;
-            transition: all 0.2s ease !important;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4) !important;
-        }
-
-        .hub-primary-btn:hover {
-            background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
-            transform: translateY(-1px) !important;
-            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.5) !important;
-            color: #ffffff !important;
-        }
-
-        .hub-quick-tools {
-            display: grid !important;
-            grid-template-columns: 1fr 1fr !important;
-            gap: 6px !important;
-        }
-
-        .hub-tool-btn {
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 5px !important;
-            height: 32px !important;
-            padding: 0 8px !important;
-            background: rgba(255, 255, 255, 0.1) !important;
-            border: 1px solid rgba(255, 255, 255, 0.16) !important;
-            border-radius: 8px !important;
-            color: #f1f5f9 !important;
-            font-size: 11.5px !important;
-            font-weight: 700 !important;
-            cursor: pointer !important;
             transition: all 0.18s ease !important;
         }
 
-        .hub-tool-btn:hover {
-            background: rgba(255, 255, 255, 0.2) !important;
-            color: #ffffff !important;
-            border-color: rgba(255, 255, 255, 0.3) !important;
+        .food-nav a.nav-item-link .nav-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
         }
 
-        .hub-tool-btn.is-copied {
-            background: #059669 !important;
-            color: #ffffff !important;
+        .food-nav a.nav-item-link .nav-icon {
+            width: 28px !important;
+            height: 28px !important;
+            border-radius: 8px !important;
+            background: rgba(255, 255, 255, 0.06) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            color: rgba(226, 235, 229, 0.9) !important;
+            transition: all 0.18s ease !important;
+            flex-shrink: 0 !important;
         }
+
+        .food-nav a.nav-item-link .nav-icon svg {
+            width: 17px !important;
+            height: 17px !important;
+            stroke-width: 1.85 !important;
+            stroke-linecap: round !important;
+            stroke-linejoin: round !important;
+        }
+
+        .food-nav a.nav-item-link:hover {
+            background: rgba(255, 255, 255, 0.08) !important;
+            color: #ffffff !important;
+            transform: none !important;
+        }
+
+        .food-nav a.nav-item-link:hover .nav-icon {
+            background: rgba(216, 169, 98, 0.18) !important;
+            color: #E2C482 !important;
+            transform: none !important;
+        }
+
+        /* Active Highlight: Soft Sage Pill matching Storefront */
+        .food-nav a.nav-item-link.active {
+            background: #EDF5ED !important;
+            color: #10291F !important;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
+        }
+
+        .food-nav a.nav-item-link.active .nav-icon {
+            background: rgba(36, 89, 67, 0.12) !important;
+            color: #173E2C !important;
+        }
+
+        .nav-chevron {
+            opacity: 0.7;
+            flex-shrink: 0;
+        }
+
+        /* Submenu tree with vertical line + gold dot */
+        .sidebar-submenu {
+            position: relative;
+            margin: 4px 0 6px 21px;
+            padding-left: 16px;
+            border-left: 1.5px solid rgba(255, 255, 255, 0.18);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .sidebar-submenu a {
+            position: relative;
+            display: block;
+            padding: 6px 8px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(226, 235, 229, 0.85);
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+
+        .sidebar-submenu a:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .sidebar-submenu a.is-sub-active {
+            color: #E2C482;
+            font-weight: 700;
+        }
+
+        .sidebar-submenu a.is-sub-active::before {
+            content: "";
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #D8A962;
+            box-shadow: 0 0 0 3px rgba(216, 169, 98, 0.25);
+        }
+
         .sidebar-clean-footer {
-            margin-top: 14px;
+            margin-top: 16px;
             padding-top: 12px;
-            border-top: 1px solid #eef2f6;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
             flex-direction: column;
             gap: 4px;
@@ -394,26 +267,47 @@
             align-items: center;
             gap: 10px;
             width: 100%;
-            padding: 9px 12px;
-            border-radius: 10px;
+            padding: 8px 12px;
+            border-radius: 9px;
             border: none;
             background: transparent;
-            color: #475569;
+            color: rgba(226, 235, 229, 0.85);
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             text-decoration: none;
             cursor: pointer;
             transition: all 0.15s ease;
         }
         .sidebar-footer-link:hover {
-            background: #f1f5f9;
-            color: #173e2c;
+            background: rgba(255, 255, 255, 0.09);
+            color: #ffffff;
         }
         .sidebar-footer-logout {
-            color: #dc2626;
+            color: #FCA5A5;
         }
         .sidebar-footer-logout:hover {
-            background: #fef2f2;
+            background: rgba(239, 68, 68, 0.15);
+            color: #FECACA;
+        }
+
+        /* Topbar & Controls Storefront-Matched Polish */
+        .food-topbar {
+            background: #ffffff !important;
+            border-bottom: 1px solid #E8ECE8 !important;
+        }
+        .food-search-box {
+            border-radius: 999px !important;
+            background: #F7F8F5 !important;
+            border: 1px solid #E8ECE8 !important;
+        }
+        .admin-primary-button {
+            background: #245943 !important;
+            border-color: #245943 !important;
+            border-radius: 10px !important;
+            box-shadow: 0 4px 12px rgba(36, 89, 67, 0.22) !important;
+        }
+        .admin-primary-button:hover {
+            background: #173E2C !important;
         }
         .pro-dropdown-menu {
             border-radius: 14px !important;
@@ -437,8 +331,8 @@
             color: #334155 !important;
         }
         .pro-dropdown-link:hover {
-            background: #f4f7f5 !important;
-            color: #173e2c !important;
+            background: #EDF5ED !important;
+            color: #10291F !important;
         }
         .pro-dropdown-link.danger {
             color: #dc2626 !important;
@@ -467,126 +361,153 @@
             </div>
         </a>
 
-        <!-- Main Navigation Links -->
+        <!-- Main Navigation Links (Sellzy Style) -->
         <nav class="food-nav" aria-label="Main Navigation">
-            <a class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
-                <span class="nav-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-                        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-                        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-                        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-                    </svg>
+            <a class="nav-item-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
+                <span class="nav-left">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Dashboard</span>
                 </span>
-                <span class="nav-label">Dashboard</span>
             </a>
 
-            <a class="{{ request()->routeIs('admin.products.*') ? 'active' : '' }}" href="{{ route('admin.products.index') }}">
-                <span class="nav-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                    </svg>
+            <div class="sidebar-group-label">Product Management</div>
+
+            @php($isProductSection = request()->routeIs('admin.products.*') || request()->routeIs('admin.reviews.*'))
+            <a class="nav-item-link {{ $isProductSection ? 'active' : '' }}" href="{{ route('admin.products.index') }}">
+                <span class="nav-left">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polyline points="21 8 21 21 3 21 3 8"></polyline>
+                            <rect x="1" y="3" width="22" height="5" rx="1"></rect>
+                            <line x1="10" y1="12" x2="14" y2="12"></line>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Manage Product</span>
                 </span>
-                <span class="nav-label">Products</span>
+                <svg class="nav-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="{{ $isProductSection ? '6 9 12 15 18 9' : '9 18 15 12 9 6' }}"></polyline></svg>
             </a>
 
-            <a class="{{ request()->routeIs('admin.categories.*') ? 'active' : '' }}" href="{{ route('admin.categories.index') }}">
-                <span class="nav-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="8" y1="6" x2="21" y2="6"></line>
-                        <line x1="8" y1="12" x2="21" y2="12"></line>
-                        <line x1="8" y1="18" x2="21" y2="18"></line>
-                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
-                    </svg>
+            @if($isProductSection)
+                <div class="sidebar-submenu">
+                    <a class="{{ request()->routeIs('admin.products.index') && !in_array(request('status'), ['hidden', 'active', 'new']) ? 'is-sub-active' : '' }}" href="{{ route('admin.products.index') }}">All Products</a>
+                    <a class="{{ request()->routeIs('admin.products.index') && request('status') === 'hidden' ? 'is-sub-active' : '' }}" href="{{ route('admin.products.index', ['status' => 'hidden']) }}">Draft Products</a>
+                    <a class="{{ request()->routeIs('admin.products.index') && request('status') === 'active' ? 'is-sub-active' : '' }}" href="{{ route('admin.products.index', ['status' => 'active']) }}">Stock Products</a>
+                    <a class="{{ request()->routeIs('admin.reviews.*') ? 'is-sub-active' : '' }}" href="{{ route('admin.reviews.index') }}">Product Review</a>
+                </div>
+            @endif
+
+            <a class="nav-item-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}" href="{{ route('admin.categories.index') }}">
+                <span class="nav-left">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Categories &amp; Attributes</span>
                 </span>
-                <span class="nav-label">Categories</span>
             </a>
 
-            <a class="{{ request()->routeIs('admin.orders.*') ? 'active' : '' }}" href="{{ route('admin.orders.index') }}">
-                <span class="nav-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
-                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
-                        <path d="M9 14l2 2 4-4"></path>
-                    </svg>
+            <a class="nav-item-link {{ request()->routeIs('admin.inventory.*') ? 'active' : '' }}" href="{{ route('admin.inventory.index') }}">
+                <span class="nav-left">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M3 9l1-5h16l1 5"></path>
+                            <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"></path>
+                            <path d="M5 12v8h14v-8"></path>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Manage Inventory</span>
                 </span>
-                <span class="nav-label">Orders</span>
             </a>
 
-            <a class="{{ request()->routeIs('admin.customers.*') ? 'active' : '' }}" href="{{ route('admin.customers.index') }}">
-                <span class="nav-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="9" cy="7" r="4"></circle>
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                    </svg>
+            <div class="sidebar-group-label">Order Management</div>
+
+            <a class="nav-item-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}" href="{{ route('admin.orders.index') }}">
+                <span class="nav-left">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Orders</span>
                 </span>
-                <span class="nav-label">Customers</span>
             </a>
 
-            <a class="{{ request()->routeIs('admin.inventory.*') ? 'active' : '' }}" href="{{ route('admin.inventory.index') }}">
-                <span class="nav-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                    </svg>
+            <a class="nav-item-link {{ request()->routeIs('admin.analytics.*') ? 'active' : '' }}" href="{{ route('admin.analytics.index') }}">
+                <span class="nav-left">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Analytics</span>
                 </span>
-                <span class="nav-label">Inventory</span>
             </a>
 
-            <a class="{{ request()->routeIs('admin.analytics.*') ? 'active' : '' }}" href="{{ route('admin.analytics.index') }}">
-                <span class="nav-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                        <polyline points="17 6 23 6 23 12"></polyline>
-                    </svg>
+            <a class="nav-item-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}" href="{{ route('admin.reports.index') }}">
+                <span class="nav-left">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 1.5 2.5 1.5 2.5 3a2.5 2.5 0 0 1-5 0"></path>
+                            <line x1="12" y1="6" x2="12" y2="18"></line>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Transactions &amp; Reports</span>
                 </span>
-                <span class="nav-label">Analytics</span>
             </a>
 
-            <a class="{{ request()->routeIs('admin.reports.*') ? 'active' : '' }}" href="{{ route('admin.reports.index') }}">
-                <span class="nav-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                        <line x1="16" y1="17" x2="8" y2="17"></line>
-                        <polyline points="10 9 9 9 8 9"></polyline>
-                    </svg>
+            <div class="sidebar-group-label">User Management</div>
+
+            <a class="nav-item-link {{ request()->routeIs('admin.customers.*') ? 'active' : '' }}" href="{{ route('admin.customers.index') }}">
+                <span class="nav-left">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Customers</span>
                 </span>
-                <span class="nav-label">Reports</span>
             </a>
 
-            <a class="{{ request()->routeIs('admin.marketing.*') || request()->routeIs('admin.subscribers.*') ? 'active' : '' }}" href="{{ route('admin.marketing.index') }}">
-                <span class="nav-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                    </svg>
+            <a class="nav-item-link {{ request()->routeIs('admin.marketing.*') || request()->routeIs('admin.subscribers.*') ? 'active' : '' }}" href="{{ route('admin.marketing.index') }}">
+                <span class="nav-left">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Marketing</span>
                 </span>
-                <span class="nav-label">Marketing</span>
             </a>
 
-            <a class="{{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}" href="{{ route('admin.reviews.index') }}">
-                <span class="nav-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                    </svg>
+            <a class="nav-item-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}" href="{{ route('admin.settings.index') }}">
+                <span class="nav-left">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Settings</span>
                 </span>
-                <span class="nav-label">Reviews</span>
-            </a>
-
-            <a class="{{ request()->routeIs('admin.settings.*') ? 'active' : '' }}" href="{{ route('admin.settings.index') }}">
-                <span class="nav-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="3"></circle>
-                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                    </svg>
-                </span>
-                <span class="nav-label">Settings</span>
             </a>
         </nav>
 
