@@ -12408,4 +12408,106 @@ body { font-size: 15px; }
     display: none !important;
 }
 
+/* ========================================================
+   SHOP BY CATEGORY SIDEBAR POLISH
+   ======================================================== */
+.category-sidebar {
+    padding: 18px 16px !important;
+    border-radius: 18px !important;
+    border: 1px solid #e4ebe6 !important;
+    box-shadow: 0 6px 24px -10px rgba(16, 41, 31, 0.06) !important;
+}
+.cat-header-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #edf5ed;
+    color: #173e2c;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.category-sidebar .cat-search-bar {
+    border-radius: 11px !important;
+    background: #f7f8f5 !important;
+    border: 1px solid #e2ebe4 !important;
+    margin-bottom: 12px !important;
+}
+.category-sidebar .cat-search-bar:focus-within {
+    background: #ffffff !important;
+    border-color: #245943 !important;
+    box-shadow: 0 0 0 3px rgba(36, 89, 67, 0.1) !important;
+}
+.category-links-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+}
+.category-links-list .category-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    padding: 8px 10px !important;
+    border-radius: 11px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: #2c3f35 !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    transition: all 0.18s ease !important;
+}
+.cat-link-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+.cat-icon-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #f1f5f2;
+    color: #245943;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.18s ease;
+}
+.cat-chevron {
+    color: #9ca69e;
+    opacity: 0.45;
+    flex-shrink: 0;
+    transition: all 0.18s ease;
+}
+.category-links-list .category-link:hover {
+    background: #edf5ed !important;
+    color: #10291f !important;
+    transform: translateX(2px);
+}
+.category-links-list .category-link:hover .cat-icon-badge {
+    background: #ffffff;
+    color: #173e2c;
+}
+.category-links-list .category-link:hover .cat-chevron {
+    opacity: 1;
+    color: #173e2c;
+    transform: translateX(2px);
+}
+.category-links-list .category-link.selected {
+    background: linear-gradient(135deg, #173e2c 0%, #245943 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px -4px rgba(23, 62, 44, 0.35) !important;
+    transform: none;
+}
+.category-links-list .category-link.selected .cat-icon-badge {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+.category-links-list .category-link.selected .cat-chevron {
+    opacity: 0.9;
+    color: #ffffff;
+}
+
 

@@ -8,9 +8,11 @@
             <!-- 1. Category Filter Card (Clean Minimalist Luxury Edition) -->
             <section class="sidebar-card category-sidebar" id="categories">
                 <div class="sidebar-header-row">
-                    <div class="sidebar-title-clean">
+                    <div class="sidebar-title-clean" style="display: flex; align-items: center; gap: 8px;">
+                        <span class="cat-header-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                        </span>
                         <span class="sidebar-heading-text">{{ $translations['sidebar']['categories'] }}</span>
-
                     </div>
                 </div>
 
@@ -22,35 +24,36 @@
 
                 <div class="category-links-list">
                     <button class="category-link selected" type="button" data-filter="all" data-category="all" data-category-name="{{ $translations['categories']['all'] }} all ទាំងអស់">
-
-
-
-
+                        <span class="cat-link-left">
+                            <span class="cat-icon-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+                            </span>
                             <span class="cat-name">{{ $translations['categories']['all'] }}</span>
-
-
+                        </span>
+                        <svg class="cat-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                     </button>
                     @foreach ($categories as $category)
+                        @php($catKey = strtolower((string) $category))
                         <button class="category-link" type="button" data-filter="{{ $category }}" data-category="{{ $category }}" data-category-name="{{ $translations['categories'][$category] }} {{ $category }}">
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
+                            <span class="cat-link-left">
+                                <span class="cat-icon-badge" aria-hidden="true">
+                                    @if(str_contains($catKey, 'perfume') || str_contains($catKey, 'fragrance'))
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                                    @elseif(str_contains($catKey, 'phone') || str_contains($catKey, 'mobile'))
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                                    @elseif(str_contains($catKey, 'computer') || str_contains($catKey, 'laptop'))
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                                    @elseif(str_contains($catKey, 'cloth') || str_contains($catKey, 'fashion'))
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                                    @elseif(str_contains($catKey, 'skin') || str_contains($catKey, 'beauty'))
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"></path></svg>
+                                    @else
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                                    @endif
+                                </span>
                                 <span class="cat-name">{{ $translations['categories'][$category] }}</span>
-
-
+                            </span>
+                            <svg class="cat-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </button>
                     @endforeach
                 </div>
