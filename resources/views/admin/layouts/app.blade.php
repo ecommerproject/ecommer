@@ -53,18 +53,20 @@
         .food-brand {
             display: flex !important;
             align-items: center !important;
-            gap: 10px !important;
-            padding: 2px 8px 16px !important;
+            gap: 11px !important;
+            padding: 4px 6px 16px !important;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
             margin-bottom: 14px !important;
             text-decoration: none !important;
         }
 
         .food-brand-logo-wrap {
-            width: 34px !important;
-            height: 34px !important;
-            border-radius: 9px !important;
-            background: rgba(255, 255, 255, 0.12) !important;
+            width: 38px !important;
+            height: 38px !important;
+            border-radius: 11px !important;
+            background: #ffffff !important;
+            border: 1px solid rgba(216, 169, 98, 0.45) !important;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2) !important;
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
@@ -72,19 +74,19 @@
         }
 
         .food-brand-logo-wrap img {
-            width: 22px !important;
-            height: 22px !important;
+            width: 26px !important;
+            height: 26px !important;
             object-fit: contain !important;
         }
 
         .food-brand-text {
             display: flex !important;
             flex-direction: column !important;
-            line-height: 1.1 !important;
+            line-height: 1.15 !important;
         }
 
         .food-brand-title {
-            font-size: 18px !important;
+            font-size: 18.5px !important;
             font-weight: 800 !important;
             letter-spacing: -0.4px !important;
             font-family: 'DM Sans', 'Plus Jakarta Sans', sans-serif !important;
@@ -100,6 +102,19 @@
         }
 
         .food-brand-sub {
+            display: block !important;
+            font-size: 10px !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.6px !important;
+            text-transform: uppercase !important;
+            color: rgba(216, 169, 98, 0.85) !important;
+            margin-top: 2px !important;
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+        }
+
+        .brand-sub-dot {
             display: none !important;
         }
 
