@@ -141,19 +141,24 @@
         }
 
         .food-nav a.nav-item-link .nav-icon {
-            width: 20px !important;
-            height: 20px !important;
+            width: 28px !important;
+            height: 28px !important;
+            border-radius: 8px !important;
+            background: rgba(255, 255, 255, 0.06) !important;
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
-            color: rgba(220, 239, 235, 0.85) !important;
+            color: rgba(220, 239, 235, 0.9) !important;
+            transition: all 0.18s ease !important;
             flex-shrink: 0 !important;
         }
 
         .food-nav a.nav-item-link .nav-icon svg {
-            width: 18px !important;
-            height: 18px !important;
-            stroke-width: 1.9 !important;
+            width: 17px !important;
+            height: 17px !important;
+            stroke-width: 1.85 !important;
+            stroke-linecap: round !important;
+            stroke-linejoin: round !important;
         }
 
         .food-nav a.nav-item-link:hover {
@@ -163,7 +168,8 @@
         }
 
         .food-nav a.nav-item-link:hover .nav-icon {
-            color: #ffffff !important;
+            background: rgba(124, 232, 206, 0.16) !important;
+            color: #7CE8CE !important;
             transform: none !important;
         }
 
@@ -176,6 +182,7 @@
         }
 
         .food-nav a.nav-item-link.active .nav-icon {
+            background: rgba(8, 61, 55, 0.1) !important;
             color: #083D37 !important;
         }
 
@@ -361,8 +368,9 @@
                 <span class="nav-left">
                     <span class="nav-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            <polyline points="21 8 21 21 3 21 3 8"></polyline>
+                            <rect x="1" y="3" width="22" height="5" rx="1"></rect>
+                            <line x1="10" y1="12" x2="14" y2="12"></line>
                         </svg>
                     </span>
                     <span class="nav-label">Manage Product</span>
@@ -383,12 +391,11 @@
                 <span class="nav-left">
                     <span class="nav-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <line x1="8" y1="6" x2="21" y2="6"></line>
-                            <line x1="8" y1="12" x2="21" y2="12"></line>
-                            <line x1="8" y1="18" x2="21" y2="18"></line>
-                            <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                            <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
                         </svg>
                     </span>
                     <span class="nav-label">Categories &amp; Attributes</span>
@@ -399,8 +406,9 @@
                 <span class="nav-left">
                     <span class="nav-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            <path d="M3 9l1-5h16l1 5"></path>
+                            <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"></path>
+                            <path d="M5 12v8h14v-8"></path>
                         </svg>
                     </span>
                     <span class="nav-label">Manage Inventory</span>
@@ -438,10 +446,9 @@
                 <span class="nav-left">
                     <span class="nav-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="16" y1="13" x2="8" y2="13"></line>
-                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 1.5 2.5 1.5 2.5 3a2.5 2.5 0 0 1-5 0"></path>
+                            <line x1="12" y1="6" x2="12" y2="18"></line>
                         </svg>
                     </span>
                     <span class="nav-label">Transactions &amp; Reports</span>
