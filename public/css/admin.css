@@ -1,23 +1,23 @@
 :root {
     color-scheme: light;
-    /* Brand Theme Colors matched to Storefront (Home) */
-    --food-primary: #245943;
-    --food-primary-hover: #173e2c;
-    --food-primary-soft: #edf5ed;
-    --food-primary-border: #d2e3d5;
-    --food-accent: #d8a962;
-    --food-accent-hover: #c69342;
-    --food-accent-soft: #fbf5e8;
-    --food-accent-border: #f0e1c3;
-    --food-ink: #1e2c25;
-    --food-ink-light: #2c3f35;
-    --food-muted: #7d8981;
-    --food-faint: #9ca69e;
-    --food-border: #e8ece8;
+    /* Sellzy-inspired Deep Teal Admin Palette */
+    --food-primary: #0D7A6F;
+    --food-primary-hover: #0A635A;
+    --food-primary-soft: #E6F7F2;
+    --food-primary-border: #BCE8DD;
+    --food-accent: #0D7A6F;
+    --food-accent-hover: #0A635A;
+    --food-accent-soft: #E6F7F2;
+    --food-accent-border: #BCE8DD;
+    --food-ink: #0F2925;
+    --food-ink-light: #244741;
+    --food-muted: #6B7D79;
+    --food-faint: #94A39F;
+    --food-border: #E6ECEA;
     --food-card-bg: #ffffff;
-    --food-canvas: #f7f8f5;
-    --food-green: #245943;
-    --food-green-soft: #edf5ed;
+    --food-canvas: #F4F7F6;
+    --food-green: #0D7A6F;
+    --food-green-soft: #E6F7F2;
     --food-amber: #d8a962;
     --food-amber-soft: #fbf5e8;
     --food-red: #c86142;

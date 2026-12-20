@@ -75,7 +75,10 @@ class AccountController extends Controller
             ]);
         }
 
+        $redirectUri = $this->resolveGoogleRedirectUri($request);
+
         return Socialite::driver('google')
+            ->redirectUrl($redirectUri)
             ->with(['prompt' => 'select_account'])
             ->redirect();
     }
@@ -90,11 +93,13 @@ class AccountController extends Controller
             ]);
         }
 
+        $redirectUri = $this->resolveGoogleRedirectUri($request);
+
         try {
             try {
-                $googleUser = Socialite::driver('google')->user();
+                $googleUser = Socialite::driver('google')->redirectUrl($redirectUri)->user();
             } catch (InvalidStateException $e) {
-                $googleUser = Socialite::driver('google')->stateless()->user();
+                $googleUser = Socialite::driver('google')->redirectUrl($redirectUri)->stateless()->user();
             }
         } catch (\Throwable $e) {
             return redirect()->route('login')->withErrors([
@@ -296,6 +301,16 @@ class AccountController extends Controller
     {
         $locale = $request->session()->get('store_locale', config('store.default_locale'));
         app()->setLocale($locale);
+    }
+
+    private function resolveGoogleRedirectUri(Request $request): string
+    {
+        $explicit = trim((string) env('GOOGLE_REDIRECT_URI', ''));
+        if ($explicit !== '') {
+            return $explicit;
+        }
+
+        return rtrim($request->getSchemeAndHttpHost(), '/').'/auth/google/callback';
     }
 
     private function googleConfigured(): bool
