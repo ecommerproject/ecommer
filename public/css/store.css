@@ -14900,3 +14900,68 @@ a.hero-cta-ghost:hover {
     color: #64748b !important;
     margin-top: 2px !important;
 }
+
+/* ========================================================
+   HERO CAROUSEL CONTROLS DOCK (FROSTED GLASS PILL)
+   ======================================================== */
+.hero-controls-dock {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 6px 12px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(23, 62, 44, 0.12) !important;
+    box-shadow: 0 6px 20px -4px rgba(16, 41, 31, 0.12) !important;
+}
+.hero-dock-arrow {
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(23, 62, 44, 0.12) !important;
+    background: #ffffff !important;
+    color: #173e2c !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    transition: all 0.18s ease !important;
+}
+.hero-dock-arrow:hover {
+    background: #173e2c !important;
+    border-color: #173e2c !important;
+    color: #ffffff !important;
+    transform: scale(1.06);
+}
+.hero-pagination-dots {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 0 4px !important;
+}
+.hero-dot {
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 999px !important;
+    background: rgba(23, 62, 44, 0.22) !important;
+    border: none !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+    transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.hero-dot.active {
+    width: 22px !important;
+    background: #173e2c !important;
+}
+.hero-slide-counter {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    color: #173e2c !important;
+    padding-left: 10px !important;
+    margin-left: 2px !important;
+    border-left: 1px solid rgba(23, 62, 44, 0.15) !important;
+    letter-spacing: 0.4px !important;
+}
