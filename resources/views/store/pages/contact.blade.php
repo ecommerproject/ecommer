@@ -12,36 +12,6 @@
             <span aria-current="page">{{ $translations['nav']['contact'] }}</span>
         </nav>
 
-        {{-- Luxury Emerald Hero Banner --}}
-        <header class="catalog-luxury-header contact-luxury-header">
-            <div class="catalog-header-glow"></div>
-            <div class="catalog-header-content">
-                <span class="catalog-kicker-badge">
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/></svg>
-                    <span>{{ $translations['contact_page']['eyebrow'] }}</span>
-                </span>
-                <h1 class="catalog-title">{{ $translations['contact_page']['heading'] }}</h1>
-                <p class="catalog-description">{{ $translations['contact_page']['description'] }}</p>
-            </div>
-
-            <div class="catalog-header-stats">
-                <div class="catalog-stat-card">
-                    <span class="stat-number">&lt; 15m</span>
-                    <span class="stat-label">{{ $locale === 'km' ? 'ឆ្លើយតបរហ័សទាន់ចិត្ត' : 'Rapid Response' }}</span>
-                </div>
-                <div class="catalog-stat-card">
-                    <span class="stat-number text-amber">7 ថ្ងៃ</span>
-                    <span class="stat-label">{{ $locale === 'km' ? 'បម្រើការរាល់ថ្ងៃ' : '7 Days Support' }}</span>
-                </div>
-                <div class="catalog-stat-card highlight">
-                    <span class="stat-badge-icon">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                    </span>
-                    <span class="stat-label">{{ $locale === 'km' ? 'ជំនួយ 24/7' : '24/7 Live Care' }}</span>
-                </div>
-            </div>
-        </header>
-
         {{-- 4 Quick Action Contact Cards --}}
         <section class="contact-channels-grid" aria-label="{{ $translations['nav']['contact'] }}">
             {{-- Phone Card --}}
