@@ -139,14 +139,15 @@
                             <h1>{!! $translations['hero']['title'] !!}</h1>
                             <p>{{ $translations['hero']['description'] }}</p>
                             <div class="hero-actions-row">
-                                <a class="hero-btn-primary" href="{{ route('store.products') }}">
-                                    <span class="quick-add-shine"></span>
-                                    <span>{{ $translations['hero']['shop_now'] }}</span>
-                                    <svg class="hero-btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                <a class="hero-cta-pill" href="{{ route('store.products') }}">
+                                    <span>{{ $locale === 'km' ? 'ទស្សនាទំនិញទាំងអស់' : 'Explore Collection' }}</span>
+                                    <span class="hero-cta-circle" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                    </span>
                                 </a>
-                                <a class="hero-btn-secondary" href="{{ route('store.deals') }}">
-                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3z"></path></svg>
-                                    <span>{{ $locale === 'km' ? 'ទំនិញលក់ដាច់' : 'Hot Deals' }}</span>
+                                <a class="hero-text-link" href="{{ route('store.deals') }}">
+                                    <span>{{ $locale === 'km' ? 'មើលប្រូម៉ូសិនពិសេស' : 'Special Offers' }}</span>
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                                 </a>
                             </div>
                         </div>
@@ -179,15 +180,16 @@
                             <h1>{{ $locale === 'km' ? 'ឧបករណ៍បច្ចេកវិទ្យាឆ្លាតវៃ' : 'Next-Gen Sound & Smart Gear' }}</h1>
                             <p>{{ $locale === 'km' ? 'បញ្ចុះតម្លៃរហូតដល់ 35% លើកាសស្ដាប់ត្រចៀក និងនាឡិកាដៃឆ្លាតវៃ។' : 'Enjoy up to 35% discount on high-fidelity wireless audio & lifestyle watches.' }}</p>
                             <div class="hero-actions-row">
-                                <a class="hero-btn-primary" href="{{ route('store.products', ['category' => 'electronics']) }}">
-                                    <span class="quick-add-shine"></span>
+                                <a class="hero-cta-pill" href="{{ route('store.products', ['category' => 'electronics']) }}">
                                     <span>{{ $locale === 'km' ? 'ស្វែងរកឧបករណ៍' : 'Explore Gadgets' }}</span>
-                                    <svg class="hero-btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                    <span class="hero-cta-circle" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                    </span>
                                 </a>
-                                <span class="hero-pill-info">
-                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-                                    35% OFF Applied
-                                </span>
+                                <a class="hero-text-link" href="{{ route('store.deals') }}">
+                                    <span>{{ $locale === 'km' ? 'បញ្ចុះតម្លៃរហូតដល់ 35%' : 'Up to 35% Off' }}</span>
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                </a>
                             </div>
                         </div>
                         <div class="hero-image-wrap">
@@ -212,15 +214,16 @@
                             <h1>{{ $locale === 'km' ? 'កាបូបស្ពាយរចនាយ៉ាងប្រណីត' : 'Everyday Backpacks & Wear' }}</h1>
                             <p>{{ $locale === 'km' ? 'ទម្ងន់ស្រាល ធន់មិនជ្រាបទឹក សាកសមសម្រាប់ការធ្វើដំណើរ និងធ្វើការ។' : 'Water-resistant, lightweight ergonomics crafted for work, travel and daily life.' }}</p>
                             <div class="hero-actions-row">
-                                <a class="hero-btn-primary" href="{{ route('store.products', ['category' => 'fashion']) }}">
-                                    <span class="quick-add-shine"></span>
+                                <a class="hero-cta-pill" href="{{ route('store.products', ['category' => 'fashion']) }}">
                                     <span>{{ $locale === 'km' ? 'មើលម៉ូដថ្មីៗ' : 'View Collection' }}</span>
-                                    <svg class="hero-btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                    <span class="hero-cta-circle" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                    </span>
                                 </a>
-                                <span class="hero-pill-info">
-                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-                                    Free Shipping
-                                </span>
+                                <a class="hero-text-link" href="{{ route('store.products') }}">
+                                    <span>{{ $locale === 'km' ? 'ដឹកជញ្ជូនឥតគិតថ្លៃ' : 'Free Delivery & Pickup' }}</span>
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                </a>
                             </div>
                         </div>
                         <div class="hero-image-wrap">
