@@ -14857,3 +14857,46 @@ a.hero-cta-ghost:hover {
     border-bottom-color: #173e2c;
     gap: 7px;
 }
+
+/* ========================================================
+   STOREFRONT HEADER BRAND & LOGO POLISH
+   ======================================================== */
+.site-header .brand {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 11px !important;
+    text-decoration: none !important;
+}
+.site-header .brand-emblem {
+    width: 38px !important;
+    height: 38px !important;
+    flex-shrink: 0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 12px rgba(16, 41, 31, 0.18) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+.site-header .brand-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    line-height: 1.1 !important;
+}
+.site-header .brand-copy-title {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px !important;
+    color: #10291f !important;
+    font-family: 'DM Sans', 'Plus Jakarta Sans', sans-serif !important;
+}
+.site-header .brand-copy-title span {
+    color: #c4954e !important;
+    margin-left: 2px;
+}
+.site-header .brand-sub-tag {
+    font-size: 9.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2.2px !important;
+    color: #64748b !important;
+    margin-top: 2px !important;
+}
