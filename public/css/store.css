@@ -14958,3 +14958,20 @@ a.hero-cta-ghost:hover {
 .hero-slide-counter {
     display: none !important;
 }
+
+/* Footer Brand Emblem Match */
+.site-footer .footer-brand-emblem {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 11px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(216, 169, 98, 0.42) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+}
+.site-footer .brand-title-line > span {
+    margin-left: 2px;
+}
