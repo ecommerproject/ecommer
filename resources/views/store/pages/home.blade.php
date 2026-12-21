@@ -5,28 +5,6 @@
 @section('content')
     <div class="container page-layout">
         <aside class="sidebar sidebar-left" aria-label="{{ $translations['sidebar']['categories'] }}">
-            <!-- 1. Category Filter Card (Clean Minimalist Luxury Edition) -->
-            <section class="sidebar-card category-sidebar" id="categories">
-                <div class="sidebar-header-row">
-                    <div class="sidebar-title-clean">
-                        <span class="sidebar-heading-text">{{ $translations['sidebar']['categories'] }}</span>
-                    </div>
-                </div>
-
-                <div class="category-links-list">
-                    <button class="category-link selected" type="button" data-filter="all" data-category="all" data-category-name="{{ $translations['categories']['all'] }} all ទាំងអស់">
-                        <span class="cat-name">{{ $translations['categories']['all'] }}</span>
-                        <svg class="cat-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                    </button>
-                    @foreach ($categories as $category)
-                        <button class="category-link" type="button" data-filter="{{ $category }}" data-category="{{ $category }}" data-category-name="{{ $translations['categories'][$category] }} {{ $category }}">
-                            <span class="cat-name">{{ $translations['categories'][$category] }}</span>
-                            <svg class="cat-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </button>
-                    @endforeach
-                </div>
-            </section>
-
             <!-- 2. Flash Deal Of The Day Widget (Dynamic & Interactive) -->
             <section class="sidebar-card daily-deal-widget" id="dailyDealWidget">
                 <div class="deal-widget-header">
