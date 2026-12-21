@@ -141,13 +141,10 @@
                             <div class="hero-actions-row">
                                 <a class="hero-cta-pill" href="{{ route('store.products') }}">
                                     <span>{{ $locale === 'km' ? 'ទស្សនាទំនិញទាំងអស់' : 'Explore Collection' }}</span>
-                                    <span class="hero-cta-circle" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                                    </span>
+                                    <svg class="hero-cta-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                                 </a>
-                                <a class="hero-text-link" href="{{ route('store.deals') }}">
-                                    <span>{{ $locale === 'km' ? 'មើលប្រូម៉ូសិនពិសេស' : 'Special Offers' }}</span>
-                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                <a class="hero-cta-ghost" href="{{ route('store.deals') }}">
+                                    <span>{{ $locale === 'km' ? 'ប្រូម៉ូសិនពិសេស' : 'Special Offers' }}</span>
                                 </a>
                             </div>
                         </div>
@@ -182,12 +179,9 @@
                             <div class="hero-actions-row">
                                 <a class="hero-cta-pill" href="{{ route('store.products', ['category' => 'electronics']) }}">
                                     <span>{{ $locale === 'km' ? 'ស្វែងរកឧបករណ៍' : 'Shop Smart Tech' }}</span>
-                                    <span class="hero-cta-circle" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                                    </span>
+                                    <svg class="hero-cta-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                                 </a>
-                                <span class="hero-inline-note">
-                                    <span class="note-dot"></span>
+                                <span class="hero-cta-ghost is-static">
                                     <span>{{ $locale === 'km' ? 'បញ្ចុះតម្លៃរហូតដល់ 35%' : 'Up to 35% Off' }}</span>
                                 </span>
                             </div>
@@ -216,12 +210,9 @@
                             <div class="hero-actions-row">
                                 <a class="hero-cta-pill" href="{{ route('store.products', ['category' => 'fashion']) }}">
                                     <span>{{ $locale === 'km' ? 'មើលម៉ូដថ្មីៗ' : 'Browse Essentials' }}</span>
-                                    <span class="hero-cta-circle" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                                    </span>
+                                    <svg class="hero-cta-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                                 </a>
-                                <span class="hero-inline-note">
-                                    <span class="note-dot"></span>
+                                <span class="hero-cta-ghost is-static">
                                     <span>{{ $locale === 'km' ? 'ដឹកជញ្ជូនឥតគិតថ្លៃ' : 'Free Delivery & Pickup' }}</span>
                                 </span>
                             </div>
