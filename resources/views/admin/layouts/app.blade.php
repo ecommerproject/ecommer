@@ -64,31 +64,31 @@
             width: 38px !important;
             height: 38px !important;
             border-radius: 11px !important;
-            background: #ffffff !important;
-            border: 1px solid rgba(216, 169, 98, 0.45) !important;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2) !important;
+            background: rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(216, 169, 98, 0.4) !important;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18) !important;
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
             flex-shrink: 0 !important;
         }
 
-        .food-brand-logo-wrap img {
-            width: 26px !important;
-            height: 26px !important;
-            object-fit: contain !important;
+        .food-brand-logo-wrap svg {
+            width: 36px !important;
+            height: 36px !important;
+            display: block !important;
         }
 
         .food-brand-text {
             display: flex !important;
             flex-direction: column !important;
-            line-height: 1.15 !important;
+            line-height: 1.12 !important;
         }
 
         .food-brand-title {
             font-size: 18.5px !important;
             font-weight: 800 !important;
-            letter-spacing: -0.4px !important;
+            letter-spacing: -0.45px !important;
             font-family: 'DM Sans', 'Plus Jakarta Sans', sans-serif !important;
             color: #ffffff !important;
         }
@@ -99,16 +99,17 @@
 
         .brand-orange {
             color: #D8A962 !important;
+            margin-left: 2px !important;
         }
 
         .food-brand-sub {
             display: block !important;
-            font-size: 10px !important;
-            font-weight: 600 !important;
-            letter-spacing: 0.6px !important;
+            font-size: 9.5px !important;
+            font-weight: 700 !important;
+            letter-spacing: 1.8px !important;
             text-transform: uppercase !important;
-            color: rgba(216, 169, 98, 0.85) !important;
-            margin-top: 2px !important;
+            color: rgba(226, 196, 130, 0.85) !important;
+            margin-top: 3px !important;
             background: transparent !important;
             border: none !important;
             padding: 0 !important;
@@ -349,11 +350,15 @@
     <aside class="food-sidebar">
         <!-- Brand Logo matched with Collection Trend -->
         <a class="food-brand" href="{{ route('admin.dashboard') }}" title="Collection Trend Admin">
-            <span class="food-brand-logo-wrap">
-                <img src="{{ asset('images/logo-icon.svg') }}?v={{ time() }}" alt="Collection Trend Logo" width="46" height="44">
+            <span class="food-brand-logo-wrap" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.5 14V11.5C12.5 8.46243 14.9624 6 18 6C21.0376 6 23.5 8.46243 23.5 11.5V14" stroke="#E2C482" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M9.5 14H26.5L25.3 26.5C25.1 28.2 23.7 29.5 22 29.5H14C12.3 29.5 10.9 28.2 10.7 26.5L9.5 14Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M14.5 19.5L17.2 22.2L22 17.4" stroke="#E2C482" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
             </span>
             <div class="food-brand-text">
-                <div class="food-brand-title"><span class="brand-dark">collection</span><span class="brand-orange">-trend</span></div>
+                <div class="food-brand-title"><span class="brand-dark">Collection</span><span class="brand-orange">Trend</span></div>
                 <span class="food-brand-sub">
                     <span class="brand-sub-dot"></span>
                     <span>Admin Panel</span>
