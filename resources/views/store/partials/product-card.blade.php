@@ -1,3 +1,102 @@
+@once
+<style>
+    .product-card {
+        border-radius: 22px !important;
+        border: 1px solid rgba(16, 41, 31, 0.08) !important;
+        background: #ffffff !important;
+        box-shadow: 0 4px 18px rgba(16, 41, 31, 0.04) !important;
+        overflow: hidden !important;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
+    }
+    .product-card:hover {
+        transform: translateY(-5px) !important;
+        border-color: rgba(201, 156, 77, 0.45) !important;
+        box-shadow: 0 18px 36px rgba(16, 41, 31, 0.1) !important;
+    }
+    .product-card .product-image-wrap {
+        margin: 8px 8px 0 !important;
+        border-radius: 16px !important;
+        overflow: hidden !important;
+        background: #f4f6f4 !important;
+    }
+    .product-card .product-image {
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .product-card:hover .product-image {
+        transform: scale(1.06) !important;
+    }
+    .product-card .favorite-button {
+        background: rgba(255, 255, 255, 0.88) !important;
+        backdrop-filter: blur(8px) !important;
+        border: 1px solid rgba(16, 41, 31, 0.08) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+    }
+    .product-card .product-info {
+        padding: 12px 14px 14px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+    .product-card .product-info-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+    .product-card .product-category {
+        font-size: 0.7rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.06em !important;
+        text-transform: uppercase !important;
+        color: #245943 !important;
+        background: rgba(36, 89, 67, 0.08);
+        padding: 3px 9px;
+        border-radius: 999px;
+        margin: 0 !important;
+        border: none !important;
+    }
+    .product-card .product-meta {
+        border-top: none !important;
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+    .product-card .price {
+        display: inline-flex !important;
+        align-items: baseline !important;
+        gap: 6px !important;
+    }
+    .product-card .price strong {
+        font-size: 1.08rem !important;
+        font-weight: 800 !important;
+        color: #10291f !important;
+        letter-spacing: -0.01em !important;
+    }
+    .product-card .price del {
+        font-size: 0.8rem !important;
+        color: #9ca3af !important;
+    }
+    .product-card .card-view-arrow {
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        background: rgba(16, 41, 31, 0.06);
+        color: #10291f;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .product-card:hover .card-view-arrow {
+        background: #10291f;
+        color: #ffffff;
+        transform: translateX(2px);
+    }
+</style>
+@endonce
 <article class="product-card" data-product-id="{{ $product['id'] }}" data-order="{{ $product['order'] }}" data-price="{{ $product['price'] }}" data-rating="{{ $product['rating'] }}" data-category="{{ $product['filter_key'] }}" data-search="{{ $product['name'] }} {{ $product['category'] }}" {{ !empty($isHidden) ? 'hidden' : '' }}>
     <div class="product-image-wrap">
         <a href="{{ route('store.products.show', $product['id']) }}" class="product-image-link" aria-label="{{ $product['name'] }}">
@@ -53,18 +152,23 @@
         </button>
     </div>
     <div class="product-info">
-        <span class="product-category">{{ $product['category'] }}</span>
-        <div class="product-meta">
+        <div class="product-info-top">
+            <span class="product-category">{{ $product['category'] }}</span>
             <span class="rating">
                 <svg viewBox="0 0 24 24" width="13" height="13" fill="#eab308"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/></svg>
                 <strong>{{ $product['rating'] }}</strong>
             </span>
+        </div>
+        <div class="product-meta">
             <span class="price">
                 <strong>${{ number_format($product['price'], 2) }}</strong>
                 @if ($product['old_price'] !== null)
                     <del>${{ number_format($product['old_price'], 2) }}</del>
                 @endif
             </span>
+            <a href="{{ route('store.products.show', $product['id']) }}" class="card-view-arrow" aria-label="View {{ $product['name'] }}">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
         </div>
     </div>
 </article>
