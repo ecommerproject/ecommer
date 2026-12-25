@@ -177,7 +177,7 @@ return [
     ],
     'hero' => [
         'label' => 'NEW COLLECTION 2026',
-        'title' => 'Good things<br>for every day',
+        'title' => 'Good things<br>for <span class="hero-accent-italic">every day</span>',
         'description' => 'Find products you love at prices that make you smile.',
         'shop_now' => 'Shop now',
         'alt' => 'Products and online shopping',
