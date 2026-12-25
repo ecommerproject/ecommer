@@ -291,7 +291,7 @@
                             </span>
     
 
-                            <h1>{{ $locale === 'km' ? 'ឧបករណ៍បច្ចេកវិទ្យាឆ្លាតវៃ' : 'Next-Gen Sound & Smart Gear' }}</h1>
+                            <h1>{!! $locale === 'km' ? 'ឧបករណ៍បច្ចេកវិទ្យាឆ្លាតវៃ' : 'Next-Gen Sound &amp;<br><span class="hero-accent-italic">Smart Gear</span>' !!}</h1>
                             <p>{{ $locale === 'km' ? 'បញ្ចុះតម្លៃរហូតដល់ 35% លើកាសស្ដាប់ត្រចៀក និងនាឡិកាដៃឆ្លាតវៃ។' : 'Enjoy up to 35% discount on high-fidelity wireless audio & lifestyle watches.' }}</p>
                             <div class="hero-actions-row">
                                 <a class="hero-cta-pill" href="{{ route('store.products', ['category' => 'electronics']) }}">
@@ -325,7 +325,7 @@
                     <!-- Slide 3 -->
                     <div class="hero-slide" data-slide="2">
                         <div class="hero-copy">
-                            <h1>{{ $locale === 'km' ? 'កាបូបស្ពាយរចនាយ៉ាងប្រណីត' : 'Everyday Backpacks & Wear' }}</h1>
+                            <h1>{!! $locale === 'km' ? 'កាបូបស្ពាយរចនាយ៉ាងប្រណីត' : 'Everyday Backpacks<br><span class="hero-accent-italic">&amp; Wear</span>' !!}</h1>
                             <p>{{ $locale === 'km' ? 'ទម្ងន់ស្រាល ធន់មិនជ្រាបទឹក សាកសមសម្រាប់ការធ្វើដំណើរ និងធ្វើការ។' : 'Water-resistant, lightweight ergonomics crafted for work, travel and daily life.' }}</p>
                             <div class="hero-actions-row">
                                 <a class="hero-cta-pill" href="{{ route('store.products', ['category' => 'fashion']) }}">
