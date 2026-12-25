@@ -559,18 +559,6 @@
                 </div>
             </section>
 
-            <!-- 4. Clean Minimalist Popular Categories (No Cluttered Icons) -->
-            <section class="sidebar-card popular-tags-card">
-                <h2 class="sidebar-heading">{{ $translations['sidebar']['popular_categories'] }}</h2>
-                <div class="popular-tags-v2">
-                    @foreach ($categories as $category)
-                        <button type="button" data-filter="{{ $category }}" class="popular-tag-btn">
-                            <span>{{ $translations['categories'][$category] }}</span>
-                        </button>
-                    @endforeach
-                </div>
-            </section>
-
             <!-- 5. Need Help Card (Dynamic & Interactive with Hotline + Telegram) -->
             <section class="help-card-v2">
                 <div class="help-card-header">
