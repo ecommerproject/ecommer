@@ -539,6 +539,117 @@
                 </div>
             </section>
 
+            <style>
+                .promo-banner {
+                    position: relative;
+                    background: linear-gradient(125deg, #10291f 0%, #173e2c 58%, #1f4f39 100%) !important;
+                    border: 1px solid rgba(229, 179, 90, 0.25) !important;
+                    border-radius: 24px !important;
+                    overflow: hidden !important;
+                    box-shadow: 0 18px 40px rgba(16, 41, 31, 0.14) !important;
+                }
+                .promo-banner .section-kicker {
+                    background: rgba(229, 179, 90, 0.16) !important;
+                    color: #f3d28f !important;
+                    border: 1px solid rgba(229, 179, 90, 0.35) !important;
+                    font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+                    font-size: 0.7rem !important;
+                    font-weight: 700 !important;
+                    letter-spacing: 0.12em !important;
+                    padding: 5px 12px !important;
+                    border-radius: 999px !important;
+                }
+                .promo-banner h2 {
+                    color: #ffffff !important;
+                    font-family: 'Plus Jakarta Sans', 'DM Sans', 'Kantumruy Pro', sans-serif !important;
+                    font-weight: 800 !important;
+                    letter-spacing: -0.025em !important;
+                    line-height: 1.15 !important;
+                    margin-top: 12px !important;
+                }
+                .promo-banner h2 em,
+                .promo-banner h2 span {
+                    font-family: 'Playfair Display', Georgia, serif !important;
+                    font-style: italic !important;
+                    color: #e5b35a !important;
+                }
+                .promo-banner p {
+                    color: rgba(255, 255, 255, 0.78) !important;
+                    font-size: 0.95rem !important;
+                }
+                .promo-banner a {
+                    display: inline-flex !important;
+                    align-items: center !important;
+                    gap: 8px !important;
+                    margin-top: 6px;
+                    padding: 11px 22px !important;
+                    border-radius: 999px !important;
+                    background: #e5b35a !important;
+                    color: #10291f !important;
+                    font-weight: 700 !important;
+                    font-size: 0.88rem !important;
+                    text-decoration: none !important;
+                    box-shadow: 0 8px 20px rgba(229, 179, 90, 0.28) !important;
+                    transition: transform 0.2s ease, background 0.2s ease !important;
+                }
+                .promo-banner a:hover {
+                    background: #f0c574 !important;
+                    transform: translateY(-2px);
+                }
+                .promo-banner .promo-sticker {
+                    background: rgba(16, 41, 31, 0.88) !important;
+                    backdrop-filter: blur(8px) !important;
+                    border: 1.5px solid rgba(229, 179, 90, 0.6) !important;
+                    color: #f3d28f !important;
+                    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25) !important;
+                }
+                .promo-banner .promo-sticker strong {
+                    color: #ffffff !important;
+                }
+                #new-arrivals .section-heading {
+                    display: flex !important;
+                    align-items: flex-end !important;
+                    justify-content: space-between !important;
+                    flex-wrap: wrap !important;
+                    gap: 16px !important;
+                    margin-bottom: 22px !important;
+                }
+                #new-arrivals .section-heading > div {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 4px;
+                }
+                #new-arrivals .section-kicker {
+                    background: transparent !important;
+                    border: none !important;
+                    padding: 0 !important;
+                    font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+                    font-size: 0.72rem !important;
+                    font-weight: 700 !important;
+                    letter-spacing: 0.14em !important;
+                    color: #245943 !important;
+                }
+                #new-arrivals .section-heading h2 {
+                    margin: 0 !important;
+                    font-family: 'Plus Jakarta Sans', 'DM Sans', 'Kantumruy Pro', sans-serif !important;
+                    font-size: clamp(1.5rem, 2.4vw, 1.95rem) !important;
+                    font-weight: 800 !important;
+                    letter-spacing: -0.025em !important;
+                    line-height: 1.15 !important;
+                    color: #10291f !important;
+                }
+                #new-arrivals .section-heading h2 .heading-italic-accent {
+                    font-family: 'Playfair Display', Georgia, serif;
+                    font-style: italic;
+                    font-weight: 700;
+                    background: linear-gradient(120deg, #173e2c 0%, #c99c4d 100%);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                    padding-right: 4px;
+                }
+            </style>
             <section class="promo-banner">
                 <div>
                     <span class="section-kicker">{{ $translations['products']['promotion_kicker'] }}</span>
@@ -552,8 +663,22 @@
 
             <section class="product-section new-arrivals" id="new-arrivals">
                 <div class="section-heading">
-                    <div><span class="section-kicker">{{ $translations['products']['new_kicker'] }}</span><h2>{{ $translations['products']['new_title'] }}</h2></div>
-                    <a class="text-link" href="{{ route('store.new-arrivals') }}">{{ $translations['products']['view_all'] }} <span>→</span></a>
+                    <div>
+                        <span class="section-kicker">{{ $translations['products']['new_kicker'] }}</span>
+                        <h2>
+                            @if ($locale === 'en')
+                                New just <span class="heading-italic-accent">for you</span>
+                            @else
+                                {{ $translations['products']['new_title'] }}
+                            @endif
+                        </h2>
+                    </div>
+                    <a class="view-all-pill" href="{{ route('store.new-arrivals') }}">
+                        <span>{{ $translations['products']['view_all'] }}</span>
+                        <span class="view-all-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </span>
+                    </a>
                 </div>
                 <div class="product-grid">
                     @foreach ($newProducts as $product)
