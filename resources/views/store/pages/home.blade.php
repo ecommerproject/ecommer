@@ -5,152 +5,168 @@
 @section('content')
     <div class="container page-layout">
         <aside class="sidebar sidebar-left" aria-label="{{ $translations['sidebar']['categories'] }}">
-            <!-- 2. Curated Pick Card (Clean Luxury Style - Non-Promo) -->
-            <section class="sidebar-card curated-pick-card" id="dailyDealWidget">
+            <!-- 2. Editorial Showcase Card -->
+            <section class="sidebar-card curated-pick-card" id="dailyDealWidget" onclick="if(this.dataset.url) window.location.href=this.dataset.url;" data-url="{{ $initialDeal['url'] ?? '#' }}">
                 <style>
                     .curated-pick-card {
-                        padding: 18px;
+                        padding: 12px;
                         border: 1px solid rgba(16, 41, 31, 0.08);
-                        background: linear-gradient(180deg, #ffffff 0%, #f9fbf9 100%);
+                        background: #ffffff;
                         border-radius: 20px;
+                        cursor: pointer;
+                        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
                     }
-                    .curated-pick-header {
-                        display: flex;
-                        align-items: center;
-                        justify-content: space-between;
-                        gap: 8px;
-                        margin-bottom: 14px;
+                    .curated-pick-card:hover {
+                        transform: translateY(-2px);
+                        border-color: rgba(201, 156, 77, 0.45);
+                        box-shadow: 0 14px 30px rgba(16, 41, 31, 0.08);
                     }
-                    .curated-pick-kicker {
+                    .curated-media-wrap {
+                        position: relative;
+                        width: 100%;
+                        height: 175px;
+                        border-radius: 14px;
+                        overflow: hidden;
+                        background: #f3f6f4;
+                        margin-bottom: 12px;
+                    }
+                    .curated-media-img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                        transition: transform 0.45s ease;
+                    }
+                    .curated-pick-card:hover .curated-media-img {
+                        transform: scale(1.05);
+                    }
+                    .curated-media-gradient {
+                        position: absolute;
+                        inset: 0;
+                        background: linear-gradient(180deg, rgba(16, 41, 31, 0.18) 0%, rgba(16, 41, 31, 0) 45%, rgba(16, 41, 31, 0.12) 100%);
+                        pointer-events: none;
+                    }
+                    .curated-float-tag {
+                        position: absolute;
+                        top: 10px;
+                        left: 10px;
                         display: inline-flex;
                         align-items: center;
-                        gap: 6px;
-                        font-size: 0.78rem;
-                        font-weight: 700;
-                        letter-spacing: 0.03em;
-                        color: #10291f;
-                    }
-                    .curated-pick-kicker svg {
-                        color: #c99c4d;
-                        flex-shrink: 0;
-                    }
-                    .curated-pick-badge {
+                        gap: 5px;
+                        padding: 5px 10px;
+                        border-radius: 999px;
+                        background: rgba(16, 41, 31, 0.82);
+                        backdrop-filter: blur(8px);
+                        color: #ffffff;
                         font-size: 0.7rem;
                         font-weight: 600;
-                        color: #173e2c;
-                        background: rgba(23, 62, 44, 0.08);
-                        padding: 4px 10px;
-                        border-radius: 999px;
+                        letter-spacing: 0.02em;
                     }
-                    .curated-pick-item {
-                        display: flex;
+                    .curated-float-tag svg {
+                        color: #e5b35a;
+                    }
+                    .curated-float-rating {
+                        position: absolute;
+                        top: 10px;
+                        right: 10px;
+                        display: inline-flex;
                         align-items: center;
-                        gap: 12px;
-                        padding: 10px;
-                        border-radius: 14px;
-                        background: #ffffff;
-                        border: 1px solid rgba(16, 41, 31, 0.07);
-                        margin-bottom: 14px;
-                        cursor: pointer;
-                        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+                        gap: 4px;
+                        padding: 5px 9px;
+                        border-radius: 999px;
+                        background: rgba(255, 255, 255, 0.92);
+                        backdrop-filter: blur(8px);
+                        color: #10291f;
+                        font-size: 0.72rem;
+                        font-weight: 700;
+                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
                     }
-                    .curated-pick-item:hover {
-                        transform: translateY(-1px);
-                        border-color: rgba(201, 156, 77, 0.45);
-                        box-shadow: 0 8px 20px rgba(16, 41, 31, 0.06);
+                    .curated-float-rating svg {
+                        color: #e5b35a;
                     }
-                    .curated-pick-img {
-                        width: 66px;
-                        height: 66px;
-                        border-radius: 12px;
-                        object-fit: cover;
-                        background: #f4f6f4;
-                        flex-shrink: 0;
+                    .curated-body {
+                        padding: 2px 4px 4px;
                     }
-                    .curated-pick-info {
-                        min-width: 0;
-                        flex: 1;
-                    }
-                    .curated-pick-title {
+                    .curated-title {
                         display: -webkit-box;
                         -webkit-line-clamp: 2;
                         -webkit-box-orient: vertical;
                         overflow: hidden;
-                        font-size: 0.9rem;
+                        font-size: 0.95rem;
                         font-weight: 700;
-                        line-height: 1.35;
+                        line-height: 1.38;
                         color: #10291f;
-                        margin-bottom: 6px;
+                        margin: 0 0 10px;
                     }
-                    .curated-pick-meta {
+                    .curated-footer {
                         display: flex;
                         align-items: center;
                         justify-content: space-between;
-                        gap: 8px;
+                        gap: 10px;
                     }
-                    .curated-pick-price {
-                        font-size: 1rem;
-                        font-weight: 800;
-                        color: #173e2c;
+                    .curated-price-group {
+                        display: flex;
+                        flex-direction: column;
                     }
-                    .curated-pick-rating {
-                        display: inline-flex;
-                        align-items: center;
-                        gap: 3px;
-                        font-size: 0.75rem;
+                    .curated-price-label {
+                        font-size: 0.68rem;
                         font-weight: 600;
+                        text-transform: uppercase;
+                        letter-spacing: 0.05em;
                         color: #6b7280;
                     }
-                    .curated-pick-rating svg {
-                        color: #e5b35a;
+                    .curated-price {
+                        font-size: 1.12rem;
+                        font-weight: 800;
+                        color: #10291f;
+                        letter-spacing: -0.01em;
                     }
-                    .curated-pick-btn {
-                        width: 100%;
+                    .curated-arrow-btn {
+                        width: 38px;
+                        height: 38px;
+                        border-radius: 999px;
+                        border: none;
                         display: inline-flex;
                         align-items: center;
-                        justify-content: space-between;
-                        padding: 11px 16px;
-                        border: none;
-                        border-radius: 12px;
+                        justify-content: center;
                         background: #10291f;
                         color: #ffffff;
-                        font-size: 0.86rem;
-                        font-weight: 600;
                         cursor: pointer;
+                        flex-shrink: 0;
                         transition: background 0.2s ease, transform 0.2s ease;
                     }
-                    .curated-pick-btn:hover {
-                        background: #173e2c;
-                        transform: translateY(-1px);
+                    .curated-pick-card:hover .curated-arrow-btn {
+                        background: #c99c4d;
+                        color: #10291f;
+                        transform: translateX(2px);
                     }
                 </style>
 
-                <div class="curated-pick-header">
-                    <span class="curated-pick-kicker">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                        <span>{{ $locale === 'km' ? 'ជម្រើសពិសេសប្រចាំហាង' : 'Curated Pick' }}</span>
+                <div class="curated-media-wrap" id="dealProductLink">
+                    <img src="{{ $initialDeal['image'] ?? ($storeSettings['deal_image'] ?? '') }}" alt="{{ $initialDeal['name'] ?? 'Featured Product' }}" class="curated-media-img" id="dealProductImg">
+                    <div class="curated-media-gradient"></div>
+                    <span class="curated-float-tag">
+                        <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span>{{ $locale === 'km' ? 'ជម្រើសពិសេស' : "Editor's Pick" }}</span>
                     </span>
-                    <span class="curated-pick-badge">{{ $locale === 'km' ? 'ពេញនិយម' : 'Featured' }}</span>
+                    <span class="curated-float-rating">
+                        <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        4.9
+                    </span>
                 </div>
 
-                <div class="curated-pick-item" id="dealProductLink" title="{{ $initialDeal['name'] ?? '' }}" onclick="if(this.dataset.url) window.location.href=this.dataset.url;" data-url="{{ $initialDeal['url'] ?? '#' }}">
-                    <img src="{{ $initialDeal['image'] ?? ($storeSettings['deal_image'] ?? '') }}" alt="{{ $initialDeal['name'] ?? 'Featured Product' }}" class="curated-pick-img" id="dealProductImg">
-                    <div class="curated-pick-info">
-                        <span class="curated-pick-title" id="dealProductTitle">{{ $initialDeal['name'] ?? '' }}</span>
-                        <div class="curated-pick-meta">
-                            <strong class="curated-pick-price" id="dealProductPrice">${{ number_format((float)($initialDeal['price'] ?? 0), 2) }}</strong>
-                            <span class="curated-pick-rating">
-                                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                4.9
-                            </span>
+                <div class="curated-body">
+                    <h3 class="curated-title" id="dealProductTitle">{{ $initialDeal['name'] ?? '' }}</h3>
+                    <div class="curated-footer">
+                        <div class="curated-price-group">
+                            <span class="curated-price-label">{{ $locale === 'km' ? 'តម្លៃ' : 'Price' }}</span>
+                            <strong class="curated-price" id="dealProductPrice">${{ number_format((float)($initialDeal['price'] ?? 0), 2) }}</strong>
                         </div>
+                        <button type="button" class="curated-arrow-btn" id="dealQuickBuyBtn" aria-label="View Product">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </button>
                     </div>
                 </div>
-
-                <button type="button" class="curated-pick-btn" id="dealQuickBuyBtn" onclick="if(this.dataset.url) window.location.href=this.dataset.url;" data-url="{{ $initialDeal['url'] ?? '#' }}">
-                    <span>{{ $locale === 'km' ? 'មើលព័ត៌មានលម្អិត' : 'View Product' }}</span>
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </button>
             </section>
 
             <!-- 3. Why Shop With Us Card -->
