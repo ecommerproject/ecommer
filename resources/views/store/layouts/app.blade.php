@@ -3551,6 +3551,21 @@
         align-items: flex-end;
         gap: 12px;
     }
+    @keyframes aiBotFloat {
+        0%, 100% {
+            transform: translateY(0) rotate(0deg);
+            box-shadow: 0 12px 28px rgba(16, 41, 31, 0.42), 0 0 16px rgba(229, 179, 90, 0.28);
+        }
+        50% {
+            transform: translateY(-6px) rotate(1.5deg);
+            box-shadow: 0 20px 36px rgba(16, 41, 31, 0.48), 0 0 26px rgba(229, 179, 90, 0.52);
+        }
+    }
+    @keyframes aiMascotLook {
+        0%, 100% { transform: scale(1.18) rotate(0deg); }
+        35% { transform: scale(1.22) rotate(-2.5deg); }
+        70% { transform: scale(1.22) rotate(2.5deg); }
+    }
     .ai-bot-fab {
         position: relative;
         width: 62px;
@@ -3563,13 +3578,14 @@
         background: #10291f;
         cursor: pointer;
         overflow: hidden;
-        box-shadow: 0 12px 28px rgba(16, 41, 31, 0.42), 0 0 18px rgba(229, 179, 90, 0.25);
+        animation: aiBotFloat 3.2s ease-in-out infinite;
         transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
     .ai-bot-fab:hover {
-        transform: translateY(-3px) scale(1.07);
+        animation-play-state: paused;
+        transform: translateY(-4px) scale(1.08);
         border-color: #f3d28f;
-        box-shadow: 0 16px 34px rgba(16, 41, 31, 0.52), 0 0 24px rgba(229, 179, 90, 0.42);
+        box-shadow: 0 16px 34px rgba(16, 41, 31, 0.52), 0 0 28px rgba(229, 179, 90, 0.55);
     }
     .ai-fab-icon-open {
         width: 100%;
@@ -3582,6 +3598,7 @@
         object-fit: cover;
         transform: scale(1.18);
         filter: hue-rotate(-46deg) saturate(0.95) brightness(1.02);
+        animation: aiMascotLook 4.5s ease-in-out infinite;
         display: block;
     }
     .ai-bot-fab.is-open {
@@ -3590,6 +3607,7 @@
         background: #10291f;
         border: 2px solid rgba(229, 179, 90, 0.75);
         box-shadow: 0 8px 20px rgba(16, 41, 31, 0.4);
+        animation: none;
     }
     @keyframes aiFabPulse {
         0% { transform: scale(0.95); opacity: 0.75; }
