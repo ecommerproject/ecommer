@@ -5,48 +5,151 @@
 @section('content')
     <div class="container page-layout">
         <aside class="sidebar sidebar-left" aria-label="{{ $translations['sidebar']['categories'] }}">
-            <!-- 2. Flash Deal Of The Day Widget (Dynamic & Interactive) -->
-            <section class="sidebar-card daily-deal-widget" id="dailyDealWidget">
-                <div class="deal-widget-header">
-                    <span class="deal-kicker">
-                        <svg class="deal-icon-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                        <span>{{ $locale === 'km' ? 'ប្រូម៉ូសិន ៣០នាទី (Flash Deal)' : '30-MIN FLASH DEAL' }}</span>
+            <!-- 2. Curated Pick Card (Clean Luxury Style - Non-Promo) -->
+            <section class="sidebar-card curated-pick-card" id="dailyDealWidget">
+                <style>
+                    .curated-pick-card {
+                        padding: 18px;
+                        border: 1px solid rgba(16, 41, 31, 0.08);
+                        background: linear-gradient(180deg, #ffffff 0%, #f9fbf9 100%);
+                        border-radius: 20px;
+                    }
+                    .curated-pick-header {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 8px;
+                        margin-bottom: 14px;
+                    }
+                    .curated-pick-kicker {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        font-size: 0.78rem;
+                        font-weight: 700;
+                        letter-spacing: 0.03em;
+                        color: #10291f;
+                    }
+                    .curated-pick-kicker svg {
+                        color: #c99c4d;
+                        flex-shrink: 0;
+                    }
+                    .curated-pick-badge {
+                        font-size: 0.7rem;
+                        font-weight: 600;
+                        color: #173e2c;
+                        background: rgba(23, 62, 44, 0.08);
+                        padding: 4px 10px;
+                        border-radius: 999px;
+                    }
+                    .curated-pick-item {
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        padding: 10px;
+                        border-radius: 14px;
+                        background: #ffffff;
+                        border: 1px solid rgba(16, 41, 31, 0.07);
+                        margin-bottom: 14px;
+                        cursor: pointer;
+                        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+                    }
+                    .curated-pick-item:hover {
+                        transform: translateY(-1px);
+                        border-color: rgba(201, 156, 77, 0.45);
+                        box-shadow: 0 8px 20px rgba(16, 41, 31, 0.06);
+                    }
+                    .curated-pick-img {
+                        width: 66px;
+                        height: 66px;
+                        border-radius: 12px;
+                        object-fit: cover;
+                        background: #f4f6f4;
+                        flex-shrink: 0;
+                    }
+                    .curated-pick-info {
+                        min-width: 0;
+                        flex: 1;
+                    }
+                    .curated-pick-title {
+                        display: -webkit-box;
+                        -webkit-line-clamp: 2;
+                        -webkit-box-orient: vertical;
+                        overflow: hidden;
+                        font-size: 0.9rem;
+                        font-weight: 700;
+                        line-height: 1.35;
+                        color: #10291f;
+                        margin-bottom: 6px;
+                    }
+                    .curated-pick-meta {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 8px;
+                    }
+                    .curated-pick-price {
+                        font-size: 1rem;
+                        font-weight: 800;
+                        color: #173e2c;
+                    }
+                    .curated-pick-rating {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 3px;
+                        font-size: 0.75rem;
+                        font-weight: 600;
+                        color: #6b7280;
+                    }
+                    .curated-pick-rating svg {
+                        color: #e5b35a;
+                    }
+                    .curated-pick-btn {
+                        width: 100%;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 11px 16px;
+                        border: none;
+                        border-radius: 12px;
+                        background: #10291f;
+                        color: #ffffff;
+                        font-size: 0.86rem;
+                        font-weight: 600;
+                        cursor: pointer;
+                        transition: background 0.2s ease, transform 0.2s ease;
+                    }
+                    .curated-pick-btn:hover {
+                        background: #173e2c;
+                        transform: translateY(-1px);
+                    }
+                </style>
+
+                <div class="curated-pick-header">
+                    <span class="curated-pick-kicker">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span>{{ $locale === 'km' ? 'ជម្រើសពិសេសប្រចាំហាង' : 'Curated Pick' }}</span>
                     </span>
-                    <div class="deal-status-group">
-                        <span class="deal-live-tag"><span class="deal-pulse-dot"></span> LIVE</span>
-                    </div>
+                    <span class="curated-pick-badge">{{ $locale === 'km' ? 'ពេញនិយម' : 'Featured' }}</span>
                 </div>
 
-                <!-- Deal Countdown Timer -->
-                <div class="deal-countdown-box" title="ពេលវេលានៅសល់មុនដូរផលិតផលបន្ទាប់ (30 នាទីម្តង)">
-                    <span class="deal-timer-label">{{ $locale === 'km' ? 'នៅសល់ត្រឹម' : 'Ends in' }}:</span>
-                    <strong class="deal-timer-digits" id="dealCountdownTimer">00 : 29 : 59</strong>
-                </div>
-
-                <div class="deal-product-preview" id="dealProductLink" title="{{ $initialDeal['name'] ?? '' }}" style="cursor: pointer;" onclick="if(this.dataset.url) window.location.href=this.dataset.url;" data-url="{{ $initialDeal['url'] ?? '#' }}">
-                    <img src="{{ $initialDeal['image'] ?? ($storeSettings['deal_image'] ?? '') }}" alt="{{ $initialDeal['name'] ?? 'Deal Product' }}" class="deal-img" id="dealProductImg">
-                    <div class="deal-product-details">
-                        <span class="deal-product-title" id="dealProductTitle">{{ $initialDeal['name'] ?? '' }}</span>
-                        <div class="deal-price-row">
-                            <strong class="deal-price" id="dealProductPrice">${{ number_format((float)($initialDeal['price'] ?? 0), 2) }}</strong>
-                            <del class="deal-old-price" id="dealProductOldPrice">${{ number_format((float)($initialDeal['old_price'] ?? 0), 2) }}</del>
-                            <span class="deal-discount-badge" id="dealDiscountBadge">{{ $initialDeal['discount_percent'] ?? '-20%' }}</span>
+                <div class="curated-pick-item" id="dealProductLink" title="{{ $initialDeal['name'] ?? '' }}" onclick="if(this.dataset.url) window.location.href=this.dataset.url;" data-url="{{ $initialDeal['url'] ?? '#' }}">
+                    <img src="{{ $initialDeal['image'] ?? ($storeSettings['deal_image'] ?? '') }}" alt="{{ $initialDeal['name'] ?? 'Featured Product' }}" class="curated-pick-img" id="dealProductImg">
+                    <div class="curated-pick-info">
+                        <span class="curated-pick-title" id="dealProductTitle">{{ $initialDeal['name'] ?? '' }}</span>
+                        <div class="curated-pick-meta">
+                            <strong class="curated-pick-price" id="dealProductPrice">${{ number_format((float)($initialDeal['price'] ?? 0), 2) }}</strong>
+                            <span class="curated-pick-rating">
+                                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                4.9
+                            </span>
                         </div>
                     </div>
                 </div>
 
-                <div class="deal-progress-wrap">
-                    <div class="deal-progress-bar">
-                        <div class="deal-progress-fill" id="dealProgressFill" style="width: {{ $initialDeal['sold_percent'] ?? 75 }}%;"></div>
-                    </div>
-                    <div class="deal-progress-text">
-                        <small id="dealProgressText">{{ $initialDeal['sold_text'] ?? ($locale === 'km' ? 'លក់ដាច់ 78% (សល់ 5 គ្រឿង)' : 'Sold 78% • 5 left') }}</small>
-                    </div>
-                </div>
-
-                <button type="button" class="deal-action-btn" id="dealQuickBuyBtn" title="ចូលមើល និងបញ្ជាទិញទំនិញនេះ" onclick="if(this.dataset.url) window.location.href=this.dataset.url;" data-url="{{ $initialDeal['url'] ?? '#' }}">
-                    <span>{{ $locale === 'km' ? 'បញ្ជាទិញឥឡូវនេះ' : 'Grab Deal Now' }}</span>
-                    <span>→</span>
+                <button type="button" class="curated-pick-btn" id="dealQuickBuyBtn" onclick="if(this.dataset.url) window.location.href=this.dataset.url;" data-url="{{ $initialDeal['url'] ?? '#' }}">
+                    <span>{{ $locale === 'km' ? 'មើលព័ត៌មានលម្អិត' : 'View Product' }}</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                 </button>
             </section>
 

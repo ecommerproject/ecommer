@@ -24,11 +24,6 @@
         <div class="container announcement-inner">
             <!-- Left: Luxury Welcome Message -->
             <div class="announcement-welcome-box">
-                <span class="welcome-tag-pill">
-                    <span class="welcome-sparkle-dot"></span>
-                    <svg viewBox="0 0 24 24" width="12" height="12" fill="#e5b35a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                    <span>{{ $locale === 'km' ? 'សូមស្វាគមន៍' : 'WELCOME' }}</span>
-                </span>
                 <span class="welcome-text-content">
                     {{ $locale === 'km' ? 'សូមស្វាគមន៍មកកាន់ Collection Trend • ហាងទំនិញអនឡាញទាន់សម័យ' : 'Welcome to Collection Trend • Modern Lifestyle Collections' }}
                 </span>
@@ -59,25 +54,6 @@
                     </svg>
                     <span>{{ $locale === 'km' ? 'តាមដានការកម្មង់' : 'Track Order' }}</span>
                 </button>
-
-                <!-- Custom Modern Language Switcher -->
-                <form class="language-switcher" action="{{ url()->current() }}" method="GET">
-                    @foreach(request()->except(['lang']) as $key => $val)
-                        @if(is_string($val))
-                            <input type="hidden" name="{{ $key }}" value="{{ $val }}">
-                        @endif
-                    @endforeach
-                    <label class="sr-only" for="store-language">{{ $translations['language']['label'] }}</label>
-                    <div class="custom-lang-select-wrap">
-                        <select id="store-language" name="lang" aria-label="{{ $translations['language']['label'] }}" onchange="this.form.submit()">
-                            <option value="km" @selected($locale === 'km')>🇰🇭 ខ្មែរ</option>
-                            <option value="en" @selected($locale === 'en')>🇬🇧 English</option>
-                        </select>
-                        <svg class="lang-chevron" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg>
-                    </div>
-                </form>
             </div>
         </div>
     </div>
