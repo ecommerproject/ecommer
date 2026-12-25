@@ -542,11 +542,26 @@
             <style>
                 .promo-banner {
                     position: relative;
-                    background: linear-gradient(125deg, #10291f 0%, #173e2c 58%, #1f4f39 100%) !important;
-                    border: 1px solid rgba(229, 179, 90, 0.25) !important;
+                    background: #10291f !important;
+                    background-image: linear-gradient(125deg, #10291f 0%, #173e2c 58%, #1f4f39 100%) !important;
+                    border: 1px solid rgba(229, 179, 90, 0.3) !important;
                     border-radius: 24px !important;
                     overflow: hidden !important;
-                    box-shadow: 0 18px 40px rgba(16, 41, 31, 0.14) !important;
+                    box-shadow: 0 18px 40px rgba(16, 41, 31, 0.16) !important;
+                }
+                .promo-banner::before,
+                .promo-banner::after {
+                    display: none !important;
+                    content: none !important;
+                }
+                .promo-banner > div {
+                    position: relative;
+                    z-index: 2;
+                    background: transparent !important;
+                }
+                .promo-banner img {
+                    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.9) 28%, black 100%);
+                    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.9) 28%, black 100%);
                 }
                 .promo-banner .section-kicker {
                     background: rgba(229, 179, 90, 0.16) !important;
