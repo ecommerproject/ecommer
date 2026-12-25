@@ -357,7 +357,9 @@ class StoreController extends Controller
             $prices = array_map(static fn (array $p): float => (float) $p['price'], $categoryProducts);
             $minPrice = count($prices) > 0 ? min($prices) : 0;
 
-            return [
+            $gallery = array_values(array_unique(array_filter($gallery)));
+
+        return [
                 'key' => $category,
                 'count' => count($categoryProducts),
                 'image' => $firstProduct['image'] ?? asset('images/store-placeholder.svg'),
@@ -835,25 +837,27 @@ class StoreController extends Controller
             $breadcrumbs = $locale === 'km'
                 ? ['កុំព្យូទ័រ', 'Laptops & PCs', $brand]
                 : ['Computers', 'Laptops', $brand];
-            $sizes = ['16GB RAM / 512GB SSD', '32GB RAM / 1TB SSD', '64GB RAM / 2TB SSD'];
-            $defaultSize = '32GB RAM / 1TB SSD';
+            $sizes = ['16GB / 512GB SSD', '36GB / 1TB SSD', '64GB / 2TB SSD'];
+            $defaultSize = '36GB / 1TB SSD';
             $sizeType = 'configuration';
+            $computerPool = [
+                $product->image_url,
+                'https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=1000&q=85',
+                'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=85',
+                'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=1000&q=85',
+            ];
+            $gallery = array_slice(array_values(array_unique(array_filter($computerPool))), 0, 3);
             $colors = [
                 [
-                    'name' => $locale === 'km' ? 'ពណ៌ Space Black / Gray' : 'Space Black / Gray',
+                    'name' => $locale === 'km' ? 'ពណ៌ Space Black' : 'Space Black',
                     'code' => '#18181b',
-                    'image' => $product->image_url,
+                    'image' => $gallery[0] ?? $product->image_url,
                 ],
                 [
                     'name' => $locale === 'km' ? 'ពណ៌ Silver Aluminum' : 'Silver Aluminum',
                     'code' => '#9ca3af',
-                    'image' => 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1000&q=85',
+                    'image' => $gallery[1] ?? ($gallery[0] ?? $product->image_url),
                 ],
-            ];
-            $gallery = [
-                $product->image_url,
-                'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1000&q=85',
-                'https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=1000&q=85',
             ];
         } elseif ($categoryKey === 'beauty') {
             $brand = 'Lumière Botanical Skincare';
@@ -890,6 +894,8 @@ class StoreController extends Controller
             ];
             $gallery = [$product->image_url];
         }
+
+        $gallery = array_values(array_unique(array_filter($gallery)));
 
         return [
             'id' => (string) $product->id,
@@ -1030,7 +1036,9 @@ class StoreController extends Controller
         }
 
         $formattedProducts = $products->map(function (Product $p) use ($isKm): array {
-            return [
+            $gallery = array_values(array_unique(array_filter($gallery)));
+
+        return [
                 'id' => (string) $p->id,
                 'name' => $isKm ? ($p->name_km ?: $p->name_en) : ($p->name_en ?: $p->name_km),
                 'price' => number_format((float) $p->price, 2),
