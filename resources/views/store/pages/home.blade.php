@@ -49,40 +49,37 @@
                     .curated-float-tag {
                         position: absolute;
                         top: 10px;
-                        left: 10px;
+                        left: 12px;
                         display: inline-flex;
                         align-items: center;
                         gap: 5px;
-                        padding: 5px 10px;
-                        border-radius: 999px;
-                        background: rgba(16, 41, 31, 0.82);
-                        backdrop-filter: blur(8px);
+                        background: transparent;
                         color: #ffffff;
-                        font-size: 0.7rem;
-                        font-weight: 600;
+                        font-size: 0.75rem;
+                        font-weight: 700;
                         letter-spacing: 0.02em;
+                        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
                     }
                     .curated-float-tag svg {
                         color: #e5b35a;
+                        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
                     }
                     .curated-float-rating {
                         position: absolute;
                         top: 10px;
-                        right: 10px;
+                        right: 12px;
                         display: inline-flex;
                         align-items: center;
                         gap: 4px;
-                        padding: 5px 9px;
-                        border-radius: 999px;
-                        background: rgba(255, 255, 255, 0.92);
-                        backdrop-filter: blur(8px);
-                        color: #10291f;
-                        font-size: 0.72rem;
+                        background: transparent;
+                        color: #ffffff;
+                        font-size: 0.75rem;
                         font-weight: 700;
-                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+                        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
                     }
                     .curated-float-rating svg {
                         color: #e5b35a;
+                        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
                     }
                     .curated-body {
                         padding: 2px 4px 4px;
