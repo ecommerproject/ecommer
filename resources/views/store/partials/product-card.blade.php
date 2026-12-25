@@ -54,7 +54,6 @@
     </div>
     <div class="product-info">
         <span class="product-category">{{ $product['category'] }}</span>
-        <h3><a href="{{ route('store.products.show', $product['id']) }}" class="product-title-link">{{ $product['name'] }}</a></h3>
         <div class="product-meta">
             <span class="rating">
                 <svg viewBox="0 0 24 24" width="13" height="13" fill="#eab308"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/></svg>
