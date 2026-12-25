@@ -516,7 +516,13 @@
                         </span>
                         <div class="contact-details">
                             <span class="contact-label">{{ $locale === 'km' ? 'ម៉ោងធ្វើការ' : 'Hours' }}</span>
-                            <span class="contact-value">{{ $storeSettings['business_hours'] ?? ($translations['footer']['hours'] ?? 'ច័ន្ទ - អាទិត្យ 7:00 AM - 9:00 PM') }}</span>
+                            @php
+                                $rawHours = $storeSettings['business_hours'] ?? '';
+                                $displayHours = ($locale === 'en' && preg_match('/[\x{1780}-\x{17FF}]/u', $rawHours))
+                                    ? ($translations['footer']['hours'] ?? 'Mon – Sun · 7:00 AM – 9:00 PM')
+                                    : ($rawHours ?: ($translations['footer']['hours'] ?? 'Mon – Sun · 7:00 AM – 9:00 PM'));
+                            @endphp
+                            <span class="contact-value">{{ $displayHours }}</span>
                         </div>
                     </div>
                 </div>
@@ -528,7 +534,13 @@
                         {{ $translations['products']['newsletter_kicker'] }}
                     </span>
                 </div>
-                <h2>{{ $translations['footer']['newsletter'] }}</h2>
+                <h2>
+                    @if ($locale === 'en')
+                        Get the latest <span class="footer-italic-accent">updates</span>
+                    @else
+                        {{ $translations['footer']['newsletter'] }}
+                    @endif
+                </h2>
                 <p>{{ $translations['footer']['newsletter_description'] }}</p>
                 <form class="newsletter-form" action="{{ route('newsletter.subscribe') }}" method="POST">
                     @csrf
@@ -577,6 +589,53 @@
                 </div>
             </div>
         </div>
+        <style>
+            .site-footer {
+                font-family: 'Plus Jakarta Sans', 'DM Sans', 'Kantumruy Pro', sans-serif !important;
+            }
+            .site-footer .footer-column h2,
+            .site-footer .footer-newsletter h2 {
+                font-family: 'Plus Jakarta Sans', 'DM Sans', 'Kantumruy Pro', sans-serif !important;
+                font-weight: 800 !important;
+                letter-spacing: -0.02em !important;
+            }
+            .site-footer .footer-italic-accent {
+                font-family: 'Playfair Display', Georgia, serif !important;
+                font-style: italic !important;
+                font-weight: 700 !important;
+                color: #e5b35a !important;
+            }
+            .site-footer .footer-payment-badges {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .site-footer .footer-payment-badges .pay-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 6px 13px !important;
+                border-radius: 999px !important;
+                background: rgba(255, 255, 255, 0.05) !important;
+                border: 1px solid rgba(229, 179, 90, 0.22) !important;
+                color: rgba(255, 255, 255, 0.9) !important;
+                font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif !important;
+                font-size: 0.72rem !important;
+                font-weight: 700 !important;
+                letter-spacing: 0.06em !important;
+                transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease !important;
+            }
+            .site-footer .footer-payment-badges .pay-badge:hover {
+                background: rgba(229, 179, 90, 0.14) !important;
+                border-color: rgba(229, 179, 90, 0.55) !important;
+                color: #ffffff !important;
+                transform: translateY(-1px);
+            }
+            .site-footer .footer-payment-badges .pay-badge svg {
+                color: #e5b35a !important;
+            }
+        </style>
     </footer>
 
     <div class="toast-message" role="status" aria-live="polite"></div>
