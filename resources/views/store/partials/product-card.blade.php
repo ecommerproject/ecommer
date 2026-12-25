@@ -26,10 +26,13 @@
         transform: scale(1.06) !important;
     }
     .product-card .favorite-button {
-        background: rgba(255, 255, 255, 0.88) !important;
-        backdrop-filter: blur(8px) !important;
-        border: 1px solid rgba(16, 41, 31, 0.08) !important;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    .product-card .favorite-button svg {
+        filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
     }
     .product-card .product-info {
         padding: 12px 14px 14px !important;
