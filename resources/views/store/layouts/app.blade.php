@@ -3548,23 +3548,23 @@
     }
     .ai-bot-fab {
         position: relative;
-        width: 64px;
-        height: 64px;
+        width: 62px;
+        height: 62px;
         padding: 0;
         border-radius: 50%;
         display: grid;
         place-items: center;
-        border: 2px solid rgba(56, 189, 248, 0.75);
-        background: #0b1528;
+        border: 2px solid rgba(229, 179, 90, 0.78);
+        background: #10291f;
         cursor: pointer;
         overflow: hidden;
-        box-shadow: 0 10px 26px rgba(8, 18, 38, 0.45), 0 0 18px rgba(56, 189, 248, 0.35);
+        box-shadow: 0 12px 28px rgba(16, 41, 31, 0.42), 0 0 18px rgba(229, 179, 90, 0.25);
         transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
     .ai-bot-fab:hover {
         transform: translateY(-3px) scale(1.07);
-        border-color: #7dd3fc;
-        box-shadow: 0 14px 32px rgba(8, 18, 38, 0.55), 0 0 26px rgba(56, 189, 248, 0.6);
+        border-color: #f3d28f;
+        box-shadow: 0 16px 34px rgba(16, 41, 31, 0.52), 0 0 24px rgba(229, 179, 90, 0.42);
     }
     .ai-fab-icon-open {
         width: 100%;
@@ -3576,14 +3576,15 @@
         height: 100%;
         object-fit: cover;
         transform: scale(1.18);
+        filter: hue-rotate(-46deg) saturate(0.95) brightness(1.02);
         display: block;
     }
     .ai-bot-fab.is-open {
         width: 44px;
         height: 44px;
-        background: #0b1528;
-        border: 2px solid rgba(56, 189, 248, 0.75);
-        box-shadow: 0 8px 20px rgba(8, 18, 38, 0.4);
+        background: #10291f;
+        border: 2px solid rgba(229, 179, 90, 0.75);
+        box-shadow: 0 8px 20px rgba(16, 41, 31, 0.4);
     }
     @keyframes aiFabPulse {
         0% { transform: scale(0.95); opacity: 0.75; }
