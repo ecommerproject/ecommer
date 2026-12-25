@@ -869,17 +869,19 @@ class StoreController extends Controller
             $sizes = ['30ml (Standard)', '50ml (Value Size)', '100ml (Jumbo)'];
             $defaultSize = '50ml (Value Size)';
             $sizeType = 'volume';
+            $beautyPool = [
+                $product->image_url,
+                'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1000&q=85',
+                'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=85',
+                'https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=1000&q=85',
+            ];
+            $gallery = array_slice(array_values(array_unique(array_filter($beautyPool))), 0, 3);
             $colors = [
                 [
                     'name' => $locale === 'km' ? 'រូបមន្តដើម Pure Glow' : 'Pure Glow',
                     'code' => '#10b981',
-                    'image' => $product->image_url,
+                    'image' => $gallery[0] ?? $product->image_url,
                 ],
-            ];
-            $gallery = [
-                $product->image_url,
-                'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1000&q=85',
-                'https://images.unsplash.com/photo-1608248597359-597495b54d3d?auto=format&fit=crop&w=1000&q=85',
             ];
         } else {
             $brand = 'Dara Selection';
@@ -906,8 +908,8 @@ class StoreController extends Controller
             'category_name' => $categoryName,
             'breadcrumbs' => $breadcrumbs,
             'price' => (float) $product->price,
-            'old_price' => $product->old_price === null ? null : (float) $product->old_price,
-            'discount_percent' => $product->old_price ? round((($product->old_price - $product->price) / $product->old_price) * 100) : null,
+            'old_price' => ($product->old_price !== null && (float) $product->old_price > (float) $product->price) ? (float) $product->old_price : null,
+            'discount_percent' => ($product->old_price && (float) $product->old_price > (float) $product->price) ? round((($product->old_price - $product->price) / $product->old_price) * 100) : null,
             'rating' => (float) $product->rating,
             'reviews_count' => 38 + ($product->id * 4),
             'stock' => $product->stock ?? 45,

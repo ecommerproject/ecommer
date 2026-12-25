@@ -44,7 +44,7 @@
                             data-index="{{ $index }}"
                             aria-label="View angle {{ $index + 1 }}"
                         >
-                            <img src="{{ $imgUrl }}" alt="{{ $product['name'] }} thumbnail {{ $index + 1 }}" loading="lazy">
+                            <img src="{{ $imgUrl }}" alt="{{ $product['name'] }} thumbnail {{ $index + 1 }}" loading="lazy" onerror="this.onerror=null; this.src='{{ $product['main_image'] }}';">
                         </button>
                     @endforeach
                 </div>
@@ -82,6 +82,7 @@
                         class="pdp-hero-image"
                         src="{{ $product['main_image'] }}"
                         alt="{{ $product['name'] }}"
+                        onerror="this.onerror=null; this.src='{{ $product['main_image'] }}';"
                     >
 
                     <button type="button" class="pdp-zoom-indicator" aria-label="Zoom image" id="pdp-zoom-trigger">
@@ -711,7 +712,8 @@ document.addEventListener('DOMContentLoaded', function () {
     color: #ffffff !important;
     box-shadow: 0 6px 16px rgba(16, 41, 31, 0.22) !important;
 }
-.pdp-btn-add-cart {
+.pdp-btn-add-cart,
+#pdp-add-to-cart-btn {
     flex: 1 !important;
     height: 48px !important;
     border-radius: 12px !important;
@@ -722,7 +724,13 @@ document.addEventListener('DOMContentLoaded', function () {
     box-shadow: 0 8px 20px rgba(16, 41, 31, 0.2) !important;
     transition: background 0.2s ease, transform 0.2s ease !important;
 }
-.pdp-btn-add-cart:hover {
+#pdp-add-to-cart-btn span,
+#pdp-add-to-cart-btn svg {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+}
+.pdp-btn-add-cart:hover,
+#pdp-add-to-cart-btn:hover {
     background: #173e2c !important;
     transform: translateY(-1px);
 }
