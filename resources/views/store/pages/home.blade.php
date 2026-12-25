@@ -667,7 +667,6 @@
             </style>
             <section class="promo-banner">
                 <div>
-                    <span class="section-kicker">{{ $translations['products']['promotion_kicker'] }}</span>
                     <h2>{!! $translations['products']['promotion_title'] !!}</h2>
                     <p>{{ $translations['products']['promotion_description'] }}</p>
                     <a href="{{ route('store.new-arrivals') }}">{{ $translations['products']['promotion_link'] }} <span>→</span></a>
