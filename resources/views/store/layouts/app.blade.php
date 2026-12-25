@@ -88,10 +88,23 @@
                 <span></span><span></span><span></span>
             </button>
             <a class="brand" href="{{ route('store.home') }}" aria-label="Collection Trend">
-                <span class="brand-mark" aria-hidden="true"><img src="{{ asset('images/logo-icon.svg') }}?v={{ time() }}" alt="Collection Trend Logo" width="58" height="54"></span>
+                <span class="brand-mark brand-emblem" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="36" height="36" rx="10" fill="url(#ctLogoGrad)"/>
+                        <path d="M12.5 14V11.5C12.5 8.46243 14.9624 6 18 6C21.0376 6 23.5 8.46243 23.5 11.5V14" stroke="#E2C482" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M9.5 14H26.5L25.3 26.5C25.1 28.2 23.7 29.5 22 29.5H14C12.3 29.5 10.9 28.2 10.7 26.5L9.5 14Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M14.5 19.5L17.2 22.2L22 17.4" stroke="#E2C482" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="ctLogoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#173E2C"/>
+                                <stop offset="1" stop-color="#10291F"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </span>
                 <div class="brand-copy">
-                    <div class="brand-copy-title">collection<span>-trend</span></div>
-                    <small>STORE &amp; LIVING</small>
+                    <div class="brand-copy-title">Collection<span>Trend</span></div>
+                    <small class="brand-sub-tag">STORE &amp; LIVING</small>
                 </div>
             </a>
 
@@ -457,8 +470,14 @@
         <div class="container footer-grid">
             <div class="footer-about">
                 <a class="brand footer-brand" href="{{ route('store.home') }}">
-                    <span class="brand-mark" aria-hidden="true"><img src="{{ asset('images/logo-icon.svg') }}?v=1793855471" alt="Collection Trend Logo" width="44" height="44"></span>
-                    <span class="brand-copy"><span class="brand-title-line">Collection <span>Trend</span></span><small class="footer-tagline-text">{{ $translations['footer']['tagline'] }}</small></span>
+                    <span class="brand-mark footer-brand-emblem" aria-hidden="true">
+                        <svg viewBox="0 0 36 36" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12.5 14V11.5C12.5 8.46243 14.9624 6 18 6C21.0376 6 23.5 8.46243 23.5 11.5V14" stroke="#E2C482" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M9.5 14H26.5L25.3 26.5C25.1 28.2 23.7 29.5 22 29.5H14C12.3 29.5 10.9 28.2 10.7 26.5L9.5 14Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M14.5 19.5L17.2 22.2L22 17.4" stroke="#E2C482" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span class="brand-copy"><span class="brand-title-line">Collection<span>Trend</span></span><small class="footer-tagline-text">{{ $translations['footer']['tagline'] }}</small></span>
                 </a>
                 <p>{{ $translations['footer']['about'] }}</p>
                 <div class="social-links" aria-label="{{ $translations['footer']['social'] }}">

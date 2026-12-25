@@ -12,36 +12,6 @@
             <span aria-current="page">{{ $translations['nav']['about'] }}</span>
         </nav>
 
-        {{-- Luxury Emerald Hero Banner --}}
-        <header class="catalog-luxury-header about-luxury-header">
-            <div class="catalog-header-glow"></div>
-            <div class="catalog-header-content">
-                <span class="catalog-kicker-badge">
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/></svg>
-                    <span>{{ $translations['about_page']['eyebrow'] }}</span>
-                </span>
-                <h1 class="catalog-title">{{ $translations['about_page']['heading'] }}</h1>
-                <p class="catalog-description">{{ $translations['about_page']['description'] }}</p>
-            </div>
-
-            <div class="catalog-header-stats">
-                <div class="catalog-stat-card">
-                    <span class="stat-number">100%</span>
-                    <span class="stat-label">{{ $locale === 'km' ? 'ធានាសុទ្ធពិត' : 'Certified Authentic' }}</span>
-                </div>
-                <div class="catalog-stat-card">
-                    <span class="stat-number text-amber">24-48h</span>
-                    <span class="stat-label">{{ $locale === 'km' ? 'ដឹកជញ្ជូនរហ័ស' : 'Fast Delivery' }}</span>
-                </div>
-                <div class="catalog-stat-card highlight">
-                    <span class="stat-badge-icon">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                    </span>
-                    <span class="stat-label">4.9 ★ Rating</span>
-                </div>
-            </div>
-        </header>
-
         {{-- Brand Story Split Section --}}
         <section class="about-story-grid">
             <div class="about-story-card">

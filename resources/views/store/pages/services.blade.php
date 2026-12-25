@@ -12,38 +12,6 @@
             <span aria-current="page">{{ $translations['nav']['guarantee'] ?? ($locale === 'km' ? 'ការធានា&សេវា' : 'Warranty & Services') }}</span>
         </nav>
 
-        {{-- Luxury Emerald Hero Banner --}}
-        <header class="catalog-luxury-header services-luxury-header">
-            <div class="catalog-header-glow"></div>
-            <div class="catalog-header-content">
-                <span class="catalog-kicker-badge">
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                    <span>{{ $translations['services_page']['eyebrow'] ?? ($locale === 'km' ? 'ទំនុកចិត្ត និងគុណភាពខ្ពស់' : 'TRUST & PREMIUM QUALITY') }}</span>
-                </span>
-                <h1 class="catalog-title">{{ $translations['services_page']['heading'] ?? ($locale === 'km' ? 'ការធានាគុណភាព & សេវាកម្មអតិថិជន' : 'Warranty & Customer Services') }}</h1>
-                <p class="catalog-description">
-                    {{ $translations['services_page']['description'] ?? ($locale === 'km' ? 'យើងផ្តល់នូវការធានាគុណភាព ១០០% សេវាដឹកជញ្ជូនរហ័ស គោលការណ៍ប្តូរទំនិញ ៧ ថ្ងៃ និងការបម្រើអតិថិជនដោយយកចិត្តទុកដាក់បំផុត។' : 'We offer 100% genuine quality guarantee, fast nationwide delivery, 7-day hassle-free returns, and dedicated VIP customer support.') }}
-                </p>
-            </div>
-
-            <div class="catalog-header-stats">
-                <div class="catalog-stat-card">
-                    <span class="stat-number">100%</span>
-                    <span class="stat-label">{{ $locale === 'km' ? 'ធានាសុទ្ធពិត' : 'Certified Authentic' }}</span>
-                </div>
-                <div class="catalog-stat-card">
-                    <span class="stat-number text-amber">7 ថ្ងៃ</span>
-                    <span class="stat-label">{{ $locale === 'km' ? 'ប្តូរទំនិញងាយស្រួល' : 'Easy Returns' }}</span>
-                </div>
-                <div class="catalog-stat-card highlight">
-                    <span class="stat-badge-icon">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                    </span>
-                    <span class="stat-label">{{ $locale === 'km' ? 'ជំនួយ 24/7' : '24/7 VIP Care' }}</span>
-                </div>
-            </div>
-        </header>
-
         {{-- 4 Pillars of Warranty & Service --}}
         <section class="about-values-section" id="pillars" aria-label="Core Pillars">
             <div class="about-values-header">
