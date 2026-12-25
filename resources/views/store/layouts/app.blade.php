@@ -3442,18 +3442,8 @@
         <div class="ai-bot-window" id="aiBotWindow" style="display: none;" role="dialog" aria-label="AI Shopping Assistant">
             <div class="ai-bot-header">
                 <div class="ai-bot-header-left">
-                    <span class="ai-bot-avatar" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-                            <path d="M12 2L14.2 8.2L20.5 10.5L14.2 12.8L12 19L9.8 12.8L3.5 10.5L9.8 8.2L12 2Z" fill="url(#aiGoldGrad)" stroke="#fce7b2" stroke-width="1.2" stroke-linejoin="round"/>
-                            <circle cx="19" cy="5" r="1.4" fill="#fde68a"/>
-                            <circle cx="5.5" cy="18.5" r="1.1" fill="#6ee7b7"/>
-                            <defs>
-                                <linearGradient id="aiGoldGrad" x1="3.5" y1="2" x2="20.5" y2="19" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#fef08a"/>
-                                    <stop offset="1" stop-color="#d8a962"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
+                    <span class="ai-bot-avatar" aria-hidden="true" style="padding: 0; overflow: hidden; border-radius: 50%; border: 1.5px solid rgba(229, 179, 90, 0.75);">
+                        <img src="{{ asset('images/ai-robot-mascot.jpg') }}" alt="" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); filter: hue-rotate(-46deg) saturate(0.95) brightness(1.02); display: block;">
                     </span>
                     <div>
                         <strong>Collection Trend AI</strong>
@@ -3472,18 +3462,33 @@
                 <div class="ai-msg ai-msg-bot">
                     <div class="ai-msg-bubble">
                         {{ $locale === 'km'
-                            ? 'សួស្តី! 👋 ខ្ញុំជាជំនួយការ AI របស់ Collection Trend។ តើអ្នកចង់ស្វែងរកទំនិញអ្វី ឬសួរអំពីប្រូម៉ូសិន និងការដឹកជញ្ជូន?'
-                            : 'Hi there! 👋 I am Collection Trend AI. Ask me to find products, check deals, or help with shipping!' }}
+                            ? 'សួស្តី! ខ្ញុំជាជំនួយការ AI របស់ Collection Trend។ តើអ្នកចង់ស្វែងរកទំនិញអ្វី ឬសួរអំពីប្រូម៉ូសិន និងការដឹកជញ្ជូន?'
+                            : 'Hi there! I am Collection Trend AI. Ask me to find products, check deals, or help with shipping!' }}
                     </div>
                 </div>
             </div>
 
             <div class="ai-bot-chips" id="aiBotChips">
-                <button type="button" onclick="sendAiPrompt('{{ $locale === 'km' ? 'ប្រូម៉ូសិនបញ្ចុះតម្លៃ' : 'Show me deals' }}')">🔥 {{ $locale === 'km' ? 'ប្រូម៉ូសិន' : 'Deals' }}</button>
-                <button type="button" onclick="sendAiPrompt('{{ $locale === 'km' ? 'ទឹកអប់' : 'Perfumes' }}')">🧴 {{ $locale === 'km' ? 'ទឹកអប់' : 'Perfumes' }}</button>
-                <button type="button" onclick="sendAiPrompt('{{ $locale === 'km' ? 'ទូរស័ព្ទ' : 'Phones' }}')">📱 {{ $locale === 'km' ? 'ទូរស័ព្ទ' : 'Phones' }}</button>
-                <button type="button" onclick="sendAiPrompt('{{ $locale === 'km' ? 'ការដឹកជញ្ជូន' : 'Shipping info' }}')">🚚 {{ $locale === 'km' ? 'ដឹកជញ្ជូន' : 'Shipping' }}</button>
-                <button type="button" onclick="sendAiPrompt('{{ $locale === 'km' ? 'តាមដានការកុម្ម៉ង់' : 'Track order' }}')">📦 {{ $locale === 'km' ? 'តាមដាន' : 'Track' }}</button>
+                <button type="button" onclick="sendAiPrompt('{{ $locale === 'km' ? 'ប្រូម៉ូសិនបញ្ចុះតម្លៃ' : 'Show me deals' }}')">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                    <span>{{ $locale === 'km' ? 'ប្រូម៉ូសិន' : 'Deals' }}</span>
+                </button>
+                <button type="button" onclick="sendAiPrompt('{{ $locale === 'km' ? 'ទឹកអប់' : 'Perfumes' }}')">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"></path><path d="M7 9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9z"></path></svg>
+                    <span>{{ $locale === 'km' ? 'ទឹកអប់' : 'Perfumes' }}</span>
+                </button>
+                <button type="button" onclick="sendAiPrompt('{{ $locale === 'km' ? 'ទូរស័ព្ទ' : 'Phones' }}')">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                    <span>{{ $locale === 'km' ? 'ទូរស័ព្ទ' : 'Phones' }}</span>
+                </button>
+                <button type="button" onclick="sendAiPrompt('{{ $locale === 'km' ? 'ការដឹកជញ្ជូន' : 'Shipping info' }}')">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                    <span>{{ $locale === 'km' ? 'ដឹកជញ្ជូន' : 'Shipping' }}</span>
+                </button>
+                <button type="button" onclick="sendAiPrompt('{{ $locale === 'km' ? 'តាមដានការកុម្ម៉ង់' : 'Track order' }}')">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                    <span>{{ $locale === 'km' ? 'តាមដាន' : 'Track' }}</span>
+                </button>
             </div>
 
             <form class="ai-bot-input-bar" onsubmit="handleAiSubmit(event)">
@@ -3812,6 +3817,9 @@
     .ai-bot-chips button {
         flex-shrink: 0;
         padding: 5px 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
         border-radius: 999px;
         border: 1px solid #dce8de;
         background: #f5f9f6;
@@ -3889,7 +3897,7 @@
     window.clearAiChat = function() {
         const box = document.getElementById('aiBotMessages');
         if (!box) return;
-        box.innerHTML = `<div class="ai-msg ai-msg-bot"><div class="ai-msg-bubble">{{ $locale === 'km' ? 'សួស្តី! 👋 ខ្ញុំជាជំនួយការ AI របស់ Collection Trend។ តើអ្នកចង់ស្វែងរកទំនិញអ្វី ឬសួរអំពីប្រូម៉ូសិន និងការដឹកជញ្ជូន?' : 'Hi there! 👋 I am Collection Trend AI. Ask me to find products, check deals, or help with shipping!' }}</div></div>`;
+        box.innerHTML = `<div class="ai-msg ai-msg-bot"><div class="ai-msg-bubble">{{ $locale === 'km' ? 'សួស្តី! ខ្ញុំជាជំនួយការ AI របស់ Collection Trend។ តើអ្នកចង់ស្វែងរកទំនិញអ្វី ឬសួរអំពីប្រូម៉ូសិន និងការដឹកជញ្ជូន?' : 'Hi there! I am Collection Trend AI. Ask me to find products, check deals, or help with shipping!' }}</div></div>`;
     };
 
     window.sendAiPrompt = function(text) {
