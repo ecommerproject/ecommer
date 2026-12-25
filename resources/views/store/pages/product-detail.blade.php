@@ -659,11 +659,72 @@ document.addEventListener('DOMContentLoaded', function () {
     border: 1.5px solid #d5e0d8 !important;
     background: #ffffff !important;
 }
+.pdp-thumb-btn {
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    border: 2px solid rgba(16, 41, 31, 0.1) !important;
+    transition: border-color 0.2s ease, transform 0.2s ease !important;
+}
+.pdp-thumb-btn.active {
+    border-color: #c99c4d !important;
+    box-shadow: 0 4px 12px rgba(201, 156, 77, 0.25) !important;
+}
+.pdp-main-image-wrap {
+    border-radius: 22px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(16, 41, 31, 0.08) !important;
+    box-shadow: 0 12px 30px rgba(16, 41, 31, 0.06) !important;
+}
+.pdp-color-card {
+    border-radius: 14px !important;
+    border: 2px solid rgba(16, 41, 31, 0.1) !important;
+    overflow: hidden !important;
+    transition: border-color 0.2s ease, transform 0.2s ease !important;
+}
+.pdp-color-card.selected {
+    border-color: #10291f !important;
+    box-shadow: 0 4px 14px rgba(16, 41, 31, 0.16) !important;
+}
+.pdp-sizes-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+}
+.pdp-size-pill {
+    white-space: nowrap !important;
+    padding: 10px 18px !important;
+    border-radius: 12px !important;
+    border: 1.5px solid rgba(16, 41, 31, 0.14) !important;
+    background: #ffffff !important;
+    color: #10291f !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    transition: all 0.2s ease !important;
+}
+.pdp-size-pill:hover {
+    border-color: #10291f !important;
+    background: #f4f8f5 !important;
+}
+.pdp-size-pill.selected {
+    background: #10291f !important;
+    border-color: #10291f !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(16, 41, 31, 0.22) !important;
+}
 .pdp-btn-add-cart {
     flex: 1 !important;
     height: 48px !important;
     border-radius: 12px !important;
     font-weight: 700 !important;
+    background: #10291f !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 8px 20px rgba(16, 41, 31, 0.2) !important;
+    transition: background 0.2s ease, transform 0.2s ease !important;
+}
+.pdp-btn-add-cart:hover {
+    background: #173e2c !important;
+    transform: translateY(-1px);
 }
 .pdp-btn-wishlist {
     flex: 0 0 48px !important;
