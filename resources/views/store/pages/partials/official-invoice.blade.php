@@ -1,3 +1,230 @@
+@once
+<style>
+    .inv-container-inner {
+        font-family: 'Plus Jakarta Sans', 'DM Sans', 'Kantumruy Pro', sans-serif !important;
+        color: #10291f !important;
+        background: #ffffff !important;
+        padding: 28px 32px !important;
+        border-radius: 16px !important;
+        border-top: 5px solid #10291f !important;
+        font-variant-numeric: tabular-nums;
+    }
+    .inv-head-row {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: flex-start !important;
+        gap: 24px !important;
+        margin-bottom: 22px !important;
+    }
+    .inv-brand-logo-wrap {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        margin-bottom: 10px !important;
+    }
+    .inv-brand-logo-img {
+        border-radius: 12px !important;
+        border: 1px solid rgba(16, 41, 31, 0.1) !important;
+        padding: 4px !important;
+        background: #f8faf9 !important;
+    }
+    .inv-brand-title {
+        font-size: 1.45rem !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.02em !important;
+        color: #10291f !important;
+        margin: 0 !important;
+    }
+    .inv-store-info {
+        font-size: 0.82rem !important;
+        color: #64748b !important;
+        line-height: 1.65 !important;
+    }
+    .inv-phone-highlight {
+        color: #10291f !important;
+        font-weight: 700 !important;
+    }
+    .inv-head-meta {
+        min-width: 260px !important;
+    }
+    .inv-title-badge {
+        background: linear-gradient(135deg, #10291f 0%, #1b4634 100%) !important;
+        border: 1px solid rgba(229, 179, 90, 0.45) !important;
+        border-radius: 14px !important;
+        padding: 12px 20px !important;
+        text-align: center !important;
+        margin-bottom: 10px !important;
+        box-shadow: 0 8px 20px rgba(16, 41, 31, 0.14) !important;
+    }
+    .inv-badge-main {
+        color: #ffffff !important;
+        font-size: 1.15rem !important;
+        font-weight: 700 !important;
+    }
+    .inv-badge-sub {
+        color: #e5b35a !important;
+        font-size: 0.68rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.16em !important;
+        margin-top: 2px !important;
+    }
+    .inv-meta-card {
+        background: #f7faf8 !important;
+        border: 1px solid rgba(16, 41, 31, 0.08) !important;
+        border-radius: 14px !important;
+        padding: 12px 16px !important;
+    }
+    .meta-card-line {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 3px 0 !important;
+        font-size: 0.82rem !important;
+    }
+    .m-lbl {
+        color: #64748b !important;
+    }
+    .m-val {
+        color: #10291f !important;
+        font-weight: 600 !important;
+    }
+    .inv-decor-divider {
+        height: 1px !important;
+        background: linear-gradient(90deg, rgba(16, 41, 31, 0.18), rgba(201, 156, 77, 0.45), rgba(16, 41, 31, 0.05)) !important;
+        margin: 18px 0 !important;
+        border: none !important;
+    }
+    .inv-box-card {
+        background: #f7faf8 !important;
+        border: 1px solid rgba(16, 41, 31, 0.08) !important;
+        border-radius: 14px !important;
+        overflow: hidden !important;
+    }
+    .inv-box-header {
+        background: rgba(16, 41, 31, 0.04) !important;
+        padding: 10px 16px !important;
+        border-bottom: 1px solid rgba(16, 41, 31, 0.07) !important;
+        font-size: 0.8rem !important;
+        color: #10291f !important;
+    }
+    .inv-box-body {
+        padding: 14px 16px !important;
+        font-size: 0.84rem !important;
+    }
+    .box-lbl {
+        color: #64748b !important;
+        margin-right: 6px !important;
+    }
+    .box-val {
+        color: #10291f !important;
+    }
+    .inv-table-frame {
+        border-radius: 14px !important;
+        overflow: hidden !important;
+        border: 1px solid rgba(16, 41, 31, 0.09) !important;
+        margin-bottom: 20px !important;
+    }
+    .inv-official-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+    .inv-official-table thead th {
+        background: #10291f !important;
+        color: #ffffff !important;
+        font-size: 0.78rem !important;
+        font-weight: 700 !important;
+        padding: 12px 14px !important;
+        letter-spacing: 0.02em !important;
+    }
+    .inv-official-table tbody td {
+        padding: 13px 14px !important;
+        font-size: 0.85rem !important;
+        border-bottom: 1px solid rgba(16, 41, 31, 0.06) !important;
+        color: #10291f !important;
+    }
+    .inv-official-table tbody tr:last-child td {
+        border-bottom: none !important;
+    }
+    .inv-calc-section {
+        display: flex !important;
+        justify-content: space-between !important;
+        gap: 24px !important;
+        margin-bottom: 22px !important;
+    }
+    .inv-policy-alert {
+        background: #fbfaf7 !important;
+        border: 1px solid rgba(201, 156, 77, 0.35) !important;
+        border-left: 3.5px solid #c99c4d !important;
+        border-radius: 10px !important;
+        padding: 12px 14px !important;
+        font-size: 0.78rem !important;
+        color: #475569 !important;
+        line-height: 1.55 !important;
+    }
+    .inv-calc-totals {
+        min-width: 270px !important;
+        background: #f7faf8 !important;
+        border: 1px solid rgba(16, 41, 31, 0.09) !important;
+        border-radius: 14px !important;
+        padding: 14px 18px !important;
+    }
+    .calc-line {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 4px 0 !important;
+        font-size: 0.84rem !important;
+    }
+    .calc-divider {
+        height: 1px !important;
+        background: rgba(16, 41, 31, 0.1) !important;
+        margin: 6px 0 !important;
+    }
+    .grand-total-usd .calc-val {
+        font-size: 1.25rem !important;
+        font-weight: 800 !important;
+        color: #10291f !important;
+    }
+    .inv-paid-seal-stamp {
+        margin-top: 12px !important;
+        border: 1.5px dashed #16a34a !important;
+        background: #f0fdf4 !important;
+        border-radius: 10px !important;
+        padding: 8px 12px !important;
+        text-align: center !important;
+    }
+    .seal-mark {
+        display: block !important;
+        font-size: 0.95rem !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.14em !important;
+        color: #15803d !important;
+    }
+    .seal-khmer {
+        display: block !important;
+        font-size: 0.74rem !important;
+        font-weight: 700 !important;
+        color: #166534 !important;
+    }
+    .seal-date {
+        display: block !important;
+        font-size: 0.7rem !important;
+        color: #15803d !important;
+    }
+    .inv-bottom-note {
+        border-top: 1px solid rgba(16, 41, 31, 0.09) !important;
+        padding-top: 14px !important;
+        text-align: center !important;
+        font-size: 0.8rem !important;
+        color: #64748b !important;
+    }
+    .inv-bottom-note .thank-msg {
+        color: #10291f !important;
+        font-weight: 700 !important;
+        margin-bottom: 3px !important;
+    }
+</style>
+@endonce
 @php
     $isCod = $order->payment_method === 'Cash on Delivery (COD)';
     $rawAddr = trim((string) ($order->shipping_address ?? ''));
