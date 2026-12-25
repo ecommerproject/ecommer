@@ -3496,49 +3496,7 @@
 
         <button type="button" class="ai-bot-fab" id="aiBotFab" onclick="toggleAiBot()" aria-label="Open AI Assistant" title="{{ $locale === 'km' ? 'សួរជំនួយការ AI' : 'Ask AI Assistant' }}">
             <span class="ai-fab-icon-open" aria-hidden="true">
-                <svg viewBox="0 0 64 64" width="60" height="60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Sweeping Outer Crescent Orbital Arcs -->
-                    <path d="M11 25C14.5 12.8 27.5 6.5 40.2 10.2C47.2 12.3 52.6 17.5 55 24" stroke="url(#aiArcGrad1)" stroke-width="3.2" stroke-linecap="round"/>
-                    <path d="M53 39C49.5 51.2 36.5 57.5 23.8 53.8C16.8 51.7 11.4 46.5 9 40" stroke="url(#aiArcGrad2)" stroke-width="3.2" stroke-linecap="round"/>
-                    <!-- Circuit Dots -->
-                    <circle cx="15.5" cy="14" r="2" fill="#38bdf8"/>
-                    <circle cx="48.5" cy="50" r="2" fill="#c084fc"/>
-                    <circle cx="8" cy="33" r="1.5" fill="#818cf8"/>
-                    <circle cx="56" cy="31" r="1.5" fill="#38bdf8"/>
-
-                    <!-- Stylized 'A' -->
-                    <path d="M15 44L24.5 21H29.8L39.3 44H33.8L27.1 27.2L20.5 44H15Z" fill="url(#aiLetterGrad)"/>
-                    <!-- Faceted Cyan Gem inside 'A' -->
-                    <polygon points="27.1,30.5 30.8,34.4 30.8,39.2 27.1,43.1 23.4,39.2 23.4,34.4" fill="url(#aiGemGrad)" stroke="#e0f2fe" stroke-width="1"/>
-
-                    <!-- Stylized 'i' stem -->
-                    <rect x="42.2" y="28.2" width="5.2" height="15.8" rx="1.6" fill="url(#aiLetterGrad)"/>
-                    <!-- Orbiting Gem above 'i' -->
-                    <polygon points="44.8,17.2 48,20.2 44.8,23.8 41.6,20.2" fill="url(#aiGemGrad)" stroke="#e0f2fe" stroke-width="0.9"/>
-                    <ellipse cx="44.8" cy="20.5" rx="6" ry="1.8" transform="rotate(-18 44.8 20.5)" stroke="#38bdf8" stroke-width="1.2"/>
-
-                    <defs>
-                        <linearGradient id="aiArcGrad1" x1="10" y1="9" x2="55" y2="25" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#0ea5e9"/>
-                            <stop offset="0.55" stop-color="#6366f1"/>
-                            <stop offset="1" stop-color="#a855f7"/>
-                        </linearGradient>
-                        <linearGradient id="aiArcGrad2" x1="54" y1="55" x2="9" y2="39" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#0ea5e9"/>
-                            <stop offset="0.55" stop-color="#6366f1"/>
-                            <stop offset="1" stop-color="#a855f7"/>
-                        </linearGradient>
-                        <linearGradient id="aiLetterGrad" x1="15" y1="21" x2="47" y2="44" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#0284c7"/>
-                            <stop offset="0.5" stop-color="#4f46e5"/>
-                            <stop offset="1" stop-color="#9333ea"/>
-                        </linearGradient>
-                        <linearGradient id="aiGemGrad" x1="23" y1="30" x2="31" y2="43" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#7dd3fc"/>
-                            <stop offset="1" stop-color="#2563eb"/>
-                        </linearGradient>
-                    </defs>
-                </svg>
+                <img src="{{ asset('images/ai-robot-mascot.jpg') }}" alt="AI Assistant" class="ai-fab-mascot-img">
             </span>
             <span class="ai-fab-icon-close" aria-hidden="true">✕</span>
         </button>
@@ -3557,29 +3515,42 @@
     }
     .ai-bot-fab {
         position: relative;
-        width: 62px;
-        height: 62px;
+        width: 64px;
+        height: 64px;
         padding: 0;
         border-radius: 50%;
         display: grid;
         place-items: center;
-        border: none;
-        background: transparent;
+        border: 2px solid rgba(56, 189, 248, 0.75);
+        background: #0b1528;
         cursor: pointer;
-        box-shadow: none;
-        filter: drop-shadow(0 6px 14px rgba(79, 70, 229, 0.28));
-        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), filter 0.28s ease;
+        overflow: hidden;
+        box-shadow: 0 10px 26px rgba(8, 18, 38, 0.45), 0 0 18px rgba(56, 189, 248, 0.35);
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
     .ai-bot-fab:hover {
-        transform: translateY(-3px) scale(1.08);
-        filter: drop-shadow(0 10px 22px rgba(56, 189, 248, 0.45));
+        transform: translateY(-3px) scale(1.07);
+        border-color: #7dd3fc;
+        box-shadow: 0 14px 32px rgba(8, 18, 38, 0.55), 0 0 26px rgba(56, 189, 248, 0.6);
+    }
+    .ai-fab-icon-open {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+    .ai-fab-mascot-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.18);
+        display: block;
     }
     .ai-bot-fab.is-open {
         width: 44px;
         height: 44px;
-        background: #10291f;
-        border: 1.5px solid rgba(229, 179, 90, 0.55);
-        box-shadow: 0 8px 20px rgba(16, 41, 31, 0.35);
+        background: #0b1528;
+        border: 2px solid rgba(56, 189, 248, 0.75);
+        box-shadow: 0 8px 20px rgba(8, 18, 38, 0.4);
     }
     @keyframes aiFabPulse {
         0% { transform: scale(0.95); opacity: 0.75; }
