@@ -409,14 +409,94 @@
             </section>
 
             <section class="product-section" id="featured">
+                <style>
+                    #featured .product-section-header {
+                        display: flex;
+                        align-items: flex-end;
+                        justify-content: space-between;
+                        flex-wrap: wrap;
+                        gap: 16px;
+                        margin-bottom: 22px;
+                    }
+                    #featured .section-title-wrap {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 4px;
+                        background: transparent !important;
+                        border: none !important;
+                        padding: 0 !important;
+                        box-shadow: none !important;
+                    }
+                    #featured .section-title-wrap .section-kicker {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+                        font-size: 0.72rem;
+                        font-weight: 700;
+                        letter-spacing: 0.14em;
+                        text-transform: uppercase;
+                        color: #245943;
+                        background: transparent !important;
+                        border: none !important;
+                        padding: 0 !important;
+                    }
+                    #featured .section-title-wrap .section-kicker svg {
+                        color: #c99c4d;
+                    }
+                    #featured .section-title-wrap h2 {
+                        margin: 0;
+                        font-family: 'Plus Jakarta Sans', 'DM Sans', 'Kantumruy Pro', sans-serif;
+                        font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+                        font-weight: 800;
+                        letter-spacing: -0.025em;
+                        line-height: 1.15;
+                        color: #10291f;
+                    }
+                    #featured .section-title-wrap h2 .heading-italic-accent {
+                        font-family: 'Playfair Display', Georgia, serif;
+                        font-style: italic;
+                        font-weight: 700;
+                        background: linear-gradient(120deg, #173e2c 0%, #c99c4d 100%);
+                        -webkit-background-clip: text;
+                        -webkit-text-fill-color: transparent;
+                        background-clip: text;
+                        padding-right: 4px;
+                    }
+                    #featured .section-actions-bar {
+                        display: flex;
+                        align-items: center;
+                        flex-wrap: wrap;
+                        gap: 10px;
+                    }
+                    #featured .product-sort-pill,
+                    #featured .wishlist-filter,
+                    #featured .view-all-pill {
+                        height: 40px;
+                        border-radius: 999px !important;
+                        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+                    }
+                    #featured .product-sort-pill:hover,
+                    #featured .wishlist-filter:hover,
+                    #featured .view-all-pill:hover {
+                        transform: translateY(-1px);
+                        box-shadow: 0 6px 16px rgba(16, 41, 31, 0.08);
+                    }
+                </style>
                 <div class="product-section-header">
                     <div class="section-title-wrap">
                         <span class="section-kicker">
                             <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/></svg>
-                            {{ $translations['products']['section_kicker'] }}
-
-
-                        <h2>{{ $translations['products']['popular'] }}</h2>
+                            <span>{{ $translations['products']['section_kicker'] }}</span>
+                        </span>
+                        <h2>
+                            @if ($locale === 'en')
+                                Popular <span class="heading-italic-accent">Products</span>
+                            @else
+                                {{ $translations['products']['popular'] }}
+                            @endif
+                        </h2>
                     </div>
 
                     <div class="section-actions-bar">
