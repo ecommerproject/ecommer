@@ -3497,21 +3497,24 @@
         <button type="button" class="ai-bot-fab" id="aiBotFab" onclick="toggleAiBot()" aria-label="Open AI Assistant" title="{{ $locale === 'km' ? 'សួរជំនួយការ AI' : 'Ask AI Assistant' }}">
             <span class="ai-fab-pulse" aria-hidden="true"></span>
             <span class="ai-fab-icon-open" aria-hidden="true">
-                <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
-                    <path d="M14 2.5L16.7 10.3L24.5 13L16.7 15.7L14 23.5L11.3 15.7L3.5 13L11.3 10.3L14 2.5Z" fill="url(#aiFabGold)" stroke="#fff7d6" stroke-width="1.3" stroke-linejoin="round"/>
-                    <circle cx="22.5" cy="5.5" r="1.7" fill="#fde68a"/>
-                    <circle cx="6" cy="21.5" r="1.3" fill="#6ee7b7"/>
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="16" cy="16" r="13.5" stroke="url(#aiRingGrad)" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+                    <path d="M16 5.5L18.45 13.55L26.5 16L18.45 18.45L16 26.5L13.55 18.45L5.5 16L13.55 13.55L16 5.5Z" fill="url(#aiFabGold)"/>
+                    <path d="M23.5 6.5L24.3 8.7L26.5 9.5L24.3 10.3L23.5 12.5L22.7 10.3L20.5 9.5L22.7 8.7L23.5 6.5Z" fill="#fff7d6"/>
                     <defs>
-                        <linearGradient id="aiFabGold" x1="3.5" y1="2.5" x2="24.5" y2="23.5" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#fff3b0"/>
-                            <stop offset="0.55" stop-color="#e5b35a"/>
+                        <linearGradient id="aiFabGold" x1="5.5" y1="5.5" x2="26.5" y2="26.5" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#fff8dc"/>
+                            <stop offset="0.5" stop-color="#e5b35a"/>
                             <stop offset="1" stop-color="#c98e32"/>
+                        </linearGradient>
+                        <linearGradient id="aiRingGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#fde68a"/>
+                            <stop offset="1" stop-color="#6ee7b7"/>
                         </linearGradient>
                     </defs>
                 </svg>
             </span>
             <span class="ai-fab-icon-close" aria-hidden="true">✕</span>
-            <span class="ai-fab-tag">AI</span>
         </button>
     </div>
 
@@ -3528,30 +3531,30 @@
     }
     .ai-bot-fab {
         position: relative;
-        width: 58px;
-        height: 58px;
+        width: 56px;
+        height: 56px;
         padding: 0;
-        border-radius: 20px;
+        border-radius: 50%;
         display: grid;
         place-items: center;
-        border: 1.5px solid rgba(244, 215, 158, 0.7);
-        background: radial-gradient(circle at 30% 25%, rgba(216, 169, 98, 0.25) 0%, transparent 55%),
-                    linear-gradient(140deg, #0d261c 0%, #173e2c 52%, #245943 100%);
+        border: 1.5px solid rgba(229, 179, 90, 0.55);
+        background: radial-gradient(circle at 30% 25%, rgba(229, 179, 90, 0.22) 0%, transparent 55%),
+                    linear-gradient(140deg, #0d261c 0%, #173e2c 55%, #245943 100%);
         color: #ffffff;
         cursor: pointer;
-        box-shadow: 0 14px 32px rgba(16, 41, 31, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        box-shadow: 0 12px 28px rgba(16, 41, 31, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
         transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .ai-bot-fab:hover {
-        transform: translateY(-3px) scale(1.05);
+        transform: translateY(-3px) scale(1.06);
         border-color: #fde68a;
-        box-shadow: 0 18px 40px rgba(16, 41, 31, 0.48), 0 0 20px rgba(216, 169, 98, 0.32);
+        box-shadow: 0 16px 36px rgba(16, 41, 31, 0.45), 0 0 22px rgba(229, 179, 90, 0.35);
     }
     .ai-fab-pulse {
         position: absolute;
         inset: -5px;
-        border-radius: 24px;
-        border: 2px solid rgba(216, 169, 98, 0.45);
+        border-radius: 50%;
+        border: 1.5px solid rgba(229, 179, 90, 0.45);
         animation: aiFabPulse 2.4s infinite ease-out;
         pointer-events: none;
     }
