@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'default_locale' => 'km',
+    'default_locale' => 'en',
     'supported_locales' => ['km', 'en'],
     'categories' => ['perfumes', 'phones', 'computers', 'fashion', 'beauty'],
     'featured_products_count' => 8,

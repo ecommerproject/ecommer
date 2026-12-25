@@ -570,9 +570,12 @@ class StoreController extends Controller
 
         if (is_string($requestedLocale) && in_array($requestedLocale, config('store.supported_locales'), true)) {
             $request->session()->put('store_locale', $requestedLocale);
+            $locale = $requestedLocale;
+        } else {
+            $locale = config('store.default_locale', 'en');
+            $request->session()->put('store_locale', $locale);
         }
 
-        $locale = $request->session()->get('store_locale', config('store.default_locale'));
         app()->setLocale($locale);
 
         return $locale;
