@@ -3497,19 +3497,45 @@
         <button type="button" class="ai-bot-fab" id="aiBotFab" onclick="toggleAiBot()" aria-label="Open AI Assistant" title="{{ $locale === 'km' ? 'សួរជំនួយការ AI' : 'Ask AI Assistant' }}">
             <span class="ai-fab-pulse" aria-hidden="true"></span>
             <span class="ai-fab-icon-open" aria-hidden="true">
-                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="16" cy="16" r="13.5" stroke="url(#aiRingGrad)" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
-                    <path d="M16 5.5L18.45 13.55L26.5 16L18.45 18.45L16 26.5L13.55 18.45L5.5 16L13.55 13.55L16 5.5Z" fill="url(#aiFabGold)"/>
-                    <path d="M23.5 6.5L24.3 8.7L26.5 9.5L24.3 10.3L23.5 12.5L22.7 10.3L20.5 9.5L22.7 8.7L23.5 6.5Z" fill="#fff7d6"/>
+                <svg viewBox="0 0 48 48" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Outer Cyber Orbital Swooshes -->
+                    <path d="M9.5 18.5C12.2 10.2 21.5 6.2 30.2 8.8C34.5 10.1 38 13 39.8 16.8" stroke="url(#aiArcGrad1)" stroke-width="2.1" stroke-linecap="round"/>
+                    <path d="M38.5 29.5C35.8 37.8 26.5 41.8 17.8 39.2C13.5 37.9 10 35 8.2 31.2" stroke="url(#aiArcGrad2)" stroke-width="2.1" stroke-linecap="round"/>
+                    <circle cx="13" cy="11.5" r="1.2" fill="#38bdf8"/>
+                    <circle cx="35.5" cy="36.5" r="1.2" fill="#c084fc"/>
+                    <circle cx="7.5" cy="25.5" r="0.9" fill="#818cf8"/>
+                    <circle cx="40.5" cy="22.5" r="0.9" fill="#38bdf8"/>
+
+                    <!-- Stylized 'A' -->
+                    <path d="M12.5 32.5L19.2 16.5H22.8L29.5 32.5H25.7L21 20.6L16.3 32.5H12.5Z" fill="url(#aiLetterGrad)"/>
+                    <!-- Faceted Cyan Gem inside 'A' -->
+                    <polygon points="21,23.5 23.6,26.2 23.6,29.5 21,32.2 18.4,29.5 18.4,26.2" fill="url(#aiGemGrad)" stroke="#bae6fd" stroke-width="0.7"/>
+
+                    <!-- Stylized 'i' stem -->
+                    <rect x="31.5" y="21.5" width="3.6" height="11" rx="1" fill="url(#aiLetterGrad)"/>
+                    <!-- Orbiting Gem above 'i' -->
+                    <polygon points="33.3,13.5 35.6,15.5 33.3,18.2 31,15.5" fill="url(#aiGemGrad)" stroke="#e0f2fe" stroke-width="0.6"/>
+                    <ellipse cx="33.3" cy="15.8" rx="4.2" ry="1.3" transform="rotate(-18 33.3 15.8)" stroke="#38bdf8" stroke-width="0.8" opacity="0.85"/>
+
                     <defs>
-                        <linearGradient id="aiFabGold" x1="5.5" y1="5.5" x2="26.5" y2="26.5" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#fff8dc"/>
-                            <stop offset="0.5" stop-color="#e5b35a"/>
-                            <stop offset="1" stop-color="#c98e32"/>
+                        <linearGradient id="aiArcGrad1" x1="9" y1="8" x2="40" y2="18" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#38bdf8"/>
+                            <stop offset="0.55" stop-color="#818cf8"/>
+                            <stop offset="1" stop-color="#c084fc"/>
                         </linearGradient>
-                        <linearGradient id="aiRingGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#fde68a"/>
-                            <stop offset="1" stop-color="#6ee7b7"/>
+                        <linearGradient id="aiArcGrad2" x1="39" y1="40" x2="8" y2="30" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#38bdf8"/>
+                            <stop offset="0.55" stop-color="#818cf8"/>
+                            <stop offset="1" stop-color="#c084fc"/>
+                        </linearGradient>
+                        <linearGradient id="aiLetterGrad" x1="12" y1="16" x2="35" y2="33" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#38bdf8"/>
+                            <stop offset="0.5" stop-color="#6366f1"/>
+                            <stop offset="1" stop-color="#a855f7"/>
+                        </linearGradient>
+                        <linearGradient id="aiGemGrad" x1="18" y1="23" x2="24" y2="32" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#7dd3fc"/>
+                            <stop offset="1" stop-color="#2563eb"/>
                         </linearGradient>
                     </defs>
                 </svg>
@@ -3531,30 +3557,29 @@
     }
     .ai-bot-fab {
         position: relative;
-        width: 56px;
-        height: 56px;
+        width: 58px;
+        height: 58px;
         padding: 0;
         border-radius: 50%;
         display: grid;
         place-items: center;
-        border: 1.5px solid rgba(229, 179, 90, 0.55);
-        background: radial-gradient(circle at 30% 25%, rgba(229, 179, 90, 0.22) 0%, transparent 55%),
-                    linear-gradient(140deg, #0d261c 0%, #173e2c 55%, #245943 100%);
+        border: 1.5px solid rgba(56, 189, 248, 0.55);
+        background: radial-gradient(circle at 50% 40%, #171d38 0%, #090b16 100%);
         color: #ffffff;
         cursor: pointer;
-        box-shadow: 0 12px 28px rgba(16, 41, 31, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        box-shadow: 0 12px 30px rgba(9, 11, 22, 0.45), 0 0 18px rgba(99, 102, 241, 0.28);
         transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .ai-bot-fab:hover {
         transform: translateY(-3px) scale(1.06);
-        border-color: #fde68a;
-        box-shadow: 0 16px 36px rgba(16, 41, 31, 0.45), 0 0 22px rgba(229, 179, 90, 0.35);
+        border-color: #38bdf8;
+        box-shadow: 0 16px 36px rgba(9, 11, 22, 0.55), 0 0 26px rgba(56, 189, 248, 0.45);
     }
     .ai-fab-pulse {
         position: absolute;
         inset: -5px;
         border-radius: 50%;
-        border: 1.5px solid rgba(229, 179, 90, 0.45);
+        border: 1.5px solid rgba(56, 189, 248, 0.45);
         animation: aiFabPulse 2.4s infinite ease-out;
         pointer-events: none;
     }
