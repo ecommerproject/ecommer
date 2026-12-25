@@ -486,10 +486,6 @@
                 </style>
                 <div class="product-section-header">
                     <div class="section-title-wrap">
-                        <span class="section-kicker">
-                            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/></svg>
-                            <span>{{ $translations['products']['section_kicker'] }}</span>
-                        </span>
                         <h2>
                             @if ($locale === 'en')
                                 Popular <span class="heading-italic-accent">Products</span>
