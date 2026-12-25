@@ -204,7 +204,7 @@ return [
         'show_more' => 'Show more products',
         'empty' => 'No products found. Try a different search.',
         'promotion_kicker' => 'A LITTLE SOMETHING SPECIAL',
-        'promotion_title' => 'Thoughtful prices<br>quality you can trust',
+        'promotion_title' => 'Thoughtful prices<br><span>quality you can trust</span>',
         'promotion_description' => 'Save up to 25% on selected products.',
         'promotion_link' => 'Explore offers',
         'up_to' => 'UP TO',
