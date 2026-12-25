@@ -3495,45 +3495,45 @@
         </div>
 
         <button type="button" class="ai-bot-fab" id="aiBotFab" onclick="toggleAiBot()" aria-label="Open AI Assistant" title="{{ $locale === 'km' ? 'សួរជំនួយការ AI' : 'Ask AI Assistant' }}">
-            <span class="ai-fab-pulse" aria-hidden="true"></span>
             <span class="ai-fab-icon-open" aria-hidden="true">
-                <svg viewBox="0 0 48 48" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Outer Cyber Orbital Swooshes -->
-                    <path d="M9.5 18.5C12.2 10.2 21.5 6.2 30.2 8.8C34.5 10.1 38 13 39.8 16.8" stroke="url(#aiArcGrad1)" stroke-width="2.1" stroke-linecap="round"/>
-                    <path d="M38.5 29.5C35.8 37.8 26.5 41.8 17.8 39.2C13.5 37.9 10 35 8.2 31.2" stroke="url(#aiArcGrad2)" stroke-width="2.1" stroke-linecap="round"/>
-                    <circle cx="13" cy="11.5" r="1.2" fill="#38bdf8"/>
-                    <circle cx="35.5" cy="36.5" r="1.2" fill="#c084fc"/>
-                    <circle cx="7.5" cy="25.5" r="0.9" fill="#818cf8"/>
-                    <circle cx="40.5" cy="22.5" r="0.9" fill="#38bdf8"/>
+                <svg viewBox="0 0 64 64" width="60" height="60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Sweeping Outer Crescent Orbital Arcs -->
+                    <path d="M11 25C14.5 12.8 27.5 6.5 40.2 10.2C47.2 12.3 52.6 17.5 55 24" stroke="url(#aiArcGrad1)" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M53 39C49.5 51.2 36.5 57.5 23.8 53.8C16.8 51.7 11.4 46.5 9 40" stroke="url(#aiArcGrad2)" stroke-width="3.2" stroke-linecap="round"/>
+                    <!-- Circuit Dots -->
+                    <circle cx="15.5" cy="14" r="2" fill="#38bdf8"/>
+                    <circle cx="48.5" cy="50" r="2" fill="#c084fc"/>
+                    <circle cx="8" cy="33" r="1.5" fill="#818cf8"/>
+                    <circle cx="56" cy="31" r="1.5" fill="#38bdf8"/>
 
                     <!-- Stylized 'A' -->
-                    <path d="M12.5 32.5L19.2 16.5H22.8L29.5 32.5H25.7L21 20.6L16.3 32.5H12.5Z" fill="url(#aiLetterGrad)"/>
+                    <path d="M15 44L24.5 21H29.8L39.3 44H33.8L27.1 27.2L20.5 44H15Z" fill="url(#aiLetterGrad)"/>
                     <!-- Faceted Cyan Gem inside 'A' -->
-                    <polygon points="21,23.5 23.6,26.2 23.6,29.5 21,32.2 18.4,29.5 18.4,26.2" fill="url(#aiGemGrad)" stroke="#bae6fd" stroke-width="0.7"/>
+                    <polygon points="27.1,30.5 30.8,34.4 30.8,39.2 27.1,43.1 23.4,39.2 23.4,34.4" fill="url(#aiGemGrad)" stroke="#e0f2fe" stroke-width="1"/>
 
                     <!-- Stylized 'i' stem -->
-                    <rect x="31.5" y="21.5" width="3.6" height="11" rx="1" fill="url(#aiLetterGrad)"/>
+                    <rect x="42.2" y="28.2" width="5.2" height="15.8" rx="1.6" fill="url(#aiLetterGrad)"/>
                     <!-- Orbiting Gem above 'i' -->
-                    <polygon points="33.3,13.5 35.6,15.5 33.3,18.2 31,15.5" fill="url(#aiGemGrad)" stroke="#e0f2fe" stroke-width="0.6"/>
-                    <ellipse cx="33.3" cy="15.8" rx="4.2" ry="1.3" transform="rotate(-18 33.3 15.8)" stroke="#38bdf8" stroke-width="0.8" opacity="0.85"/>
+                    <polygon points="44.8,17.2 48,20.2 44.8,23.8 41.6,20.2" fill="url(#aiGemGrad)" stroke="#e0f2fe" stroke-width="0.9"/>
+                    <ellipse cx="44.8" cy="20.5" rx="6" ry="1.8" transform="rotate(-18 44.8 20.5)" stroke="#38bdf8" stroke-width="1.2"/>
 
                     <defs>
-                        <linearGradient id="aiArcGrad1" x1="9" y1="8" x2="40" y2="18" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#38bdf8"/>
-                            <stop offset="0.55" stop-color="#818cf8"/>
-                            <stop offset="1" stop-color="#c084fc"/>
-                        </linearGradient>
-                        <linearGradient id="aiArcGrad2" x1="39" y1="40" x2="8" y2="30" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#38bdf8"/>
-                            <stop offset="0.55" stop-color="#818cf8"/>
-                            <stop offset="1" stop-color="#c084fc"/>
-                        </linearGradient>
-                        <linearGradient id="aiLetterGrad" x1="12" y1="16" x2="35" y2="33" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#38bdf8"/>
-                            <stop offset="0.5" stop-color="#6366f1"/>
+                        <linearGradient id="aiArcGrad1" x1="10" y1="9" x2="55" y2="25" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#0ea5e9"/>
+                            <stop offset="0.55" stop-color="#6366f1"/>
                             <stop offset="1" stop-color="#a855f7"/>
                         </linearGradient>
-                        <linearGradient id="aiGemGrad" x1="18" y1="23" x2="24" y2="32" gradientUnits="userSpaceOnUse">
+                        <linearGradient id="aiArcGrad2" x1="54" y1="55" x2="9" y2="39" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#0ea5e9"/>
+                            <stop offset="0.55" stop-color="#6366f1"/>
+                            <stop offset="1" stop-color="#a855f7"/>
+                        </linearGradient>
+                        <linearGradient id="aiLetterGrad" x1="15" y1="21" x2="47" y2="44" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#0284c7"/>
+                            <stop offset="0.5" stop-color="#4f46e5"/>
+                            <stop offset="1" stop-color="#9333ea"/>
+                        </linearGradient>
+                        <linearGradient id="aiGemGrad" x1="23" y1="30" x2="31" y2="43" gradientUnits="userSpaceOnUse">
                             <stop stop-color="#7dd3fc"/>
                             <stop offset="1" stop-color="#2563eb"/>
                         </linearGradient>
@@ -3557,31 +3557,29 @@
     }
     .ai-bot-fab {
         position: relative;
-        width: 58px;
-        height: 58px;
+        width: 62px;
+        height: 62px;
         padding: 0;
         border-radius: 50%;
         display: grid;
         place-items: center;
-        border: 1.5px solid rgba(56, 189, 248, 0.55);
-        background: radial-gradient(circle at 50% 40%, #171d38 0%, #090b16 100%);
-        color: #ffffff;
+        border: none;
+        background: transparent;
         cursor: pointer;
-        box-shadow: 0 12px 30px rgba(9, 11, 22, 0.45), 0 0 18px rgba(99, 102, 241, 0.28);
-        transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: none;
+        filter: drop-shadow(0 6px 14px rgba(79, 70, 229, 0.28));
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), filter 0.28s ease;
     }
     .ai-bot-fab:hover {
-        transform: translateY(-3px) scale(1.06);
-        border-color: #38bdf8;
-        box-shadow: 0 16px 36px rgba(9, 11, 22, 0.55), 0 0 26px rgba(56, 189, 248, 0.45);
+        transform: translateY(-3px) scale(1.08);
+        filter: drop-shadow(0 10px 22px rgba(56, 189, 248, 0.45));
     }
-    .ai-fab-pulse {
-        position: absolute;
-        inset: -5px;
-        border-radius: 50%;
-        border: 1.5px solid rgba(56, 189, 248, 0.45);
-        animation: aiFabPulse 2.4s infinite ease-out;
-        pointer-events: none;
+    .ai-bot-fab.is-open {
+        width: 44px;
+        height: 44px;
+        background: #10291f;
+        border: 1.5px solid rgba(229, 179, 90, 0.55);
+        box-shadow: 0 8px 20px rgba(16, 41, 31, 0.35);
     }
     @keyframes aiFabPulse {
         0% { transform: scale(0.95); opacity: 0.75; }
