@@ -223,6 +223,26 @@
 
         <div class="store-content">
             <!-- Multi-Slide Interactive Hero Carousel (Upgraded Luxury Design) -->
+            <style>
+                .hero-copy h1 {
+                    font-family: 'Plus Jakarta Sans', 'DM Sans', 'Kantumruy Pro', sans-serif;
+                    font-weight: 800;
+                    letter-spacing: -0.03em;
+                    line-height: 1.08;
+                    color: #10291f;
+                }
+                .hero-copy h1 .hero-accent-italic {
+                    font-family: 'Playfair Display', Georgia, serif;
+                    font-style: italic;
+                    font-weight: 700;
+                    letter-spacing: -0.01em;
+                    background: linear-gradient(120deg, #173e2c 0%, #c99c4d 100%);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                    padding-right: 4px;
+                }
+            </style>
             <section class="hero-carousel-wrapper" id="homeHeroCarousel" aria-label="Featured Collections">
                 <div class="hero-ambient-orb orb-1"></div>
                 <div class="hero-ambient-orb orb-2"></div>
