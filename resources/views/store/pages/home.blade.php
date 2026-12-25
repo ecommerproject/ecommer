@@ -284,13 +284,6 @@
                     <!-- Slide 2 -->
                     <div class="hero-slide" data-slide="1">
                         <div class="hero-copy">
-                            <span class="eyebrow">
-                                <span class="eyebrow-dot" style="background:#245943; box-shadow: 0 0 0 4px rgba(36, 89, 67, 0.16);"></span>
-                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#245943" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                                {{ $locale === 'km' ? 'បច្ចេកវិទ្យា & ឧបករណ៍ទំនើប' : 'SMART TECH & AUDIO' }}
-                            </span>
-    
-
                             <h1>{!! $locale === 'km' ? 'ឧបករណ៍បច្ចេកវិទ្យាឆ្លាតវៃ' : 'Next-Gen Sound &amp;<br><span class="hero-accent-italic">Smart Gear</span>' !!}</h1>
                             <p>{{ $locale === 'km' ? 'បញ្ចុះតម្លៃរហូតដល់ 35% លើកាសស្ដាប់ត្រចៀក និងនាឡិកាដៃឆ្លាតវៃ។' : 'Enjoy up to 35% discount on high-fidelity wireless audio & lifestyle watches.' }}</p>
                             <div class="hero-actions-row">
